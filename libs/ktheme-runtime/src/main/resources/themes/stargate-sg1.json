@@ -2,12 +2,18 @@
   "metadata": {
     "id": "stargate-sg1",
     "name": "Stargate SG-1",
-    "description": "Iris-bronze and event-horizon teal — warm gate-room console feel with restrained neon accents",
+    "description": "Iris-bronze and event-horizon teal \u2014 warm gate-room console feel with restrained neon accents",
     "author": "Linkpoint",
     "version": "1.0.0",
-    "tags": ["dark", "sci-fi", "stargate", "console", "metallic"],
+    "tags": [
+      "dark",
+      "sci-fi",
+      "stargate",
+      "console",
+      "metallic"
+    ],
     "createdAt": "2026-04-27T00:00:00.000Z",
-    "updatedAt": "2026-04-27T00:00:00.000Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
@@ -18,7 +24,7 @@
     "primary": "#FFC15A",
     "onPrimary": "#1A0E04",
     "primaryContainer": "#B07820",
-    "onPrimaryContainer": "#FFF1D6",
+    "onPrimaryContainer": "#251800",
     "secondary": "#4FE0FF",
     "onSecondary": "#001E2B",
     "secondaryContainer": "#0E5D78",

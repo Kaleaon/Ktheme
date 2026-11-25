@@ -6,16 +6,19 @@
     "description": "Night-first glass aesthetic with aurora accents and disciplined blur",
     "author": "Ktheme",
     "version": "1.0.0",
-    "tags": ["metallic", "modern", "dark", "aurora", "glass", "consumer"],
+    "tags": [
+      "metallic",
+      "modern",
+      "dark",
+      "aurora",
+      "glass",
+      "consumer"
+    ],
     "createdAt": "2026-02-16T13:00:59.876Z",
-    "updatedAt": "2026-02-16T13:00:59.876Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#CF6679",
-    "onError": "#FFFFFF",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "primary": "#6DE8FF",
     "onPrimary": "#03212A",
     "primaryContainer": "#2A6F85",
@@ -28,6 +31,10 @@
     "onTertiary": "#053425",
     "tertiaryContainer": "#2A7B63",
     "onTertiaryContainer": "#D5FFEF",
+    "error": "#CF6679",
+    "onError": "#1F1F1F",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "background": "#0A1224",
     "onBackground": "#E7F0FF",
     "surface": "#101C33",

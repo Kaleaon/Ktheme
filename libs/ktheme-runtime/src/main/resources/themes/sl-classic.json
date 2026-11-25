@@ -5,16 +5,19 @@
     "description": "Classic Linden Lab viewer look - Linden blue on deep slate",
     "author": "Linkpoint",
     "version": "1.0.0",
-    "tags": ["built-in", "linkpoint"],
+    "tags": [
+      "built-in",
+      "linkpoint"
+    ],
     "createdAt": "2026-10-02T00:00:00.000Z",
-    "updatedAt": "2026-10-02T00:00:00.000Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#B91C1C",
-    "onError": "#FFFFFF",
+    "error": "#E75E5E",
+    "onError": "#242424",
     "errorContainer": "#EF4444",
-    "onErrorContainer": "#FEF2F2",
+    "onErrorContainer": "#3D0505",
     "primary": "#4AA3DF",
     "onPrimary": "#0B1520",
     "secondary": "#7FB3D5",
@@ -23,7 +26,22 @@
     "onBackground": "#E6ECF2",
     "surface": "#263548",
     "onSurface": "#E6ECF2",
-    "onSurfaceVariant": "#AEBECF"
+    "onSurfaceVariant": "#AEBECF",
+    "primaryContainer": "#194663",
+    "onPrimaryContainer": "#FFFFFF",
+    "secondaryContainer": "#294E66",
+    "onSecondaryContainer": "#FFFFFF",
+    "tertiary": "#847FD5",
+    "onTertiary": "#0B0B0F",
+    "tertiaryContainer": "#2C2966",
+    "onTertiaryContainer": "#FFFFFF",
+    "surfaceVariant": "#3D4B5C",
+    "outline": "#7C8794",
+    "outlineVariant": "#505D6D",
+    "scrim": "#000000",
+    "inverseSurface": "#E6ECF2",
+    "inverseOnSurface": "#1B2430",
+    "inversePrimary": "#2079B5"
   },
   "schemaVersion": 2,
   "adaptation": {}

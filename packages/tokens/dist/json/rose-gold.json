@@ -6,16 +6,17 @@
     "description": "Warm and elegant rose gold with burgundy undertones",
     "author": "Ktheme",
     "version": "1.0.0",
-    "tags": ["metallic", "warm", "elegant", "dark"],
+    "tags": [
+      "metallic",
+      "warm",
+      "elegant",
+      "dark"
+    ],
     "createdAt": "2026-02-15T20:42:39.611Z",
-    "updatedAt": "2026-02-15T20:42:39.611Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#FFB4AB",
-    "onError": "#690005",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "primary": "#C1818B",
     "onPrimary": "#3D1F2B",
     "primaryContainer": "#7D4A52",
@@ -27,7 +28,11 @@
     "tertiary": "#C9A9A9",
     "onTertiary": "#3D2929",
     "tertiaryContainer": "#8A7474",
-    "onTertiaryContainer": "#F5EAEA",
+    "onTertiaryContainer": "#0F0707",
+    "error": "#FFB4AB",
+    "onError": "#690005",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "background": "#3D1F2B",
     "onBackground": "#F5E5E8",
     "surface": "#4D2F3B",
