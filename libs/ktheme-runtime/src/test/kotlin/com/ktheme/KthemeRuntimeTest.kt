@@ -11,7 +11,7 @@ class KthemeRuntimeTest {
     @Test
     fun testEmbeddedThemesLoaded() {
         val themes = KthemeAPI.getAvailableThemes()
-        assertEquals(34, themes.size, "Expected 34 embedded themes to be loaded in KthemeAPI")
+        assertEquals(35, themes.size, "Expected 35 embedded themes to be loaded in KthemeAPI")
     }
 
     @Test
