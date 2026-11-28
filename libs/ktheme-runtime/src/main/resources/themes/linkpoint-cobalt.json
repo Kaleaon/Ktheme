@@ -8,12 +8,12 @@
     "version": "1.0.0",
     "tags": ["metallic", "linkpoint", "cobalt", "dark", "console"],
     "createdAt": "2026-02-15T20:42:39.610Z",
-    "updatedAt": "2026-02-15T20:42:39.610Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
     "error": "#EF4444",
-    "onError": "#FFFFFF",
+    "onError": "#1B1B1B",
     "errorContainer": "#7F1D1D",
     "onErrorContainer": "#FEE2E2",
     "primary": "#38BDF8",
@@ -25,7 +25,7 @@
     "secondaryContainer": "#3730A3",
     "onSecondaryContainer": "#E0E7FF",
     "tertiary": "#F43F5E",
-    "onTertiary": "#FFFFFF",
+    "onTertiary": "#1D1D1D",
     "tertiaryContainer": "#881337",
     "onTertiaryContainer": "#FFE4E6",
     "background": "#030712",

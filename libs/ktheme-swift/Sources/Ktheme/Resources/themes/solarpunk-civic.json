@@ -14,20 +14,20 @@
       "daylight"
     ],
     "createdAt": "2026-02-16T13:00:59.876Z",
-    "updatedAt": "2026-02-16T13:00:59.876Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": false,
   "colorScheme": {
-    "primary": "#38B56A",
-    "onPrimary": "#04250F",
+    "primary": "#26A258",
+    "onPrimary": "#000000",
     "primaryContainer": "#BFEFD0",
     "onPrimaryContainer": "#0E3F20",
-    "secondary": "#4FAEEA",
+    "secondary": "#3595D2",
     "onSecondary": "#05253A",
     "secondaryContainer": "#C8E9FF",
     "onSecondaryContainer": "#103A57",
-    "tertiary": "#F2C46C",
-    "onTertiary": "#3A2A08",
+    "tertiary": "#BD8211",
+    "onTertiary": "#322407",
     "tertiaryContainer": "#FFE8BA",
     "onTertiaryContainer": "#5A420F",
     "error": "#BA1A1A",

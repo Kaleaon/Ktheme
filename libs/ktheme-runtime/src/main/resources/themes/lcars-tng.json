@@ -7,7 +7,7 @@
     "version": "1.0.0",
     "tags": ["dark", "sci-fi", "lcars", "console", "tng"],
     "createdAt": "2026-04-27T00:00:00.000Z",
-    "updatedAt": "2026-04-27T00:00:00.000Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
@@ -18,7 +18,7 @@
     "primary": "#F2A65A",
     "onPrimary": "#120C1C",
     "primaryContainer": "#CC7A2B",
-    "onPrimaryContainer": "#FFE6CC",
+    "onPrimaryContainer": "#3D1F00",
     "secondary": "#A485F7",
     "onSecondary": "#120C1C",
     "secondaryContainer": "#7A2454",

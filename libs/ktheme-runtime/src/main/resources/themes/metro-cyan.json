@@ -7,18 +7,18 @@
     "version": "1.0.0",
     "tags": ["dark", "metro", "windows-phone", "flat", "tile", "modern"],
     "createdAt": "2026-04-27T00:00:00.000Z",
-    "updatedAt": "2026-04-27T00:00:00.000Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#E81123",
-    "onError": "#FFFFFF",
+    "error": "#F13B4A",
+    "onError": "#181818",
     "errorContainer": "#7A0810",
     "onErrorContainer": "#FFD9DC",
     "primary": "#00AEEF",
     "onPrimary": "#001A33",
     "primaryContainer": "#0078D7",
-    "onPrimaryContainer": "#E8F7FF",
+    "onPrimaryContainer": "#000508",
     "secondary": "#2D89EF",
     "onSecondary": "#001A33",
     "secondaryContainer": "#005A9E",
