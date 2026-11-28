@@ -1,0 +1,148 @@
+# Metro / Zune Study — full-Zune refinement of the Tiles layout
+
+Written 2026-11-28. Companion to `lcars-tng-panels-study.md`. Sources:
+Microsoft's own design writing and guidelines — Kruzeniski, "From
+Transportation to Pixels" (Windows Developer Blog, 2011); Astort,
+"Understanding Pivots and Panoramic view controls" (2011); Microsoft
+Learn, "Panorama control design guidelines for Windows Phone"
+(hh202912) and "Pivot control design guidelines for Windows Phone"
+(hh202919); modern WinUI Pivot page; Wikipedia, "Metro (design
+language)"; Windows Central, "The origin of the Metro UI design
+language" (2018). Where a value is our implementation choice rather
+than a published Microsoft value, it is marked **proposed**.
+
+## What "full Zune" actually is
+
+Zune (2006–2009) is not flat tiles. It is a typographic, content-first
+interface: a black (or white) field, one accent at a time, imagery/art
+as the only colour beyond the accent, and oversized light-weight
+lowercase type that *is* the navigation. Microsoft's stated principles
+for the language: clean/light/open/fast ("fierce reduction"),
+alive in motion, celebrate typography, content not chrome,
+authentically digital (no gloss, shadows, or skeuomorphism).
+
+- **Typography:** Segoe (Segoe WP on phone; Zune's own face was the
+  related Zegoe Light). Display type is light (weight ~300), never
+  bold; presence comes from size. Section/display labels are
+  **lowercase**. The app title is small, uppercase, and separate.
+- **Oversized, cropped type:** display words are deliberately cut by
+  the screen edge. Cropping is the affordance that says "more this
+  way". Never shrink a title to fit, wrap it, or ellipsise it.
+- **No chrome:** no cards, borders, dividers, button outlines,
+  shadows, or gradients. Separation is type size, weight, colour
+  (full vs grey), and space.
+- **One accent:** a single accent colour for selection-adjacent
+  signals (links, counts, highlights). Sections are never
+  colour-coded; they are distinguished by their words.
+- **Tiles are not Zune navigation.** Live Tiles belong to the Windows
+  Phone Start screen; Windows 8 turned tiles into the whole UI.
+  Inside an app, Zune/Metro navigation is text: Pivot or Panorama.
+
+## The sliding top label — Pivot, not Panorama
+
+The two patterns are different and must not be conflated:
+
+- **Panorama** has ONE huge app title for the whole app (it identifies
+  the app, not the section), smaller section titles under it, and
+  parallax: Microsoft's rule is that the title moves *slower* than the
+  content and slower than the background art. Panorama is a
+  magazine-style hub for exploring, portrait only, never nested with
+  Pivot.
+- **Pivot** is a row of peer section labels — the pattern for peer
+  categories of one data set, which is exactly Linkpoint's main
+  sections. **Pivot headers do not parallax**: header row and content
+  are one strip translating 1:1. A lagging pivot header reads as
+  broken, not Zune.
+
+### Pivot header contract (now in `layouts.v1.json`, tiles.pivot)
+
+- Labels: lowercase, one or two words, the label itself is the
+  control. Linkpoint's: **3d · chat · radar · people · inventory**
+  (grouped top level; the remaining screens nest under their group —
+  Map/Teleport under 3d, Friends/Groups/Notices under people,
+  Outfits/Objects/Transactions under inventory, Settings/Search/Login
+  behind the app menu).
+- Small uppercase app title sits static above the row; it does not
+  slide.
+- Selected state is **colour only**: selected label full foreground,
+  unselected grey (proposed 45–60% opacity). Same size, same weight —
+  no underline (that's WinUI, not Zune), no pill, no bold.
+- The next label peeks at the right edge (proposed 24–48 units on a
+  phone-width viewport) plus a sliver of its content. Never show all
+  labels at once — that's a tab bar.
+- Drag tracks the finger 1:1; swipe moves to the adjacent section
+  only; **tap on a label jumps directly to that section**; the row is
+  cyclical (last wraps to first). Settle on release: proposed
+  250–300 ms ease-out `cubic-bezier(0.1, 0.9, 0.2, 1)`, ~200 ms on a
+  fast flick, no bounce, no fade, no size animation.
+- Header row height is fixed. Maximum sections: 5 in carousel mode
+  (Microsoft guidance ranges from "four or fewer" to "about 6–7";
+  five one-word labels is the defensible limit — do not add a sixth
+  without splitting the hub).
+- Forbidden inside a pivot section: horizontal-pan controls (a
+  pannable map in Radar would fight the pivot swipe — Radar's
+  in-pivot content is vertical-only, with tap-to-open for the full
+  map), sliders/edit controls, and nested Pivot/Panorama.
+
+### Honest gaps in the sources
+
+- No authoritative "Zune orange" hex could be verified from a primary
+  source (the Zune Brand Guidelines PDF did not render). The accent
+  used here, `#D83B01`, is the Windows Phone accent-family orange
+  already carried by the design repo's `metro_zune` palette — a
+  product decision, not a recovered brand value.
+- Microsoft's guideline text publishes no point-size table and no
+  settle duration/easing; the sizes and timings above marked
+  **proposed** are implementation choices consistent with the sourced
+  behaviour. The WP7 UI Design and Interaction Guide PDF (101 pp.,
+  downloaded during research) is the document that could replace them
+  with sourced values.
+
+## Audit of Metro/Tiles against the study (2026-11-28)
+
+| # | Finding | Severity |
+|---|---------|----------|
+| 1 | Tiles body font was "Open Sans" — Zune/Metro type is Segoe light | High |
+| 2 | `windows-phone-metro` had shadows enabled (elevation 3) — Zune has no shadows | High |
+| 3 | `metro-cyan` field was navy `#001A33` — fields are black or white | Medium |
+| 4 | No contract for oversized cropped display type, edge bleed, or the sliding header | High |
+| 5 | Tile-grid gap inconsistent (14 in metro-cyan vs 2px list gap in design-repo tiles.js — different surfaces, but the theme value was the outlier) | Low |
+| 6 | `metro_zune` existed only as a mockup palette sharing id `windows-phone-metro`, with THREE accent-family colours (orange + amber + bright orange) — violates the one-accent rule | High |
+| 7 | Mockup `metro` sample in Ktheme previews boxes content in rounded tinted cards — chrome Zune forbids | Medium (renderer debt, as with LCARS) |
+
+## Corrections applied 2026-11-28
+
+- `layouts.v1.json` tiles: body font is now `"'Segoe UI', 'Open Sans',
+  sans-serif"`; new `pivot` contract object (pattern, labels,
+  colour-only selected state, peek, 1:1 drag, no parallax, proposed
+  settle, tap-to-jump, cyclical wrap, max 5 sections, forbidden
+  controls) plus three acceptance items (lowercase label-controls,
+  colour-only selection, no shadows/borders/gradients). Schema and TS
+  types (`PivotStandard`) extended; contract revalidated.
+- **Minted `metro-zune.json`** ("Metro Zune") in the runtime themes
+  and `index.txt`: pure black field and surface (content sits on the
+  field, no card colour), single accent `#D83B01` with neutral greys
+  in the secondary/tertiary roles, Segoe typography with a 48-unit
+  oversized display size, pivot navigation, sharp corners, shadows
+  off. All on-colour pairs ≥ 4.5:1 (checked computationally).
+- `palettes.js` `metro_zune` aligned to the minted file: note now
+  reads `metro-zune`, surfaces on black, amber/bright-orange demoted
+  to neutral greys (amber survives only as the semantic warning
+  colour).
+- `windows-phone-metro.json`: shadows disabled.
+- `metro-cyan.json`: background `#000000`, surface `#0F0F0F`,
+  tile-grid gap unified to 8.
+- Design-repo `tiles.js`: font stack is Segoe-first.
+- `DESIGN_LANGUAGE.md` §3.1 updated: Zune minting is settled and
+  recorded; `lcars_blue` and `metro_magenta` remain mockup-only and
+  open for Joe.
+
+## Open items
+
+- Renderer debt (shared with LCARS): preview samples for Tiles still
+  draw rounded content cards; a true Zune sample is open-field type
+  and lists, plus a working pivot header implementing the contract.
+- Extract the WP7 UI Guide PDF's typography/motion tables to replace
+  the proposed sizes/settle values with sourced ones.
+- Read the Zune Brand Guidelines palette pages before ever asserting
+  an official Zune accent hex.

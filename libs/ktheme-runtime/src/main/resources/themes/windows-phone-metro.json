@@ -60,10 +60,10 @@
       "intensity": 0
     },
     "shadows": {
-      "enabled": true,
-      "elevation": 3,
-      "blur": 6,
-      "color": "#00000055"
+      "enabled": false,
+      "elevation": 0,
+      "blur": 0,
+      "color": "#00000000"
     }
   },
   "adaptation": {

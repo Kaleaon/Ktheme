@@ -594,6 +594,26 @@
                     "type": "string"
                   },
                   "minItems": 1
+                },
+                "titleStyle": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verticalEnd": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fieldGrid": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "segmentSemantics": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "labelling": {
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             }
@@ -747,6 +767,31 @@
             "maximumQuickActionHeight": {
               "type": "number",
               "minimum": 0
+            },
+            "pivot": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["pattern", "labels", "selectedState", "drag", "tap", "swipe", "wrap", "maxSections"],
+              "properties": {
+                "pattern": { "type": "string", "minLength": 1 },
+                "appTitle": { "type": "string", "minLength": 1 },
+                "labels": { "type": "string", "minLength": 1 },
+                "headerWeight": { "type": "string", "minLength": 1 },
+                "selectedState": { "type": "string", "minLength": 1 },
+                "peek": { "type": "string", "minLength": 1 },
+                "drag": { "type": "string", "minLength": 1 },
+                "parallax": { "type": "string", "minLength": 1 },
+                "settle": { "type": "string", "minLength": 1 },
+                "tap": { "type": "string", "minLength": 1 },
+                "swipe": { "type": "string", "minLength": 1 },
+                "wrap": { "type": "string", "minLength": 1 },
+                "maxSections": { "type": "integer", "minimum": 1 },
+                "forbiddenInside": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "minItems": 1
+                }
+              }
             }
           }
         },

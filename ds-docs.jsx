@@ -488,8 +488,8 @@ function DSIconic() {
   const rules = [
     {
       name: "LCARS",
-      colors: ["#F2A65A", "#A485F7", "#C5678D", "#120C1C"],
-      keep: "Rail/sweep geometry · centered rail labels · pill borders · UPPERCASE",
+      colors: ["#FF9900", "#CC99CC", "#CC6699", "#000000"],
+      keep: "Rail/sweep geometry · every segment labelled with the real screen/data name · titles left-aligned with numeric code · pill borders · UPPERCASE",
       vary: "Palette by era (TNG warm, DS9 cool, VOY desaturated)",
       sample: <LCARSSample />,
     },
@@ -619,7 +619,7 @@ function LCARSSample() {
       style={{
         width: "100%",
         height: "100%",
-        background: "#120C1C",
+        background: "#000000",
         display: "grid",
         gridTemplateColumns: "30px 1fr",
         padding: 4,
@@ -629,38 +629,62 @@ function LCARSSample() {
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <div
           style={{
-            background: "#F2A65A",
+            background: "#FF9900",
+            color: "#000000",
             borderTopLeftRadius: 12,
             borderBottomLeftRadius: 12,
             height: 18,
+            fontSize: 6,
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
-        />
+        >
+          3D
+        </div>
         <div
           style={{
-            background: "#C5678D",
+            background: "#CC6699",
+            color: "#000000",
             borderTopLeftRadius: 12,
             borderBottomLeftRadius: 12,
             height: 18,
+            fontSize: 6,
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
-        />
+        >
+          CHAT
+        </div>
         <div
           style={{
-            background: "#A485F7",
+            background: "#CC99CC",
+            color: "#000000",
             borderTopLeftRadius: 12,
             borderBottomLeftRadius: 12,
             flex: 1,
+            fontSize: 6,
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
-        />
+        >
+          RADAR
+        </div>
       </div>
       <div
         style={{ display: "flex", flexDirection: "column", gap: 3, padding: 4 }}
       >
-        <div style={{ background: "#F2A65A", height: 8, borderRadius: 4 }} />
-        <div style={{ fontSize: 7, color: "#F2A65A", letterSpacing: 1 }}>
-          STARDATE
+        <div style={{ background: "#FF9900", height: 8, borderRadius: 4 }} />
+        <div style={{ fontSize: 7, color: "#FF9900", letterSpacing: 1 }}>
+          RADAR · 1020
         </div>
         <div style={{ fontSize: 9, color: "#F3E9FF", fontWeight: 700 }}>
-          47634.4
+          12 NEARBY
         </div>
       </div>
     </div>

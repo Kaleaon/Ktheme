@@ -36,6 +36,21 @@ offsets from these values. Do not approximate the frame using two unrelated roun
 Titles and readouts sit in black space, labels align inside filled segments, and bars terminate
 in a cap or a black gap. Reserve playback and feedback rows so they never cover content.
 
+Panel grammar (from the TNG panels source study, `docs/lcars-tng-panels-study.md`): the elliptical
+sweep above is the *console frame*; panels inside the content area use 90° elbows, not ellipses.
+Panel titles sit left-aligned in a filled top bar, uppercase, followed by a numeric code
+(`frame.titleStyle`); centered labels belong to rail segments only. Horizontal bars end in pill
+caps, tall vertical bars in trapezoid caps (`frame.verticalEnd`). The central subject sits on the
+black field, optionally over a faint grid (`frame.fieldGrid`); there are no rounded content cards —
+the frame is the border. Most filled segments are readouts, not controls: a filled segment with a
+black label is the actionable form, coloured text on black is a readout (`frame.segmentSemantics`).
+Red appears only as warning/failure text or bars on the black field, never as a filled panel.
+Labelling is part of the grammar (`frame.labelling`): every filled segment carries a visible text
+label naming the host app's actual screen or data — no icon-only controls, no unlabelled segments,
+no genre flavour text in place of real data, and era/variant names must match the palette and
+grammar actually used. Panel titles take the form `NAME · CODE` with the host's canonical screen
+codes (Linkpoint's table is in the study doc).
+
 Other colors/effects remain available as LCARS-inspired variants and must be labeled accordingly.
 Content pictograms and platform status bars are recorded deviations, not evidence of exact canon
 compliance. This geometry is a portable application convention, not an official LCARS pixel grid.

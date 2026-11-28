@@ -613,7 +613,7 @@ function IconicSurface() {
                 letterSpacing: 1,
               }}
             >
-              OPS
+              3D
             </div>
             <div
               style={{
@@ -627,7 +627,7 @@ function IconicSurface() {
                 letterSpacing: 1,
               }}
             >
-              NAV
+              CHAT
             </div>
             <div
               style={{
@@ -641,17 +641,24 @@ function IconicSurface() {
                 letterSpacing: 1,
               }}
             >
-              SEC
+              RADAR
             </div>
             <div
               style={{
                 flex: 1,
                 background: "var(--lcars-orange)",
+                color: "#1B0E24",
+                padding: "6px 8px",
                 borderTopLeftRadius: 24,
                 borderBottomLeftRadius: 24,
                 marginTop: 4,
+                fontSize: 9,
+                fontWeight: 700,
+                letterSpacing: 1,
               }}
-            />
+            >
+              PEOPLE
+            </div>
           </div>
           <div
             style={{
@@ -677,13 +684,13 @@ function IconicSurface() {
                 marginTop: 4,
               }}
             >
-              SECTOR · 47
+              RADAR · 1020
             </div>
             <div style={{ fontSize: 18, fontWeight: 700 }}>
-              STARDATE 47634.4
+              12 NEARBY
             </div>
             <div style={{ fontSize: 10, color: "rgba(243,233,255,.6)" }}>
-              SYSTEMS NOMINAL
+              LINK · CONNECTED
             </div>
           </div>
         </div>
