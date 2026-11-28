@@ -746,64 +746,19 @@ function AeroSample() {
   );
 }
 function MetroSample() {
+  // Tiles nav is a pivot header (tiles.pivot), not a tile grid: lowercase
+  // Segoe Light labels slide 1:1 with their section content on the black
+  // field. window.PivotHeader comes from pivot-header.jsx (Ktheme.html).
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
-        background: "#001A33",
-        padding: 4,
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 3,
+        background: "#000000",
+        overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          background: "#00AEEF",
-          color: "#00151F",
-          padding: 4,
-          fontSize: 7,
-          fontWeight: 800,
-          textTransform: "uppercase",
-          letterSpacing: 0.6,
-          display: "flex",
-          alignItems: "flex-end",
-        }}
-      >
-        Mail
-      </div>
-      <div
-        style={{
-          background: "#0078D7",
-          color: "#fff",
-          padding: 4,
-          fontSize: 7,
-          fontWeight: 800,
-          textTransform: "uppercase",
-          letterSpacing: 0.6,
-          display: "flex",
-          alignItems: "flex-end",
-        }}
-      >
-        Cal
-      </div>
-      <div
-        style={{
-          background: "#005A9E",
-          color: "#fff",
-          padding: 4,
-          fontSize: 7,
-          fontWeight: 800,
-          textTransform: "uppercase",
-          letterSpacing: 0.6,
-          gridColumn: "1 / -1",
-          display: "flex",
-          alignItems: "flex-end",
-        }}
-      >
-        People
-      </div>
+      <window.PivotHeader size="mini" />
     </div>
   );
 }

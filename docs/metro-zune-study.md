@@ -133,6 +133,15 @@ The two patterns are different and must not be conflated:
 - `metro-cyan.json`: background `#000000`, surface `#0F0F0F`,
   tile-grid gap unified to 8.
 - Design-repo `tiles.js`: font stack is Segoe-first.
+- **Pivot renderer (K3, 2026-11-28):** `pivot-header.jsx` implements
+  `tiles.pivot` — lowercase Segoe Light labels that are themselves the
+  controls, static uppercase app title, colour-only selection, peek,
+  1:1 drag, tap-to-jump, cyclical wrap, 280 ms ease-out settle — in
+  full/compact/mini sizes, and is used by the Tiles previews in
+  `preview-surface.jsx`, `ds-docs.jsx` and
+  `themes/examples/iconic-previews.html` (vanilla port of the sample).
+  The Metro preview panels lost their rounded tinted cards and navy
+  field — audit finding #7 closed.
 - `DESIGN_LANGUAGE.md` §3.1 updated: Zune minting is settled and
   recorded; `lcars_blue` and `metro_magenta` remain mockup-only and
   open for Joe.

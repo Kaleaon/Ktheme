@@ -45,5 +45,9 @@ unselected-label grey, peek width, and the 280 ms ease-out settle.
   Phone accent family, not a recovered Zune brand hex (see the study's
   honest gaps).
 - These samples are design proof for the standards, not production
-  components; the Ktheme renderers still owe the same treatment in the
-  preview surfaces.
+  components. Both now have renderer coverage in the preview surfaces:
+  the sweep frame (`frame.verticalEnd`, `frame.fieldGrid`) in
+  `preview-surface.jsx` / `ds-docs.jsx`, and the pivot in
+  `pivot-header.jsx`, used by the Tiles previews in
+  `preview-surface.jsx`, `ds-docs.jsx` and
+  `themes/examples/iconic-previews.html`.
