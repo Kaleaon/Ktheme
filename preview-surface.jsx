@@ -581,11 +581,11 @@ function IconicSurface() {
       <div
         style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}
       >
-        {/* LCARS */}
+        {/* LCARS — open-field form (study finding #8): flat black
+            console, no rounded card; the frame is the only border. */}
         <div
           style={{
             background: "var(--lcars-bg)",
-            borderRadius: 10,
             overflow: "hidden",
             color: "#F3E9FF",
             display: "grid",

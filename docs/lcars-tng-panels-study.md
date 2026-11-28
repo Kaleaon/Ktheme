@@ -165,3 +165,17 @@ IM screen — IM is a mode inside CHAT · 2010).
 - DS9 / Voyager era variants remain palette-only variants under the
   existing rule; this study is TNG-specific and does not license calling
   them TNG.
+
+## Closed since the audit
+
+- 2026-11-28 (K1): renderer support for #6 — trapezoid vertical ends
+  (`frame.verticalEnd`) and the faint field grid (`frame.fieldGrid`) now
+  honoured in `preview-surface.jsx` and `ds-docs.jsx`.
+- 2026-11-28 (K2): open-field samples (#8) — the LCARS panels in
+  `themes/examples/iconic-previews.html` and the LCARS container in
+  `preview-surface.jsx` are now flat open-field consoles (no rounded
+  content cards); baseline screenshots (#9) regenerated from the
+  open-field sample at 1440×900 and 375×667. The mobile capture shows
+  the console overflowing the 375px viewport (right column clipped) —
+  the PADD-form portrait grammar above remains open. #7
+  readout-vs-actionable styling is still open.
