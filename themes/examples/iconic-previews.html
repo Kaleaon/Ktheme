@@ -62,6 +62,15 @@
         background: #000000;
         color: #f3e9ff;
       }
+      /* Open-field form (study finding #8): the LCARS panels are flat
+         black consoles, not rounded cards — no radius, border or shadow
+         on the panel, no rounded content box inside it. The coloured
+         frame (title bar, rail, sweep) is the only border. */
+      .panel.lcars {
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
       .lcars h2 {
         background: #ff9900;
         color: #000000;
@@ -82,10 +91,8 @@
       }
       .lcars .bar {
         background: #ffcc99;
-        border-top-left-radius: 58px;
-        border-bottom-left-radius: 58px;
-        border-top-right-radius: 14px;
-        border-bottom-right-radius: 14px;
+        /* Square rail segment, per the open-field sample: rail segments
+           carry no radius; only free bar ends get pill caps (.sweep). */
         color: #2b1224;
         font-weight: 700;
         padding: 14px;
@@ -97,10 +104,10 @@
         text-align: center;
       }
       .lcars .content {
+        /* Open on the black field: no rounded box, no coloured left
+           border. Readouts sit directly on black, as in the sample. */
         background: #000000;
-        border-radius: 14px;
         padding: 14px;
-        border-left: 12px solid #c5678d;
       }
       .lcars .content p {
         text-transform: uppercase;
@@ -123,9 +130,10 @@
         color: #dff2ff;
       }
       .lcars.picard .content {
-        background: #0d233a;
-        border-left-color: #2a9be0;
-        box-shadow: inset 0 0 0 1px #53c8ff99;
+        /* Open on the panel's own dark field: no tinted card, no inset
+           outline — palette varies, the open-field form does not. */
+        background: transparent;
+        box-shadow: none;
       }
       .metro {
         background: #001a33;
@@ -297,8 +305,10 @@
       across eras, then vary only palette intent:
       <strong>TNG Warm</strong> (orange/magenta) vs
       <strong>Picard Blue</strong> (hologram/electric blue — a later-era
-      variant, not TNG). Frutiger Aero keeps soft rounded glass panels with
-      sky/nature colors and readable glossy layering.
+      variant, not TNG). Content sits open on the black field — no rounded
+      content cards; the coloured frame is the only border, rail segments are
+      square, and only free bar ends get pill caps. Frutiger Aero keeps soft
+      rounded glass panels with sky/nature colors and readable glossy layering.
     </p>
     <div class="grid">
       <section class="panel lcars">

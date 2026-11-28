@@ -215,10 +215,20 @@ async function startServerHarness(rootDirectory, requestedPort = 0) {
 }
 
 // Pure Node PNG Parser & Pixel Matcher Helper
+function paethPredictor(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  return pb <= pc ? b : c;
+}
+
 function parsePNG(buffer) {
   let offset = 8;
   let width = 0,
-    height = 0;
+    height = 0,
+    colorType = 6;
   const idatChunks = [];
   while (offset < buffer.length) {
     const length = buffer.readUInt32BE(offset);
@@ -226,6 +236,7 @@ function parsePNG(buffer) {
     if (type === "IHDR") {
       width = buffer.readUInt32BE(offset + 8);
       height = buffer.readUInt32BE(offset + 12);
+      colorType = buffer[offset + 17];
     } else if (type === "IDAT") {
       idatChunks.push(buffer.subarray(offset + 8, offset + 8 + length));
     } else if (type === "IEND") {
@@ -234,8 +245,61 @@ function parsePNG(buffer) {
     offset += 12 + length;
   }
   const idatCombined = Buffer.concat(idatChunks);
-  const raw = zlib.inflateSync(idatCombined);
-  return { width, height, raw };
+  const inflated = zlib.inflateSync(idatCombined);
+  const bpp =
+    colorType === 2 ? 3 : colorType === 0 ? 1 : colorType === 4 ? 2 : 4;
+  const stride = width * bpp;
+  const unfiltered = Buffer.alloc(height * stride);
+
+  for (let y = 0; y < height; y++) {
+    const filterType = inflated[y * (1 + stride)];
+    const srcRow = y * (1 + stride) + 1;
+    const dstRow = y * stride;
+    for (let i = 0; i < stride; i++) {
+      const x = inflated[srcRow + i];
+      const a = i >= bpp ? unfiltered[dstRow + i - bpp] : 0;
+      const b = y > 0 ? unfiltered[dstRow - stride + i] : 0;
+      const c = y > 0 && i >= bpp ? unfiltered[dstRow - stride + i - bpp] : 0;
+      let val = x;
+      if (filterType === 1) val = x + a;
+      else if (filterType === 2) val = x + b;
+      else if (filterType === 3) val = x + ((a + b) >> 1);
+      else if (filterType === 4) val = x + paethPredictor(a, b, c);
+      unfiltered[dstRow + i] = val & 255;
+    }
+  }
+
+  const rgba = Buffer.alloc(width * height * 4);
+  const totalPixels = width * height;
+  for (let p = 0; p < totalPixels; p++) {
+    const dst = p * 4;
+    if (bpp === 4) {
+      const src = p * 4;
+      rgba[dst] = unfiltered[src];
+      rgba[dst + 1] = unfiltered[src + 1];
+      rgba[dst + 2] = unfiltered[src + 2];
+      rgba[dst + 3] = unfiltered[src + 3];
+    } else if (bpp === 3) {
+      const src = p * 3;
+      rgba[dst] = unfiltered[src];
+      rgba[dst + 1] = unfiltered[src + 1];
+      rgba[dst + 2] = unfiltered[src + 2];
+      rgba[dst + 3] = 255;
+    } else if (bpp === 2) {
+      const src = p * 2;
+      rgba[dst] = unfiltered[src];
+      rgba[dst + 1] = unfiltered[src];
+      rgba[dst + 2] = unfiltered[src];
+      rgba[dst + 3] = unfiltered[src + 1];
+    } else {
+      rgba[dst] = unfiltered[p];
+      rgba[dst + 1] = unfiltered[p];
+      rgba[dst + 2] = unfiltered[p];
+      rgba[dst + 3] = 255;
+    }
+  }
+
+  return { width, height, raw: rgba };
 }
 
 function comparePNGBuffers(bufA, bufB, colorThreshold = 15) {
@@ -253,25 +317,21 @@ function comparePNGBuffers(bufA, bufB, colorThreshold = 15) {
 
     const totalPixels = pngA.width * pngA.height;
     let diffPixels = 0;
-    const bytesPerRow = 1 + pngA.width * 4;
 
-    for (let y = 0; y < pngA.height; y++) {
-      const rowStart = y * bytesPerRow + 1; // skip filter byte
-      for (let x = 0; x < pngA.width; x++) {
-        const px = rowStart + x * 4;
-        const dr = Math.abs(pngA.raw[px] - pngB.raw[px]);
-        const dg = Math.abs(pngA.raw[px + 1] - pngB.raw[px + 1]);
-        const db = Math.abs(pngA.raw[px + 2] - pngB.raw[px + 2]);
-        const da = Math.abs(pngA.raw[px + 3] - pngB.raw[px + 3]);
+    for (let p = 0; p < totalPixels; p++) {
+      const px = p * 4;
+      const dr = Math.abs(pngA.raw[px] - pngB.raw[px]);
+      const dg = Math.abs(pngA.raw[px + 1] - pngB.raw[px + 1]);
+      const db = Math.abs(pngA.raw[px + 2] - pngB.raw[px + 2]);
+      const da = Math.abs(pngA.raw[px + 3] - pngB.raw[px + 3]);
 
-        if (
-          dr > colorThreshold ||
-          dg > colorThreshold ||
-          db > colorThreshold ||
-          da > colorThreshold
-        ) {
-          diffPixels++;
-        }
+      if (
+        dr > colorThreshold ||
+        dg > colorThreshold ||
+        db > colorThreshold ||
+        da > colorThreshold
+      ) {
+        diffPixels++;
       }
     }
 
@@ -1083,12 +1143,16 @@ async function taskVisualSuite() {
   let targetUrl;
 
   const docsIndex = path.join(cwd, "docs/index.html");
+  const sweepSample = path.join(cwd, "docs/samples/lcars-open-field.html");
   const kthemeHtml = path.join(cwd, "Ktheme.html");
   const rootIndex = path.join(cwd, "index.html");
 
   if (fs.existsSync(docsIndex)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/docs/index.html`;
+  } else if (fs.existsSync(sweepSample)) {
+    server = await startServerHarness(cwd, customPort);
+    targetUrl = `${server.url}/docs/samples/lcars-open-field.html`;
   } else if (fs.existsSync(kthemeHtml)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/Ktheme.html`;
@@ -1122,12 +1186,17 @@ async function taskVisualSuite() {
       const page = await browser.newPage({
         viewport: { width: vp.width, height: vp.height },
       });
+      await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) =>
+        r.abort(),
+      );
       await page
         .goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 })
         .catch(() => {});
-      await page
-        .waitForSelector("#root > *", { timeout: 20000 })
-        .catch(() => {});
+      if (!targetUrl.endsWith("/docs/samples/lcars-open-field.html")) {
+        await page
+          .waitForSelector("#root > *", { timeout: 20000 })
+          .catch(() => {});
+      }
       await page.waitForTimeout(500);
 
       // Attempt interactive panel triggers if available

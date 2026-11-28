@@ -631,8 +631,6 @@ function LCARSSample() {
           style={{
             background: "#FF9900",
             color: "#000000",
-            borderTopLeftRadius: 12,
-            borderBottomLeftRadius: 12,
             height: 18,
             fontSize: 6,
             fontWeight: 700,
@@ -647,8 +645,6 @@ function LCARSSample() {
           style={{
             background: "#CC6699",
             color: "#000000",
-            borderTopLeftRadius: 12,
-            borderBottomLeftRadius: 12,
             height: 18,
             fontSize: 6,
             fontWeight: 700,
@@ -663,9 +659,7 @@ function LCARSSample() {
           style={{
             background: "#CC99CC",
             color: "#000000",
-            borderTopLeftRadius: 12,
-            borderBottomLeftRadius: 12,
-            flex: 1,
+            height: 18,
             fontSize: 6,
             fontWeight: 700,
             display: "flex",
@@ -675,9 +669,31 @@ function LCARSSample() {
         >
           RADAR
         </div>
+        {/* frame.verticalEnd: tall rail ends in a trapezoid cap, not a pill */}
+        <div
+          style={{ flex: 1, background: "#9999CC", minHeight: 4 }}
+          aria-hidden="true"
+        />
+        <div
+          style={{
+            height: 8,
+            background: "#FF9900",
+            clipPath: "polygon(0 0, 100% 0, 82% 100%, 0 100%)",
+          }}
+          aria-hidden="true"
+        />
       </div>
+      {/* frame.fieldGrid: faint grid behind the central content, per the open-field sample */}
       <div
-        style={{ display: "flex", flexDirection: "column", gap: 3, padding: 4 }}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 3,
+          padding: 4,
+          backgroundImage:
+            "linear-gradient(rgba(153,153,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(153,153,255,.07) 1px, transparent 1px)",
+          backgroundSize: "12px 12px",
+        }}
       >
         <div style={{ background: "#FF9900", height: 8, borderRadius: 4 }} />
         <div style={{ fontSize: 7, color: "#FF9900", letterSpacing: 1 }}>
