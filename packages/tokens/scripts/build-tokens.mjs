@@ -1,7 +1,27 @@
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
+import { deepStrictEqual } from "node:assert";
 import { exportTypographyVars } from "../../../src/exporters/web/exportTypographyVars.ts";
+
+// Ktheme tokens build — generates packages/tokens/dist from the canonical
+// themes in themes/examples/ plus the PALETTES table below.
+//
+// K8 decision (2026-11-28): dist/ stays TRACKED. The .gitignore explicitly
+// un-ignores it, package.json main/exports point into dist, and tests read
+// dist/tokens.css + dist/tokens.json directly — consumers use the committed
+// build output without running a build. Re-sync after any canonical theme
+// change with: node packages/tokens/scripts/build-tokens.mjs
+// The sync steps below only rewrite a libs theme copy when its parsed
+// content actually differs, so a build never churns files over key order
+// (the libs copies are serialised with a different key order than the
+// canonical files; the values are what matter).
+//
+// Known gap (queue K9): the hardcoded PALETTES table below still carries
+// pre-Nov-28 values for several themes (e.g. lcars pri #F2A65A vs the
+// canonical #FF9900) and its sec/sec2 roles do not map 1:1 onto the
+// canonical secondary/tertiary roles, so do NOT hand-edit dist to paper
+// over it — fix the table with a verified mapping instead.
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1753,6 +1773,30 @@ for (const [varName, varVal] of Object.entries(typographyExport.vars)) {
 cssContent += `}\n`;
 fs.writeFileSync(path.join(distDir, "tokens.css"), cssContent, "utf8");
 
+// Copy a theme JSON only when its parsed content differs from the
+// destination's, ignoring key order. The libs theme copies are serialised
+// with a different key order than the canonical files, so a blind byte
+// copy would dirty every file on every build with zero value change.
+// Returns true when the destination was written.
+function syncJsonFile(srcPath, destPath) {
+  if (fs.existsSync(destPath)) {
+    try {
+      const srcJson = JSON.parse(fs.readFileSync(srcPath, "utf8"));
+      const destJson = JSON.parse(fs.readFileSync(destPath, "utf8"));
+      deepStrictEqual(srcJson, destJson);
+      return false; // semantically identical — leave the file alone
+    } catch (e) {
+      // Content differs (ERR_ASSERTION) or the destination is unparseable:
+      // fall through and overwrite. Anything else is a real IO error.
+      if (e && e.code !== "ERR_ASSERTION" && !(e instanceof SyntaxError)) {
+        throw e;
+      }
+    }
+  }
+  fs.copyFileSync(srcPath, destPath);
+  return true;
+}
+
 // Requirement 5: Synchronize JSON assets to runtime directory (libs/ktheme-runtime/src/main/resources/themes/)
 if (fs.existsSync(runtimeThemesDir)) {
   console.log(
@@ -1762,10 +1806,11 @@ if (fs.existsSync(runtimeThemesDir)) {
     const jsonFiles = fs
       .readdirSync(jsonDistDir)
       .filter((f) => f.endsWith(".json"));
+    let syncedRuntimeCount = 0;
     for (const file of jsonFiles) {
       const srcPath = path.join(jsonDistDir, file);
       const destPath = path.join(runtimeThemesDir, file);
-      fs.copyFileSync(srcPath, destPath);
+      if (syncJsonFile(srcPath, destPath)) syncedRuntimeCount++;
     }
     // Update index.txt
     const allRuntimeJson = fs
@@ -1778,7 +1823,7 @@ if (fs.existsSync(runtimeThemesDir)) {
       "utf8",
     );
     console.log(
-      `[build-tokens] Synchronized ${jsonFiles.length} theme files to runtime directory.`,
+      `[build-tokens] Synchronized ${syncedRuntimeCount} theme files to runtime directory.`,
     );
   }
 }
@@ -1797,8 +1842,7 @@ if (fs.existsSync(coreThemesDir)) {
       const srcPath = path.join(jsonDistDir, file);
       const destPath = path.join(coreThemesDir, file);
       if (fs.existsSync(destPath)) {
-        fs.copyFileSync(srcPath, destPath);
-        syncedCoreCount++;
+        if (syncJsonFile(srcPath, destPath)) syncedCoreCount++;
       }
     }
     console.log(

@@ -18,10 +18,6 @@
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#CF6679",
-    "onError": "#1F1F1F",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "primary": "#00AEEF",
     "onPrimary": "#00151F",
     "primaryContainer": "#0078D7",
@@ -34,6 +30,10 @@
     "onTertiary": "#001021",
     "tertiaryContainer": "#547D8F",
     "onTertiaryContainer": "#020608",
+    "error": "#CF6679",
+    "onError": "#1F1F1F",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "background": "#000000",
     "onBackground": "#F0F8FF",
     "surface": "#0F0F0F",
@@ -60,10 +60,10 @@
       "intensity": 0
     },
     "shadows": {
-      "enabled": false,
-      "elevation": 0,
-      "blur": 0,
-      "color": "#00000000"
+      "enabled": true,
+      "elevation": 3,
+      "blur": 6,
+      "color": "#00000055"
     }
   },
   "adaptation": {
