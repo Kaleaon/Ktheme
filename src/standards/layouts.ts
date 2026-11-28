@@ -1,7 +1,13 @@
 import data from "./layouts.v1.json";
 
 export type LayoutId =
-  "compose" | "terminal" | "sweep" | "tiles" | "glass" | "rules" | "press";
+  | "compose"
+  | "terminal"
+  | "sweep"
+  | "tiles"
+  | "glass"
+  | "rules"
+  | "press";
 export interface PivotStandard {
   pattern: string;
   appTitle?: string;
