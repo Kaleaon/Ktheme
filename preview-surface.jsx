@@ -606,8 +606,6 @@ function IconicSurface() {
                 background: "var(--lcars-orange)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
@@ -620,8 +618,6 @@ function IconicSurface() {
                 background: "var(--lcars-rose)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
@@ -634,8 +630,6 @@ function IconicSurface() {
                 background: "var(--lcars-violet)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
@@ -645,13 +639,9 @@ function IconicSurface() {
             </div>
             <div
               style={{
-                flex: 1,
                 background: "var(--lcars-orange)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
-                marginTop: 4,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
@@ -659,13 +649,34 @@ function IconicSurface() {
             >
               PEOPLE
             </div>
+            {/* frame.verticalEnd: the tall rail ends in a trapezoid cap, not a pill */}
+            <div
+              style={{
+                flex: 1,
+                background: "#9999CC",
+                minHeight: 8,
+              }}
+              aria-hidden="true"
+            />
+            <div
+              style={{
+                height: 14,
+                background: "var(--lcars-orange)",
+                clipPath: "polygon(0 0, 100% 0, 82% 100%, 0 100%)",
+              }}
+              aria-hidden="true"
+            />
           </div>
+          {/* frame.fieldGrid: faint grid behind the central content, per the open-field sample */}
           <div
             style={{
               padding: 10,
               display: "flex",
               flexDirection: "column",
               gap: 4,
+              backgroundImage:
+                "linear-gradient(rgba(153,153,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(153,153,255,.07) 1px, transparent 1px)",
+              backgroundSize: "36px 36px",
             }}
           >
             <div
