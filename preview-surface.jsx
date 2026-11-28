@@ -703,67 +703,20 @@ function IconicSurface() {
             </div>
           </div>
         </div>
-        {/* Metro */}
+        {/* Metro — pivot header (tiles.pivot), not a tile grid: the Tiles
+            nav is a sliding lowercase label row on the black field, with
+            the section content sliding 1:1 under it. No rounded card,
+            no tinted surface — chrome Zune forbids (study finding #7). */}
         <div
           style={{
-            background: "var(--metro-bg)",
-            borderRadius: 10,
+            background: "#000000",
             overflow: "hidden",
-            padding: 10,
             height: 200,
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gridTemplateRows: "1fr 1fr",
-            gap: 6,
           }}
         >
-          <div
-            style={{
-              background: "var(--metro-cyan)",
-              color: "#00151F",
-              padding: 8,
-              fontSize: 10,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-              alignItems: "flex-end",
-            }}
-          >
-            Mail
-            <br />4 new
-          </div>
-          <div
-            style={{
-              background: "var(--metro-blue)",
-              color: "#fff",
-              padding: 8,
-              fontSize: 10,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-              alignItems: "flex-end",
-            }}
-          >
-            Calendar
-          </div>
-          <div
-            style={{
-              background: "#005A9E",
-              color: "#fff",
-              padding: 8,
-              fontSize: 10,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-              alignItems: "flex-end",
-              gridColumn: "1 / -1",
-            }}
-          >
-            People · 18 updates
-          </div>
+          {/* window.PivotHeader: pivot-header.jsx loads before this file
+              (Ktheme.html) and exports the component on window. */}
+          <window.PivotHeader size="compact" />
         </div>
         {/* Aero */}
         <div
