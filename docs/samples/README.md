@@ -32,9 +32,12 @@ static uppercase app title, colour-only selected state (no underline,
 pill or bold), the next label peeking at the right edge, tap-a-label
 direct jumps, drag / arrow-key / step-link moves of exactly one
 section, cyclical wrap, and header + content translating as one strip
-with no parallax — all per `tiles.pivot`. Proposed (not
-Microsoft-published) values are the ones the study marks proposed:
+with no parallax — all per `tiles.pivot`. The WP7 UI Design and
+Interaction Guide v2.0 was extracted in full 2026-11-28 (K6) and
+publishes none of the three numbers, so they stay proposed:
 unselected-label grey, peek width, and the 280 ms ease-out settle.
+The casing, light weight, and 1:1 drag rules are now sourced from
+that guide (pp. 40, 86, 194–195).
 
 ## Notes
 

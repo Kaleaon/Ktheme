@@ -8,8 +8,11 @@ Learn, "Panorama control design guidelines for Windows Phone"
 (hh202912) and "Pivot control design guidelines for Windows Phone"
 (hh202919); modern WinUI Pivot page; Wikipedia, "Metro (design
 language)"; Windows Central, "The origin of the Metro UI design
-language" (2018). Where a value is our implementation choice rather
-than a published Microsoft value, it is marked **proposed**.
+language" (2018); and the **WP7 UI Design and Interaction Guide v2.0
+(Microsoft, July 2010, 101 pp.) — extracted 2026-11-28 (K6), see "What
+the WP7 Guide actually sources" below**. Where a value is our
+implementation choice rather than a published Microsoft value, it is
+marked **proposed**.
 
 ## What "full Zune" actually is
 
@@ -22,9 +25,13 @@ alive in motion, celebrate typography, content not chrome,
 authentically digital (no gloss, shadows, or skeuomorphism).
 
 - **Typography:** Segoe (Segoe WP on phone; Zune's own face was the
-  related Zegoe Light). Display type is light (weight ~300), never
-  bold; presence comes from size. Section/display labels are
-  **lowercase**. The app title is small, uppercase, and separate.
+  related Zegoe Light). Display type is the light face — **Segoe WP
+  Semi-light** on Windows Phone 7 (WP7 Guide p. 40), Segoe UI Light /
+  weight 300 on desktop — never bold; presence comes from size.
+  Section/display labels are **lowercase** (WP7 Guide pp. 194–195:
+  lowercase for page titles, list titles, list items). The app title
+  is small, uppercase, and separate (WP7 Guide p. 194: all caps for
+  application titles).
 - **Oversized, cropped type:** display words are deliberately cut by
   the screen edge. Cropping is the affordance that says "more this
   way". Never shrink a title to fit, wrap it, or ellipsise it.
@@ -65,24 +72,37 @@ The two patterns are different and must not be conflated:
 - Small uppercase app title sits static above the row; it does not
   slide.
 - Selected state is **colour only**: selected label full foreground,
-  unselected grey (proposed 45–60% opacity). Same size, same weight —
-  no underline (that's WinUI, not Zune), no pill, no bold.
+  unselected grey (proposed 45–60% opacity — the WP7 Guide publishes
+  no opacity value for unselected pivot labels, so this stays an
+  implementation choice). Same size, same weight — no underline
+  (that's WinUI, not Zune), no pill, no bold.
 - The next label peeks at the right edge (proposed 24–48 units on a
-  phone-width viewport) plus a sliver of its content. Never show all
-  labels at once — that's a tab bar.
-- Drag tracks the finger 1:1; swipe moves to the adjacent section
-  only; **tap on a label jumps directly to that section**; the row is
-  cyclical (last wraps to first). Settle on release: proposed
-  250–300 ms ease-out `cubic-bezier(0.1, 0.9, 0.2, 1)`, ~200 ms on a
-  fast flick, no bounce, no fade, no size animation.
-- Header row height is fixed. Maximum sections: 5 in carousel mode
-  (Microsoft guidance ranges from "four or fewer" to "about 6–7";
-  five one-word labels is the defensible limit — do not add a sixth
-  without splitting the hub).
+  phone-width viewport — no peek width is published in the WP7 Guide)
+  plus a sliver of its content. Never show all labels at once — that's
+  a tab bar.
+- Drag tracks the finger 1:1 — "flick moves the whole canvas" (WP7
+  Guide p. 86); swipe moves to the adjacent section only; **tap on a
+  label jumps directly to that section**; the row is cyclical (last
+  wraps to first). Settle on release: proposed 250–300 ms ease-out
+  `cubic-bezier(0.1, 0.9, 0.2, 1)`, ~200 ms on a fast flick, no
+  bounce, no fade, no size animation — the WP7 Guide publishes no
+  settle duration or easing (its built-in screen transitions are
+  system-reserved, p. 64), so the range stays proposed. The renderer
+  uses 280 ms, inside the range.
+- Header row height is fixed (WP7 Guide p. 174: "The pivot header is
+  a fixed height and cannot be changed"). Maximum sections: 5 in
+  carousel mode (Microsoft guidance ranges from "four or fewer" to
+  "about 6–7"; five one-word labels is the defensible limit — do not
+  add a sixth without splitting the hub). The WP7 Guide itself gives
+  no number, only "minimize the number of pivot pages" (p. 174), so 5
+  stays an implementation choice inside that instruction.
 - Forbidden inside a pivot section: horizontal-pan controls (a
   pannable map in Radar would fight the pivot swipe — Radar's
   in-pivot content is vertical-only, with tap-to-open for the full
-  map), sliders/edit controls, and nested Pivot/Panorama.
+  map), sliders/edit controls, and nested Pivot/Panorama (WP7 Guide
+  p. 174: "Pivot pages must not override the horizontal pan and flick
+  functionality"; "Never place a pivot control inside of another pivot
+  control" or inside a panorama).
 
 ### Honest gaps in the sources
 
@@ -90,13 +110,50 @@ The two patterns are different and must not be conflated:
   source (the Zune Brand Guidelines PDF did not render). The accent
   used here, `#D83B01`, is the Windows Phone accent-family orange
   already carried by the design repo's `metro_zune` palette — a
-  product decision, not a recovered brand value.
-- Microsoft's guideline text publishes no point-size table and no
-  settle duration/easing; the sizes and timings above marked
-  **proposed** are implementation choices consistent with the sourced
-  behaviour. The WP7 UI Design and Interaction Guide PDF (101 pp.,
-  downloaded during research) is the document that could replace them
-  with sourced values.
+  product decision, not a recovered brand value. The WP7 Guide does
+  publish a Metro orange, `#F09609` (p. 62), as one of the ten system
+  accent colours — that is the Windows Phone 7 Metro orange, not a
+  Zune brand value, and the minted `#D83B01` is unchanged; whether the
+  minted accent moves to the published Metro orange is an open
+  product call (DECISION X3).
+- The WP7 Guide was extracted in full 2026-11-28 (K6) and it contains
+  **no point-size table, no pivot peek width, no unselected-label
+  opacity, and no settle duration or easing** — so the three values
+  marked **proposed** above stay implementation choices, now labelled
+  with the negative result rather than standing as unsourced guesses.
+  What the guide does source is listed in the next section.
+
+### What the WP7 Guide v2.0 actually sources (K6, 2026-11-28)
+
+Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
+`~/workspace/ktheme-improvement/`; full page-referenced notes in
+`k6-wp7-extraction.md` there):
+
+- **Light face is Segoe WP Semi-light** (p. 40) — the five Segoe WP
+  styles are Regular, Bold, Semi-bold, Semi-light, Black. The
+  contract's `headerWeight` now names Semi-light.
+- **Type floor: avoid sizes smaller than 15 pt** (p. 40). This sits
+  against the contract's `minimumMetadata` 10 in every layout — queued
+  as K12 (is the field points, or another unit?).
+- **Lowercase for page/list titles, all caps for application titles**
+  (pp. 194–195) — the pivot casing rules are now sourced, not just
+  "per study".
+- **Pivot header fixed height, minimise pages, no text-length limit,
+  never override pan/flick, never nest** (p. 174) — all now cited in
+  the contract.
+- **"Flick moves the whole canvas"** (pp. 86–87) — sources the 1:1
+  strip translation and swipe-to-adjacent.
+- **Touch targets ≥ 9 mm / 34 px square, ≥ 2 mm / 8 px between
+  controls** (pp. 74–75) — a sourced floor the pivot label tap targets
+  must respect; the contract's 48-unit targets clear it.
+- **Metro accent palette** (p. 62): ten accents including orange
+  `#F09609`, blue `#1BA1E2`, red `#E51400`, green `#339933`, magenta
+  `#FF0097`, purple `#A200FF`, teal `#00ABA9`, lime `#8CBF26`, brown
+  `#996600`, pink `#E671B8`; dark/light backgrounds; default dark +
+  blue. Only the orange bears on this study (see the gap above).
+- **Built-in screen transitions are system-reserved** (pp. 64–65):
+  developers "cannot access them but may mimic them" — which is why no
+  settle duration exists to source.
 
 ## Audit of Metro/Tiles against the study (2026-11-28)
 
@@ -152,6 +209,11 @@ The two patterns are different and must not be conflated:
   draw rounded content cards; a true Zune sample is open-field type
   and lists, plus a working pivot header implementing the contract.
 - Extract the WP7 UI Guide PDF's typography/motion tables to replace
-  the proposed sizes/settle values with sourced ones.
+  the proposed sizes/settle values with sourced ones. — Done
+  2026-11-28 (K6): extracted in full; the guide publishes none of the
+  three proposed numbers, so they stay proposed with the negative
+  result recorded above. Follow-ups: K12 (`minimumMetadata` 10 vs the
+  guide's 15 pt floor) and X3 (minted accent `#D83B01` vs published
+  WP7 Metro orange `#F09609`).
 - Read the Zune Brand Guidelines palette pages before ever asserting
   an official Zune accent hex.
