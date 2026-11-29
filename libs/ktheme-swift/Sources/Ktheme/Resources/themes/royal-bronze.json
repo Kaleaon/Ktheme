@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "metadata": {
     "id": "royal-bronze",
     "name": "Royal Bronze",
@@ -62,5 +63,6 @@
       "blur": 8,
       "color": "#00000066"
     }
-  }
+  },
+  "adaptation": {}
 }

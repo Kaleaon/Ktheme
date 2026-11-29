@@ -56,6 +56,10 @@ const coreThemesDir = path.resolve(
   kthemeRoot,
   "libs/ktheme-core/src/main/resources/themes/examples",
 );
+const swiftThemesDir = path.resolve(
+  kthemeRoot,
+  "libs/ktheme-swift/Sources/Ktheme/Resources/themes",
+);
 
 if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
 if (!fs.existsSync(jsonDistDir)) fs.mkdirSync(jsonDistDir, { recursive: true });
@@ -1923,6 +1927,36 @@ if (fs.existsSync(coreThemesDir)) {
     }
     console.log(
       `[build-tokens] Synchronized ${syncedCoreCount} canonical theme files to core resources directory.`,
+    );
+  }
+}
+
+// Synchronize JSON assets to Swift resources directory
+// (libs/ktheme-swift/Sources/Ktheme/Resources/themes/). K7 found these
+// copies stale since 07c72ed — the build never synced Swift, so the
+// Nov 28 LCARS pass (86718a8) and the adaptation/schemaVersion additions
+// never reached the Swift presets. The Swift Theme type mirrors
+// themes/examples/*.json 1:1 (see Model/Theme.swift), so the copies must
+// track canonical exactly; syncJsonFile keeps the key-order-only churn
+// out, as for runtime/core.
+if (fs.existsSync(swiftThemesDir)) {
+  console.log(
+    `[build-tokens] Synchronizing theme JSON assets to ${swiftThemesDir}...`,
+  );
+  if (fs.existsSync(jsonDistDir)) {
+    const jsonFiles = fs
+      .readdirSync(jsonDistDir)
+      .filter((f) => f.endsWith(".json"));
+    let syncedSwiftCount = 0;
+    for (const file of jsonFiles) {
+      const srcPath = path.join(jsonDistDir, file);
+      const destPath = path.join(swiftThemesDir, file);
+      if (fs.existsSync(destPath)) {
+        if (syncJsonFile(srcPath, destPath)) syncedSwiftCount++;
+      }
+    }
+    console.log(
+      `[build-tokens] Synchronized ${syncedSwiftCount} canonical theme files to Swift resources directory.`,
     );
   }
 }

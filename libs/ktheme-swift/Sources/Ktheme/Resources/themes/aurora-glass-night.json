@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "metadata": {
     "id": "aurora-glass-night",
     "name": "Aurora Glass Night",
@@ -75,5 +76,6 @@
       "opacity": 0.18,
       "blendMode": "screen"
     }
-  }
+  },
+  "adaptation": {}
 }
