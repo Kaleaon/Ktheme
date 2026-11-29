@@ -488,8 +488,8 @@ function DSIconic() {
   const rules = [
     {
       name: "LCARS",
-      colors: ["#F2A65A", "#A485F7", "#C5678D", "#120C1C"],
-      keep: "Rail/sweep geometry · centered rail labels · pill borders · UPPERCASE",
+      colors: ["#FF9900", "#CC99CC", "#CC6699", "#000000"],
+      keep: "Rail/sweep geometry · every segment labelled with the real screen/data name · titles left-aligned with numeric code · pill borders · UPPERCASE",
       vary: "Palette by era (TNG warm, DS9 cool, VOY desaturated)",
       sample: <LCARSSample />,
     },
@@ -619,7 +619,7 @@ function LCARSSample() {
       style={{
         width: "100%",
         height: "100%",
-        background: "#120C1C",
+        background: "#000000",
         display: "grid",
         gridTemplateColumns: "30px 1fr",
         padding: 4,
@@ -629,38 +629,78 @@ function LCARSSample() {
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <div
           style={{
-            background: "#F2A65A",
-            borderTopLeftRadius: 12,
-            borderBottomLeftRadius: 12,
+            background: "#FF9900",
+            color: "#000000",
             height: 18,
+            fontSize: 6,
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
+        >
+          3D
+        </div>
+        <div
+          style={{
+            background: "#CC6699",
+            color: "#000000",
+            height: 18,
+            fontSize: 6,
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          CHAT
+        </div>
+        <div
+          style={{
+            background: "#CC99CC",
+            color: "#000000",
+            height: 18,
+            fontSize: 6,
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          RADAR
+        </div>
+        {/* frame.verticalEnd: tall rail ends in a trapezoid cap, not a pill */}
+        <div
+          style={{ flex: 1, background: "#9999CC", minHeight: 4 }}
+          aria-hidden="true"
         />
         <div
           style={{
-            background: "#C5678D",
-            borderTopLeftRadius: 12,
-            borderBottomLeftRadius: 12,
-            height: 18,
+            height: 8,
+            background: "#FF9900",
+            clipPath: "polygon(0 0, 100% 0, 82% 100%, 0 100%)",
           }}
-        />
-        <div
-          style={{
-            background: "#A485F7",
-            borderTopLeftRadius: 12,
-            borderBottomLeftRadius: 12,
-            flex: 1,
-          }}
+          aria-hidden="true"
         />
       </div>
+      {/* frame.fieldGrid: faint grid behind the central content, per the open-field sample */}
       <div
-        style={{ display: "flex", flexDirection: "column", gap: 3, padding: 4 }}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 3,
+          padding: 4,
+          backgroundImage:
+            "linear-gradient(rgba(153,153,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(153,153,255,.07) 1px, transparent 1px)",
+          backgroundSize: "12px 12px",
+        }}
       >
-        <div style={{ background: "#F2A65A", height: 8, borderRadius: 4 }} />
-        <div style={{ fontSize: 7, color: "#F2A65A", letterSpacing: 1 }}>
-          STARDATE
+        <div style={{ background: "#FF9900", height: 8, borderRadius: 4 }} />
+        <div style={{ fontSize: 7, color: "#FF9900", letterSpacing: 1 }}>
+          RADAR · 1020
         </div>
         <div style={{ fontSize: 9, color: "#F3E9FF", fontWeight: 700 }}>
-          47634.4
+          12 NEARBY
         </div>
       </div>
     </div>
@@ -706,64 +746,19 @@ function AeroSample() {
   );
 }
 function MetroSample() {
+  // Tiles nav is a pivot header (tiles.pivot), not a tile grid: lowercase
+  // Segoe Light labels slide 1:1 with their section content on the black
+  // field. window.PivotHeader comes from pivot-header.jsx (Ktheme.html).
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
-        background: "#001A33",
-        padding: 4,
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 3,
+        background: "#000000",
+        overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          background: "#00AEEF",
-          color: "#00151F",
-          padding: 4,
-          fontSize: 7,
-          fontWeight: 800,
-          textTransform: "uppercase",
-          letterSpacing: 0.6,
-          display: "flex",
-          alignItems: "flex-end",
-        }}
-      >
-        Mail
-      </div>
-      <div
-        style={{
-          background: "#0078D7",
-          color: "#fff",
-          padding: 4,
-          fontSize: 7,
-          fontWeight: 800,
-          textTransform: "uppercase",
-          letterSpacing: 0.6,
-          display: "flex",
-          alignItems: "flex-end",
-        }}
-      >
-        Cal
-      </div>
-      <div
-        style={{
-          background: "#005A9E",
-          color: "#fff",
-          padding: 4,
-          fontSize: 7,
-          fontWeight: 800,
-          textTransform: "uppercase",
-          letterSpacing: 0.6,
-          gridColumn: "1 / -1",
-          display: "flex",
-          alignItems: "flex-end",
-        }}
-      >
-        People
-      </div>
+      <window.PivotHeader size="mini" />
     </div>
   );
 }

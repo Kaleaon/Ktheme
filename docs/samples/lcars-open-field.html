@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Linkpoint Radar · 1020 — Sweep Console (LCARS) open-field sample
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Palette: canonical Okuda roles as corrected in lcars-tng.json.
+     Orange #FF9900, peach #FFCC99, lilac #CC99CC, periwinkle #9999CC,
+     mauve #CC6699, blue #9999FF, alert red #FF0000 / #FF6666. */
+      :root {
+        --field: #000000;
+        --orange: #ff9900;
+        --peach: #ffcc99;
+        --lilac: #cc99cc;
+        --periwinkle: #9999cc;
+        --mauve: #cc6699;
+        --blue: #9999ff;
+        --alert: #ff0000;
+        --alert-text: #ff6666;
+        --scan: #66ff99;
+        --ink-on-fill: #000000;
+        --rail: 76px;
+        --gap: 4px;
+        --bar: 28px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #111;
+        color: #eee;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .page {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1.sample-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 4px;
+      }
+      p.sample-sub {
+        margin: 0 0 20px;
+        color: #bbb;
+        font-size: 14px;
+        max-width: 70ch;
+      }
+
+      /* ============ THE CONSOLE (everything inside is the sample) ============ */
+      .console {
+        background: var(--field);
+        font-family: "Antonio", "Arial Narrow", Arial, sans-serif;
+        text-transform: uppercase;
+        padding: 0 0 10px 0;
+        /* The frame is the border: no outline, no rounded card, no shadow. */
+      }
+      /* Top row: elliptical elbow + title bar */
+      .toprow {
+        display: flex;
+        align-items: flex-start;
+      }
+      .elbow {
+        flex: 0 0 auto;
+        display: block;
+      }
+      .titlebar {
+        flex: 1 1 auto;
+        height: var(--bar);
+        background: var(--orange);
+        color: var(--ink-on-fill);
+        display: flex;
+        align-items: center;
+        margin-left: 0;
+        border-radius: 0 999px 999px 0; /* pill cap on the free end only */
+        padding: 0 18px 0 14px;
+        gap: 16px;
+        min-width: 0;
+      }
+      .titlebar .title {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+      }
+      .titlebar .titlefill {
+        flex: 1 1 auto;
+        height: 10px;
+        background: var(--peach);
+      }
+      .titlebar .codechip {
+        background: var(--periwinkle);
+        color: var(--ink-on-fill);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        padding: 2px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      /* Body row: rail + open field */
+      .bodyrow {
+        display: flex;
+        gap: 10px;
+        margin-top: 0;
+      }
+      .rail {
+        flex: 0 0 var(--rail);
+        width: var(--rail);
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap);
+      }
+      .rail .seg {
+        border: 0;
+        cursor: pointer;
+        text-align: center;
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--ink-on-fill);
+        padding: 10px 2px;
+        line-height: 1.15;
+        border-radius: 0; /* square rail segments */
+      }
+      .rail .seg:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+      .rail .seg.current {
+        box-shadow:
+          inset 0 0 0 3px var(--field),
+          inset 0 0 0 5px currentColor;
+      }
+      .rail .spacer {
+        flex: 1 1 auto;
+        min-height: 26px;
+        background: var(--periwinkle);
+      }
+      /* trapezoid cap terminating the tall rail (frame.verticalEnd) */
+      .rail .trapcap {
+        height: 22px;
+        background: var(--orange);
+        clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+      }
+      .field {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 6px 6px 0 2px;
+      }
+      .fieldgrid {
+        display: flex;
+        gap: 18px;
+      }
+      .col {
+        font-size: 13.5px;
+        line-height: 1.5;
+        letter-spacing: 0.1em;
+      }
+      .col.narrow {
+        flex: 0 0 148px;
+      }
+      .col.wide {
+        flex: 0 0 168px;
+        text-align: left;
+      }
+      .col .lbl {
+        color: var(--periwinkle);
+      }
+      .col .val {
+        color: var(--peach);
+      }
+      .col .val.blue {
+        color: var(--blue);
+      }
+      .col .val.lilac {
+        color: var(--lilac);
+      }
+      .col .row {
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .col .head {
+        color: var(--ink-on-fill);
+        background: var(--lilac);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        padding: 2px 8px;
+        margin-bottom: 6px;
+        text-align: center;
+      }
+      .col .head.orange {
+        background: var(--orange);
+      }
+      /* Central subject: radar scope, open on black over a faint grid */
+      .scopewrap {
+        flex: 1 1 auto;
+        min-width: 240px;
+        position: relative;
+        background-image: linear-gradient(
+            rgba(153, 153, 255, 0.07) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(153, 153, 255, 0.07) 1px, transparent 1px);
+        background-size: 36px 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 0;
+      }
+      .scope {
+        width: min(340px, 90%);
+        height: auto;
+        display: block;
+      }
+      /* Actionable segments: filled pills, black labels (Bridge Aft grammar) */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--gap);
+        margin-top: 14px;
+      }
+      .actions .pill {
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--ink-on-fill);
+        padding: 6px 22px;
+        border-radius: 999px;
+      }
+      .actions .pill:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+      /* Warning: red TEXT on the normal black panel. Nothing else turns red. */
+      .warning {
+        margin-top: 12px;
+        color: var(--alert-text);
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+      }
+      .warning b {
+        color: var(--alert);
+        font-weight: 700;
+      }
+      /* Footer bar with a labelled segment */
+      .footerbar {
+        display: flex;
+        gap: var(--gap);
+        margin-top: 14px;
+        height: 24px;
+      }
+      .footerbar .fseg {
+        background: var(--periwinkle);
+        color: var(--ink-on-fill);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+      }
+      .footerbar .fbar {
+        flex: 1 1 auto;
+        background: var(--orange);
+        border-radius: 0 999px 999px 0;
+      }
+      .footerbar .fread {
+        color: var(--peach);
+        font-size: 13.5px;
+        letter-spacing: 0.12em;
+        display: flex;
+        align-items: center;
+        padding: 0 6px;
+        white-space: nowrap;
+      }
+
+      /* ============ Notes (page chrome, NOT part of the console) ============ */
+      .notes {
+        margin-top: 28px;
+        background: #1b1b1b;
+        border: 1px solid #333;
+        padding: 18px 20px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #ddd;
+        text-transform: none;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .notes h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+        color: #fff;
+      }
+      .notes ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      .notes li {
+        margin: 4px 0;
+      }
+      .notes code {
+        background: #000;
+        padding: 0 4px;
+        color: #ffcc99;
+      }
+      @media (max-width: 760px) {
+        .col.narrow {
+          display: none;
+        }
+        .titlebar .titlefill {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1 class="sample-title">Sweep Console — LCARS open-field sample</h1>
+      <p class="sample-sub">
+        A Linkpoint Radar screen drawn to the Sweep frame contract in
+        <i>src/standards/layouts.v1.json</i> and the grammar in
+        <i>docs/lcars-tng-panels-study.md</i>. Everything inside the black
+        console below is the sample; the grey notes after it are not.
+      </p>
+
+      <div
+        class="console"
+        role="region"
+        aria-label="Linkpoint radar console sample"
+      >
+        <div class="toprow">
+          <!-- Elliptical console elbow. NOT a circular donut: the band is the
+           area between an outer quarter-ELLIPSE (rx 170, ry 88) and an
+           inner quarter-CIRCLE band (rx 94, ry 60) sharing one centre at
+           (170, 88) — outer = inner + rail horizontally (94 + 76),
+           inner + bar vertically (60 + 28), per frame.outerRadiusRule.
+           It is rail-thick (76) where it meets the rail and bar-thin (28)
+           where it meets the title bar. Pure frame: no label. -->
+          <svg
+            class="elbow"
+            width="170"
+            height="88"
+            viewBox="0 0 170 88"
+            aria-hidden="true"
+          >
+            <path
+              fill="#FF9900"
+              d="M0,88 L0,0 A170,88 0 0 1 170,88 L76,88 A94,60 0 0 0 0,28 Z"
+            />
+          </svg>
+          <div class="titlebar">
+            <span class="title">Radar &middot; 1020</span>
+            <span class="titlefill" aria-hidden="true"></span>
+            <span class="codechip">Linkpoint</span>
+          </div>
+        </div>
+
+        <div class="bodyrow">
+          <nav class="rail" aria-label="Screen navigation">
+            <button class="seg" style="background: #ffcc99">3D View</button>
+            <button class="seg" style="background: #9999cc">Map</button>
+            <button
+              class="seg current"
+              style="background: #ff9900; color: #000"
+              aria-current="page"
+            >
+              Radar
+            </button>
+            <button class="seg" style="background: #cc99cc">Chat</button>
+            <button class="seg" style="background: #cc6699">Friends</button>
+            <button class="seg" style="background: #9999ff">Inventory</button>
+            <button class="seg" style="background: #ffcc99">Settings</button>
+            <div class="spacer" aria-hidden="true"></div>
+            <div class="trapcap" aria-hidden="true"></div>
+          </nav>
+
+          <div class="field">
+            <div class="fieldgrid">
+              <div class="col narrow" aria-label="Radar readouts, left column">
+                <div class="head">Sensor</div>
+                <div class="row">
+                  <span class="lbl">Range</span> <span class="val">512 M</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Sweep</span> <span class="val">Active</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Mode</span>
+                  <span class="val blue">Avatars</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Filter</span>
+                  <span class="val blue">Friends</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Grid</span> <span class="val">Region</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Update</span> <span class="val">2 Sec</span>
+                </div>
+              </div>
+
+              <div class="scopewrap">
+                <svg
+                  class="scope"
+                  viewBox="0 0 300 300"
+                  role="img"
+                  aria-label="Radar scope: twelve avatars nearby, two friends highlighted"
+                >
+                  <circle
+                    cx="150"
+                    cy="150"
+                    r="142"
+                    fill="none"
+                    stroke="#9999CC"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="150"
+                    cy="150"
+                    r="96"
+                    fill="none"
+                    stroke="#9999CC"
+                    stroke-width="1"
+                  />
+                  <circle
+                    cx="150"
+                    cy="150"
+                    r="50"
+                    fill="none"
+                    stroke="#9999CC"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="150"
+                    y1="8"
+                    x2="150"
+                    y2="292"
+                    stroke="#9999CC"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="8"
+                    y1="150"
+                    x2="292"
+                    y2="150"
+                    stroke="#9999CC"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M150,150 L150,8 A142,142 0 0 1 218,32 Z"
+                    fill="#66FF99"
+                    opacity="0.20"
+                  />
+                  <line
+                    x1="150"
+                    y1="150"
+                    x2="218"
+                    y2="32"
+                    stroke="#66FF99"
+                    stroke-width="2"
+                  />
+                  <!-- contacts: peach = avatar, lilac = friend, blue = object -->
+                  <circle cx="196" cy="96" r="5" fill="#FFCC99" />
+                  <circle cx="104" cy="118" r="5" fill="#CC99CC" />
+                  <circle cx="228" cy="196" r="5" fill="#FFCC99" />
+                  <circle cx="88" cy="212" r="5" fill="#FFCC99" />
+                  <circle cx="168" cy="238" r="5" fill="#9999FF" />
+                  <circle cx="62" cy="150" r="5" fill="#FFCC99" />
+                  <circle cx="150" cy="66" r="5" fill="#CC99CC" />
+                  <circle cx="238" cy="120" r="4" fill="#FFCC99" />
+                  <circle cx="120" cy="180" r="4" fill="#FFCC99" />
+                  <circle cx="186" cy="160" r="4" fill="#FFCC99" />
+                  <circle cx="96" cy="84" r="4" fill="#FFCC99" />
+                  <circle cx="210" cy="252" r="4" fill="#FFCC99" />
+                  <circle cx="150" cy="150" r="4" fill="#FFFFFF" />
+                </svg>
+              </div>
+
+              <div class="col wide" aria-label="Radar readouts, right column">
+                <div class="head orange">Nearby</div>
+                <div class="row">
+                  <span class="lbl">Avatars</span> <span class="val">12</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Friends</span>
+                  <span class="val lilac">2</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Objects</span>
+                  <span class="val blue">1</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Nearest</span> <span class="val">18 M</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Link</span>
+                  <span class="val">Connected</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions" role="group" aria-label="Radar actions">
+              <button class="pill" style="background: #ff9900">Scan</button>
+              <button class="pill" style="background: #9999ff">Track</button>
+              <button class="pill" style="background: #cc99cc">Message</button>
+              <button class="pill" style="background: #ffcc99">Teleport</button>
+            </div>
+
+            <p class="warning">
+              <b>Warning</b> &mdash; signal weak: 1 of 12 contacts unresolved
+              beyond 400 M
+            </p>
+
+            <div class="footerbar">
+              <span class="fseg">Radar &middot; 1020</span>
+              <span class="fbar" aria-hidden="true"></span>
+              <span class="fread">Link &middot; Connected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="notes">
+        <h2>Which contract rules this sample demonstrates</h2>
+        <ul>
+          <li>
+            <b>Black field, open content</b> (<code>frame.field: #000000</code>)
+            — readouts and the scope sit directly on black. There are no rounded
+            content cards anywhere in the console; the coloured frame is the
+            only border.
+          </li>
+          <li>
+            <b>Elliptical console elbow</b> (<code>frame.outerRadiusRule</code>)
+            — the top-left sweep is the band between an outer quarter-ellipse
+            and an inner quarter-circle sharing one centre, rail-thick into the
+            rail and bar-thin into the bar. A uniform circular donut arc would
+            violate the rule. (In-content panels would use 90&deg; elbows
+            instead — study point 2.)
+          </li>
+          <li>
+            <b>Title in the bar</b> (<code>frame.titleStyle</code>) —
+            &ldquo;RADAR &middot; 1020&rdquo; is left-aligned, uppercase
+            condensed, black on the filled orange bar, using the canonical
+            screen code for Radar from the study&rsquo;s code table.
+          </li>
+          <li>
+            <b>Every segment labelled</b> (<code>frame.labelling</code>) — each
+            rail segment names the real screen it opens (3D VIEW, MAP, RADAR,
+            CHAT, FRIENDS, INVENTORY, SETTINGS). Only pure frame — the elbow,
+            spacer bar and trapezoid cap — carries no label.
+          </li>
+          <li>
+            <b>Readout vs. actionable</b> (<code>frame.segmentSemantics</code>)
+            — coloured text on black (RANGE 512 M, AVATARS 12, LINK CONNECTED)
+            is display only. Filled segments with black labels (rail, SCAN /
+            TRACK / MESSAGE / TELEPORT pills) are the controls.
+          </li>
+          <li>
+            <b>Red is rationed</b> — the only red on the panel is warning
+            <i>text</i> on the normal black field. No red panel, no red icon, no
+            flashing.
+          </li>
+          <li>
+            <b>Frame terminators</b> — horizontal bars end in pill caps; the
+            tall rail ends in the trapezoid cap named by
+            <code>frame.verticalEnd</code>.
+          </li>
+          <li>
+            <b>Faint field grid</b> (<code>frame.fieldGrid</code>) — the scope
+            sits over a faint grid, as the central diagrams do on the reference
+            panels.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

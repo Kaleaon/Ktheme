@@ -7,14 +7,14 @@
     "version": "1.0.0",
     "tags": ["built-in", "linkpoint"],
     "createdAt": "2026-10-02T00:00:00.000Z",
-    "updatedAt": "2026-10-02T00:00:00.000Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#B91C1C",
-    "onError": "#FFFFFF",
+    "error": "#E55555",
+    "onError": "#1E1E1E",
     "errorContainer": "#EF4444",
-    "onErrorContainer": "#FEF2F2",
+    "onErrorContainer": "#3D0505",
     "primary": "#E5A00D",
     "onPrimary": "#1E1E1E",
     "secondary": "#B8860B",
@@ -23,7 +23,22 @@
     "onBackground": "#E6E1E5",
     "surface": "#2A2A2A",
     "onSurface": "#E6E1E5",
-    "onSurfaceVariant": "#CAC4D0"
+    "onSurfaceVariant": "#CAC4D0",
+    "primaryContainer": "#59410C",
+    "onPrimaryContainer": "#FFFFFF",
+    "secondaryContainer": "#48360A",
+    "onSecondaryContainer": "#FFFFFF",
+    "tertiary": "#77B80B",
+    "onTertiary": "#0B0B0F",
+    "tertiaryContainer": "#31480A",
+    "onTertiaryContainer": "#FFFFFF",
+    "surfaceVariant": "#414040",
+    "outline": "#7F7C7E",
+    "outlineVariant": "#535253",
+    "scrim": "#000000",
+    "inverseSurface": "#E6E1E5",
+    "inverseOnSurface": "#1E1E1E",
+    "inversePrimary": "#F2AD1A"
   },
   "schemaVersion": 2,
   "adaptation": {}

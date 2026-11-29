@@ -8,14 +8,10 @@
     "version": "1.0.0",
     "tags": ["minimalist", "light", "reader"],
     "createdAt": "2026-02-15T20:42:39.611Z",
-    "updatedAt": "2026-02-15T20:42:39.611Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": false,
   "colorScheme": {
-    "error": "#BA1A1A",
-    "onError": "#FFFFFF",
-    "errorContainer": "#FFDAD6",
-    "onErrorContainer": "#410002",
     "primary": "#2C2C2C",
     "onPrimary": "#FAF9F6",
     "primaryContainer": "#454545",
@@ -27,7 +23,11 @@
     "tertiary": "#6B6B6B",
     "onTertiary": "#FAF9F6",
     "tertiaryContainer": "#828282",
-    "onTertiaryContainer": "#FAF9F6",
+    "onTertiaryContainer": "#1C180F",
+    "error": "#BA1A1A",
+    "onError": "#FFFFFF",
+    "errorContainer": "#FFDAD6",
+    "onErrorContainer": "#410002",
     "background": "#F0F0EB",
     "onBackground": "#2C2C2C",
     "surface": "#FAF9F6",

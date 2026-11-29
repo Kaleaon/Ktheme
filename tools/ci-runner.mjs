@@ -1083,12 +1083,18 @@ async function taskVisualSuite() {
   let targetUrl;
 
   const docsIndex = path.join(cwd, "docs/index.html");
+  const lcarsSample = path.join(cwd, "docs/samples/lcars-open-field.html");
   const kthemeHtml = path.join(cwd, "Ktheme.html");
   const rootIndex = path.join(cwd, "index.html");
+  let waitSelector = "#root > *";
 
   if (fs.existsSync(docsIndex)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/docs/index.html`;
+  } else if (fs.existsSync(lcarsSample)) {
+    server = await startServerHarness(cwd, customPort);
+    targetUrl = `${server.url}/docs/samples/lcars-open-field.html`;
+    waitSelector = "body > *";
   } else if (fs.existsSync(kthemeHtml)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/Ktheme.html`;
@@ -1126,8 +1132,9 @@ async function taskVisualSuite() {
         .goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 })
         .catch(() => {});
       await page
-        .waitForSelector("#root > *", { timeout: 20000 })
+        .waitForSelector(waitSelector, { timeout: 20000 })
         .catch(() => {});
+      await page.evaluate(() => document.fonts?.ready).catch(() => {});
       await page.waitForTimeout(500);
 
       // Attempt interactive panel triggers if available

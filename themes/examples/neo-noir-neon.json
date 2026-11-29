@@ -8,14 +8,10 @@
     "version": "1.0.0",
     "tags": ["metallic", "dramatic", "dark", "neo-noir", "neon", "cinematic"],
     "createdAt": "2026-02-16T13:00:59.876Z",
-    "updatedAt": "2026-02-16T13:00:59.876Z"
+    "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
-    "error": "#FF6B6B",
-    "onError": "#0A0A0A",
-    "errorContainer": "#CC0000",
-    "onErrorContainer": "#FFD9D9",
     "primary": "#AA43FF",
     "onPrimary": "#090A10",
     "primaryContainer": "#4B1D73",
@@ -28,6 +24,10 @@
     "onTertiary": "#2C0018",
     "tertiaryContainer": "#7A2454",
     "onTertiaryContainer": "#FFD1EA",
+    "error": "#FF6B6B",
+    "onError": "#0A0A0A",
+    "errorContainer": "#CC0000",
+    "onErrorContainer": "#FFDADA",
     "background": "#090A10",
     "onBackground": "#E7EAF7",
     "surface": "#111420",

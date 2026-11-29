@@ -581,11 +581,11 @@ function IconicSurface() {
       <div
         style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}
       >
-        {/* LCARS */}
+        {/* LCARS — open-field form (study finding #8): flat black
+            console, no rounded card; the frame is the only border. */}
         <div
           style={{
             background: "var(--lcars-bg)",
-            borderRadius: 10,
             overflow: "hidden",
             color: "#F3E9FF",
             display: "grid",
@@ -606,59 +606,77 @@ function IconicSurface() {
                 background: "var(--lcars-orange)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
               }}
             >
-              OPS
+              3D
             </div>
             <div
               style={{
                 background: "var(--lcars-rose)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
               }}
             >
-              NAV
+              CHAT
             </div>
             <div
               style={{
                 background: "var(--lcars-violet)",
                 color: "#1B0E24",
                 padding: "6px 8px",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
                 fontSize: 9,
                 fontWeight: 700,
                 letterSpacing: 1,
               }}
             >
-              SEC
+              RADAR
             </div>
             <div
               style={{
-                flex: 1,
                 background: "var(--lcars-orange)",
-                borderTopLeftRadius: 24,
-                borderBottomLeftRadius: 24,
-                marginTop: 4,
+                color: "#1B0E24",
+                padding: "6px 8px",
+                fontSize: 9,
+                fontWeight: 700,
+                letterSpacing: 1,
               }}
+            >
+              PEOPLE
+            </div>
+            {/* frame.verticalEnd: the tall rail ends in a trapezoid cap, not a pill */}
+            <div
+              style={{
+                flex: 1,
+                background: "#9999CC",
+                minHeight: 8,
+              }}
+              aria-hidden="true"
+            />
+            <div
+              style={{
+                height: 14,
+                background: "var(--lcars-orange)",
+                clipPath: "polygon(0 0, 100% 0, 82% 100%, 0 100%)",
+              }}
+              aria-hidden="true"
             />
           </div>
+          {/* frame.fieldGrid: faint grid behind the central content, per the open-field sample */}
           <div
             style={{
               padding: 10,
               display: "flex",
               flexDirection: "column",
               gap: 4,
+              backgroundImage:
+                "linear-gradient(rgba(153,153,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(153,153,255,.07) 1px, transparent 1px)",
+              backgroundSize: "36px 36px",
             }}
           >
             <div
@@ -677,77 +695,28 @@ function IconicSurface() {
                 marginTop: 4,
               }}
             >
-              SECTOR · 47
+              RADAR · 1020
             </div>
-            <div style={{ fontSize: 18, fontWeight: 700 }}>
-              STARDATE 47634.4
-            </div>
+            <div style={{ fontSize: 18, fontWeight: 700 }}>12 NEARBY</div>
             <div style={{ fontSize: 10, color: "rgba(243,233,255,.6)" }}>
-              SYSTEMS NOMINAL
+              LINK · CONNECTED
             </div>
           </div>
         </div>
-        {/* Metro */}
+        {/* Metro — pivot header (tiles.pivot), not a tile grid: the Tiles
+            nav is a sliding lowercase label row on the black field, with
+            the section content sliding 1:1 under it. No rounded card,
+            no tinted surface — chrome Zune forbids (study finding #7). */}
         <div
           style={{
-            background: "var(--metro-bg)",
-            borderRadius: 10,
+            background: "#000000",
             overflow: "hidden",
-            padding: 10,
             height: 200,
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gridTemplateRows: "1fr 1fr",
-            gap: 6,
           }}
         >
-          <div
-            style={{
-              background: "var(--metro-cyan)",
-              color: "#00151F",
-              padding: 8,
-              fontSize: 10,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-              alignItems: "flex-end",
-            }}
-          >
-            Mail
-            <br />4 new
-          </div>
-          <div
-            style={{
-              background: "var(--metro-blue)",
-              color: "#fff",
-              padding: 8,
-              fontSize: 10,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-              alignItems: "flex-end",
-            }}
-          >
-            Calendar
-          </div>
-          <div
-            style={{
-              background: "#005A9E",
-              color: "#fff",
-              padding: 8,
-              fontSize: 10,
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-              alignItems: "flex-end",
-              gridColumn: "1 / -1",
-            }}
-          >
-            People · 18 updates
-          </div>
+          {/* window.PivotHeader: pivot-header.jsx loads before this file
+              (Ktheme.html) and exports the component on window. */}
+          <window.PivotHeader size="compact" />
         </div>
         {/* Aero */}
         <div

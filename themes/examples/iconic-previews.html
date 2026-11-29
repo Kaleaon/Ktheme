@@ -59,12 +59,21 @@
           sans-serif;
       }
       .lcars {
-        background: #120c1c;
+        background: #000000;
         color: #f3e9ff;
       }
+      /* Open-field form (study finding #8): the LCARS panels are flat
+         black consoles, not rounded cards — no radius, border or shadow
+         on the panel, no rounded content box inside it. The coloured
+         frame (title bar, rail, sweep) is the only border. */
+      .panel.lcars {
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
       .lcars h2 {
-        background: #f2a65a;
-        color: #1b0e24;
+        background: #ff9900;
+        color: #000000;
         letter-spacing: 0.14em;
         font-weight: 800;
       }
@@ -75,17 +84,15 @@
       }
       .lcars .sweep {
         height: 18px;
-        background: #f2a65a;
+        background: #ff9900;
         border-top-right-radius: 22px;
         border-bottom-right-radius: 22px;
         margin-bottom: 10px;
       }
       .lcars .bar {
-        background: #f09f7f;
-        border-top-left-radius: 58px;
-        border-bottom-left-radius: 58px;
-        border-top-right-radius: 14px;
-        border-bottom-right-radius: 14px;
+        background: #ffcc99;
+        /* Square rail segment, per the open-field sample: rail segments
+           carry no radius; only free bar ends get pill caps (.sweep). */
         color: #2b1224;
         font-weight: 700;
         padding: 14px;
@@ -97,10 +104,10 @@
         text-align: center;
       }
       .lcars .content {
-        background: #1c132a;
-        border-radius: 14px;
+        /* Open on the black field: no rounded box, no coloured left
+           border. Readouts sit directly on black, as in the sample. */
+        background: #000000;
         padding: 14px;
-        border-left: 12px solid #c5678d;
       }
       .lcars .content p {
         text-transform: uppercase;
@@ -123,67 +130,141 @@
         color: #dff2ff;
       }
       .lcars.picard .content {
-        background: #0d233a;
-        border-left-color: #2a9be0;
-        box-shadow: inset 0 0 0 1px #53c8ff99;
+        /* Open on the panel's own dark field: no tinted card, no inset
+           outline — palette varies, the open-field form does not. */
+        background: transparent;
+        box-shadow: none;
       }
+      /* Metro — Tiles preview is the Zune pivot (tiles.pivot), not a tile
+         grid: black field, Segoe Light lowercase labels, colour-only
+         selection, header + content sliding 1:1. No cards, borders,
+         shadows or gradients — type and space only. */
       .metro {
-        background: #001a33;
-        color: #f0f8ff;
+        background: #000000;
+        color: #ffffff;
+        font-family:
+          "Segoe UI",
+          "Segoe WP",
+          -apple-system,
+          Arial,
+          sans-serif;
+        font-weight: 300;
       }
       .metro h2 {
         background: #00aeef;
         color: #00151f;
       }
-      .metro .tiles {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
+      .metro .pv-apptitle {
+        font-size: 12px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 0 0 8px;
+        font-weight: 400;
       }
-      .metro .appbar {
+      .metro .pv-viewport {
+        overflow: hidden;
+        outline: none;
+      }
+      .metro .pv-viewport:focus-visible {
+        outline: 1px solid rgba(255, 255, 255, 0.62);
+        outline-offset: 4px;
+      }
+      .metro .pv-hstrip {
+        display: flex;
+        align-items: baseline;
+        white-space: nowrap;
+        will-change: transform;
+        touch-action: pan-y;
+      }
+      .metro .pv-hstrip button {
+        appearance: none;
+        background: none;
+        border: 0;
+        margin: 0;
+        cursor: pointer;
+        font: inherit;
+        font-size: 32px;
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        text-transform: lowercase;
+        color: rgba(255, 255, 255, 0.52);
+        padding: 0 24px 4px 0;
+      }
+      .metro .pv-hstrip button[aria-selected="true"] {
+        color: #ffffff;
+      }
+      .metro .pv-hstrip button:focus-visible {
+        outline: 1px solid rgba(255, 255, 255, 0.62);
+        outline-offset: 2px;
+      }
+      .metro .pv-cstrip {
+        display: flex;
+        will-change: transform;
+        touch-action: pan-y;
+      }
+      .metro .pv-panel {
+        flex: 0 0 100%;
+        min-width: 0;
+        padding-right: 24px;
+      }
+      .metro .pv-panel .lede {
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 14px;
+        margin: 2px 0 10px;
+        line-height: 1.35;
+      }
+      .metro .pv-panel ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .metro .pv-panel li {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        font-size: 0.78rem;
+        align-items: baseline;
+        font-size: 16px;
+        padding: 5px 0;
+        text-transform: lowercase;
       }
-      .metro .appbar .accent {
-        background: #00aeef;
-        color: #00151f;
-        padding: 5px 10px;
-        border-radius: 0;
-        font-weight: 800;
+      .metro .pv-panel li .meta {
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 13px;
+        padding-left: 16px;
+        white-space: nowrap;
       }
-      .metro .tile {
-        border-radius: 0;
-        text-transform: uppercase;
-        font-weight: 700;
-        font-size: 0.8rem;
-        min-height: 74px;
+      .metro .pv-panel li .meta.accent {
+        color: #d83b01;
+      }
+      .metro .pv-stepnav {
         display: flex;
-        align-items: center;
-        justify-content: center;
+        gap: 34px;
+        margin-top: 14px;
+        padding-right: 24px;
       }
-      .metro .tile:nth-child(1) {
-        background: #0078d7;
+      .metro .pv-stepnav button {
+        appearance: none;
+        background: none;
+        border: 0;
+        margin: 0;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 300;
+        text-transform: lowercase;
+        color: rgba(255, 255, 255, 0.62);
+        padding: 4px 0;
       }
-      .metro .tile:nth-child(2) {
-        background: #005a9e;
+      .metro .pv-stepnav button:hover {
+        color: #ffffff;
       }
-      .metro .tile:nth-child(3) {
-        background: #2d89ef;
-        color: #001021;
+      .metro .pv-stepnav button:focus-visible {
+        outline: 1px solid rgba(255, 255, 255, 0.62);
+        outline-offset: 2px;
       }
-      .metro .tile:nth-child(4) {
-        background: #008299;
-      }
-      .metro .tile:nth-child(5) {
-        background: #2672ec;
-      }
-      .metro .tile:nth-child(6) {
-        background: #00a300;
+      .metro .pv-anim {
+        transition: transform 280ms cubic-bezier(0.1, 0.9, 0.2, 1);
       }
       .aero {
         background: #eaf7ff;
@@ -296,32 +377,35 @@
       <strong>same LCARS rail/sweep geometry</strong> and centered rail labels
       across eras, then vary only palette intent:
       <strong>TNG Warm</strong> (orange/magenta) vs
-      <strong>Picard Blue</strong> (hologram/electric blue). Frutiger Aero keeps
-      soft rounded glass panels with sky/nature colors and readable glossy
-      layering.
+      <strong>Picard Blue</strong> (hologram/electric blue — a later-era
+      variant, not TNG). Content sits open on the black field — no rounded
+      content cards; the coloured frame is the only border, rail segments are
+      square, and only free bar ends get pill caps. Frutiger Aero keeps soft
+      rounded glass panels with sky/nature colors and readable glossy layering.
     </p>
     <div class="grid">
       <section class="panel lcars">
         <h2 class="lcars-font">LCARS · TNG Warm</h2>
         <div class="body rail">
-          <div class="bar lcars-font">Ops Rail</div>
+          <div class="bar lcars-font">Radar</div>
           <div class="content">
             <div class="sweep"></div>
-            <strong>Console panel</strong>
+            <strong>Nearby avatars · 1020</strong>
             <p class="lcars-font">
-              Compact layout, pill geometry, and warm command accents.
+              12 nearby · link connected · all labels name the real screen and
+              data.
             </p>
           </div>
         </div>
       </section>
 
       <section class="panel lcars picard">
-        <h2 class="lcars-font">LCARS · Picard Blue</h2>
+        <h2 class="lcars-font">LCARS · Picard-era variant</h2>
         <div class="body rail">
-          <div class="bar lcars-font">Ops Rail</div>
+          <div class="bar lcars-font">Chat</div>
           <div class="content">
             <div class="sweep"></div>
-            <strong>Console panel</strong>
+            <strong>Local chat · 2010</strong>
             <p class="lcars-font">
               Same LCARS format with shaded hologram/electric-blue presentation.
             </p>
@@ -332,17 +416,24 @@
       <section class="panel metro">
         <h2>Windows Phone Metro</h2>
         <div class="body">
-          <div class="appbar">
-            <span>Start</span>
-            <span class="accent">Accent</span>
+          <p class="pv-apptitle">Linkpoint</p>
+          <div
+            class="pv-viewport"
+            id="pv-viewport"
+            tabindex="0"
+            aria-label="Linkpoint sections. Use left and right arrow keys to move one section."
+          >
+            <div
+              class="pv-hstrip"
+              id="pv-hstrip"
+              role="tablist"
+              aria-label="Sections"
+            ></div>
+            <div class="pv-cstrip" id="pv-cstrip"></div>
           </div>
-          <div class="tiles">
-            <div class="tile">People</div>
-            <div class="tile">Music</div>
-            <div class="tile">Office</div>
-            <div class="tile">Maps</div>
-            <div class="tile">Store</div>
-            <div class="tile">Photos</div>
+          <div class="pv-stepnav">
+            <button type="button" id="pv-prev">&lsaquo; previous</button>
+            <button type="button" id="pv-next">next &rsaquo;</button>
           </div>
         </div>
       </section>
@@ -391,5 +482,213 @@
         </div>
       </section>
     </div>
+    <script>
+      // Metro pivot — same behaviour as docs/samples/zune-pivot.html, ported
+      // for this static page: tripled label/content strips so the cyclical
+      // wrap animates, tap jumps, drag / arrow keys / step links move one
+      // section, header + content translate 1:1 with no parallax.
+      (function () {
+        "use strict";
+        var SECTIONS = [
+          {
+            id: "3d",
+            lede: "the world, where you left it",
+            rows: [
+              ["resume in world", "last position"],
+              ["landmarks", "6 saved"],
+              ["home", "1 parcel"],
+              ["camera", "free"],
+            ],
+          },
+          {
+            id: "chat",
+            lede: "conversations around you",
+            rows: [
+              ["local chat", "3 talking"],
+              ["friends im", "2 unread", "accent"],
+              ["groups", "5 active"],
+              ["notices", "1 new", "accent"],
+            ],
+          },
+          {
+            id: "radar",
+            lede: "who and what is near — list only, tap a row for the full map",
+            rows: [
+              ["avatars nearby", "12"],
+              ["friends nearby", "2"],
+              ["nearest", "18 m"],
+              ["objects", "36"],
+            ],
+          },
+          {
+            id: "people",
+            lede: "friends, groups and requests",
+            rows: [
+              ["friends online", "12"],
+              ["groups", "5"],
+              ["requests", "1 new", "accent"],
+              ["mute list", "3"],
+            ],
+          },
+          {
+            id: "inventory",
+            lede: "everything you own",
+            rows: [
+              ["objects", "1,204"],
+              ["clothing", "312"],
+              ["outfits", "18 saved"],
+              ["received", "4"],
+            ],
+          },
+        ];
+        var N = SECTIONS.length;
+        var viewport = document.getElementById("pv-viewport");
+        var hstrip = document.getElementById("pv-hstrip");
+        var cstrip = document.getElementById("pv-cstrip");
+
+        var labels = [];
+        for (var copy = 0; copy < 3; copy++) {
+          SECTIONS.forEach(function (s, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = s.id;
+            b.setAttribute("role", "tab");
+            b.dataset.section = i;
+            b.addEventListener("click", function () {
+              if (suppressClick) return;
+              jumpTo(i);
+            });
+            hstrip.appendChild(b);
+            labels.push(b);
+          });
+        }
+        for (var pcopy = 0; pcopy < 3; pcopy++) {
+          SECTIONS.forEach(function (s) {
+            var p = document.createElement("section");
+            p.className = "pv-panel";
+            p.setAttribute("role", "tabpanel");
+            var html = '<p class="lede">' + s.lede + "</p><ul>";
+            s.rows.forEach(function (r) {
+              html +=
+                "<li><span>" +
+                r[0] +
+                '</span><span class="meta' +
+                (r[2] ? " accent" : "") +
+                '">' +
+                r[1] +
+                "</span></li>";
+            });
+            p.innerHTML = html + "</ul>";
+            cstrip.appendChild(p);
+          });
+        }
+
+        var pos = N;
+        var offsets = [];
+        function measure() {
+          offsets = labels.map(function (b) {
+            return b.offsetLeft;
+          });
+        }
+        function headerX(p) {
+          return -offsets[p];
+        }
+        function contentX(p) {
+          return -p * viewport.clientWidth;
+        }
+        function apply(dx, animate) {
+          [hstrip, cstrip].forEach(function (el) {
+            el.classList.toggle("pv-anim", !!animate);
+          });
+          hstrip.style.transform =
+            "translateX(" + (headerX(pos) + (dx || 0)) + "px)";
+          cstrip.style.transform =
+            "translateX(" + (contentX(pos) + (dx || 0)) + "px)";
+        }
+        function markSelected() {
+          labels.forEach(function (b, i) {
+            b.setAttribute("aria-selected", i === pos ? "true" : "false");
+            b.tabIndex = i === pos ? 0 : -1;
+          });
+        }
+        function normalise() {
+          if (pos < N) pos += N;
+          else if (pos >= 2 * N) pos -= N;
+          apply(0, false);
+        }
+        function settleTo(target) {
+          pos = target;
+          apply(0, true);
+          markSelected();
+          window.setTimeout(normalise, 300);
+        }
+        function step(dir) {
+          settleTo(pos + dir);
+        }
+        function jumpTo(i) {
+          settleTo(N + i);
+        }
+
+        document
+          .getElementById("pv-prev")
+          .addEventListener("click", function () {
+            step(-1);
+          });
+        document
+          .getElementById("pv-next")
+          .addEventListener("click", function () {
+            step(1);
+          });
+        viewport.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            step(1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            step(-1);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            jumpTo(0);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            jumpTo(N - 1);
+          }
+        });
+
+        var drag = null,
+          suppressClick = false;
+        viewport.addEventListener("pointerdown", function (e) {
+          drag = { x: e.clientX, dx: 0 };
+          viewport.setPointerCapture(e.pointerId);
+        });
+        viewport.addEventListener("pointermove", function (e) {
+          if (!drag) return;
+          drag.dx = e.clientX - drag.x;
+          if (Math.abs(drag.dx) > 4) suppressClick = true;
+          apply(drag.dx, false);
+        });
+        function endDrag() {
+          if (!drag) return;
+          var dx = drag.dx;
+          drag = null;
+          if (dx <= -60) step(1);
+          else if (dx >= 60) step(-1);
+          else apply(0, true);
+          window.setTimeout(function () {
+            suppressClick = false;
+          }, 50);
+        }
+        viewport.addEventListener("pointerup", endDrag);
+        viewport.addEventListener("pointercancel", endDrag);
+
+        window.addEventListener("resize", function () {
+          measure();
+          apply(0, false);
+        });
+        measure();
+        apply(0, false);
+        markSelected();
+      })();
+    </script>
   </body>
 </html>

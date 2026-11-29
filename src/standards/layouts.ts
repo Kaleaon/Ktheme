@@ -8,6 +8,23 @@ export type LayoutId =
   | "glass"
   | "rules"
   | "press";
+export interface PivotStandard {
+  pattern: string;
+  appTitle?: string;
+  labels: string;
+  headerWeight?: string;
+  selectedState: string;
+  peek?: string;
+  drag: string;
+  parallax?: string;
+  settle?: string;
+  tap: string;
+  swipe: string;
+  wrap: string;
+  maxSections: number;
+  forbiddenInside?: string[];
+}
+
 export interface LayoutStandard {
   id: LayoutId;
   name: string;
@@ -51,7 +68,13 @@ export interface LayoutStandard {
     feedback: string;
     variants: string;
     deviations: string[];
+    titleStyle?: string;
+    verticalEnd?: string;
+    fieldGrid?: string;
+    segmentSemantics?: string;
+    labelling?: string;
   };
+  pivot?: PivotStandard;
 }
 export interface LayoutStandardsDocument {
   version: number;
