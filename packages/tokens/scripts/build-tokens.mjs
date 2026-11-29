@@ -33,9 +33,13 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // survives only as the semantic warning colour"); sky1/sky2/gnd/gnd2 are
 // PALETTES-only scene gradients with no canonical source. lcars_blue and
 // metro_magenta are mockup-only pending Joe (queue X1) and are NOT
-// canonicalised here. linkpoint-cobalt/gold have no PALETTES entry yet
-// (queue follow-up). Do NOT hand-edit dist to paper over drift —
-// re-sync the table, rebuild, and re-verify WCAG on the on*/base pairs.
+// canonicalised here. linkpoint-cobalt/gold gained entries in queue K10
+// (2026-11-28): warn is a vivid amber #F59E0B for both (distinct from
+// cobalt's sky-blue primary and gold's muted metallic-gold primary);
+// cobalt's scene gradient follows its metallic cobalt blues, gold's
+// mirrors navy-gold's navy scene values. Do NOT hand-edit dist to paper
+// over drift — re-sync the table, rebuild, and re-verify WCAG on the
+// on*/base pairs.
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -300,6 +304,64 @@ const PALETTES = {
       gnd2: "#0a1630",
     },
     "navy-gold, metallic gold on navy",
+  ),
+  cobalt: mkPal(
+    "Linkpoint Cobalt",
+    {
+      bg: "#030712",
+      surf: "#111827",
+      surf2: "#1F2937",
+      ink: "#F9FAFB",
+      ink2: "#9CA3AF",
+      pri: "#38BDF8",
+      onpri: "#030712",
+      priC: "#0369A1",
+      onpriC: "#E0F2FE",
+      sec: "#818CF8",
+      onsec: "#030712",
+      sec2: "#F43F5E",
+      bdg: "#818CF8",
+      onbdg: "#030712",
+      info: "#F43F5E",
+      outv: "#1F2937",
+      ok: "#38BDF8",
+      err: "#EF4444",
+      warn: "#F59E0B",
+      sky1: "#123a6b",
+      sky2: "#0a2038",
+      gnd: "#0e1626",
+      gnd2: "#030712",
+    },
+    "linkpoint-cobalt, deep cobalt blue metallic on near-black",
+  ),
+  gold: mkPal(
+    "Linkpoint Gold",
+    {
+      bg: "#0A0D14",
+      surf: "#141722",
+      surf2: "#1F293D",
+      ink: "#F3F4F6",
+      ink2: "#9CA3AF",
+      pri: "#D4AF37",
+      onpri: "#0A0D14",
+      priC: "#856D34",
+      onpriC: "#FFF8DC",
+      sec: "#818CF8",
+      onsec: "#0A0D14",
+      sec2: "#38BDF8",
+      bdg: "#818CF8",
+      onbdg: "#0A0D14",
+      info: "#38BDF8",
+      outv: "#1F293D",
+      ok: "#D4AF37",
+      err: "#EF4444",
+      warn: "#F59E0B",
+      sky1: "#16305c",
+      sky2: "#0e1f3f",
+      gnd: "#121a2e",
+      gnd2: "#0A0D14",
+    },
+    "linkpoint-gold, metallic gold on deep navy obsidian",
   ),
   paper: mkPal(
     "Paper & Ink",

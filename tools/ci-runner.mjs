@@ -1132,25 +1132,33 @@ async function taskVisualSuite() {
   ];
 
   let browser;
+  let context;
   let allMatched = true;
 
   try {
     browser = await getPlaywrightBrowser();
+    context = await browser.newContext();
 
     for (const vp of viewports) {
       log(
         `Capturing visual snapshots for viewport: ${vp.name} (${vp.width}x${vp.height})`,
         "info",
       );
-      const page = await browser.newPage({
-        viewport: { width: vp.width, height: vp.height },
-      });
+      const page = await context.newPage();
+      await page.setViewportSize({ width: vp.width, height: vp.height });
       await page
-        .goto(targetUrl, { waitUntil: "load", timeout: 15000 })
+        .goto(targetUrl, { waitUntil: "networkidle", timeout: 15000 })
         .catch(() =>
           page
-            .goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 })
-            .catch(() => {}),
+            .goto(targetUrl, { waitUntil: "load", timeout: 15000 })
+            .catch(() =>
+              page
+                .goto(targetUrl, {
+                  waitUntil: "domcontentloaded",
+                  timeout: 15000,
+                })
+                .catch(() => {}),
+            ),
         );
       await page
         .waitForSelector(waitSelector, { timeout: 20000 })
@@ -1158,6 +1166,18 @@ async function taskVisualSuite() {
       await page
         .evaluate(async () => {
           if (document.fonts) {
+            const specs = new Set(
+              [...document.fonts].map(
+                (f) =>
+                  `${f.weight || "400"} 16px "${f.family.replace(
+                    /^['"]|['"]$/g,
+                    "",
+                  )}"`,
+              ),
+            );
+            await Promise.allSettled(
+              [...specs].map((spec) => document.fonts.load(spec, "RADAR 1020")),
+            );
             await document.fonts.ready;
           }
         })
@@ -1226,6 +1246,7 @@ async function taskVisualSuite() {
     log(`Visual suite error: ${err.message}`, "error");
     return false;
   } finally {
+    if (context) await context.close();
     if (browser) await browser.close();
     if (server) await server.close();
   }
