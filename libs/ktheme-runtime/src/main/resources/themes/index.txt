@@ -16,6 +16,8 @@ lcars.json
 linkpoint-cobalt.json
 linkpoint-default.json
 linkpoint-gold.json
+material-design-dark.json
+material-design.json
 metro-cyan.json
 metro-zune.json
 midnight-amber.json

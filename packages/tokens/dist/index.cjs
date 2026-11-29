@@ -240,6 +240,66 @@ const PALETTES = {
       "gnd2": "#000000"
     }
   },
+  "material_design": {
+    "name": "Material Design 3",
+    "note": "material-design, M3 baseline light scheme, seed #6750A4 (queue K11)",
+    "light": true,
+    "c": {
+      "bg": "#FEF7FF",
+      "surf": "#FEF7FF",
+      "surf2": "#E7E0EC",
+      "ink": "#1D1B20",
+      "ink2": "#49454F",
+      "pri": "#6750A4",
+      "onpri": "#FFFFFF",
+      "priC": "#EADDFF",
+      "onpriC": "#21005D",
+      "sec": "#625B71",
+      "onsec": "#FFFFFF",
+      "sec2": "#7D5260",
+      "bdg": "#625B71",
+      "onbdg": "#FFFFFF",
+      "info": "#7D5260",
+      "outv": "#CAC4D0",
+      "ok": "#6750A4",
+      "err": "#B3261E",
+      "warn": "#F59E0B",
+      "sky1": "#EADDFF",
+      "sky2": "#D0BCFF",
+      "gnd": "#E6E0E9",
+      "gnd2": "#DED8E1"
+    }
+  },
+  "material_design_dark": {
+    "name": "Material Design 3 Dark",
+    "note": "material-design-dark, M3 baseline dark scheme, seed #6750A4 (queue K11)",
+    "light": false,
+    "c": {
+      "bg": "#141218",
+      "surf": "#141218",
+      "surf2": "#49454F",
+      "ink": "#E6E0E9",
+      "ink2": "#CAC4D0",
+      "pri": "#D0BCFF",
+      "onpri": "#381E72",
+      "priC": "#4F378B",
+      "onpriC": "#EADDFF",
+      "sec": "#CCC2DC",
+      "onsec": "#332D41",
+      "sec2": "#EFB8C8",
+      "bdg": "#CCC2DC",
+      "onbdg": "#332D41",
+      "info": "#EFB8C8",
+      "outv": "#49454F",
+      "ok": "#D0BCFF",
+      "err": "#F2B8B5",
+      "warn": "#F59E0B",
+      "sky1": "#4F378B",
+      "sky2": "#381E72",
+      "gnd": "#211F26",
+      "gnd2": "#141218"
+    }
+  },
   "aero": {
     "name": "Frutiger Aero",
     "note": "frutiger-aero, sky and nature, light-first",
@@ -1340,6 +1400,15 @@ const PK = {
   "metro_cyan": [
     "Metro Cyan",
     "000000 0F0F0F 3D4854 F0F8FF B8CAD6 00AEEF 001A33 0078D7 000508 2D89EF 00CC6A 222222 F13B4A"
+  ],
+  "material_design": [
+    "Material Design 3",
+    "FEF7FF FEF7FF E7E0EC 1D1B20 49454F 6750A4 FFFFFF EADDFF 21005D 625B71 7D5260 CAC4D0 B3261E",
+    1
+  ],
+  "material_design_dark": [
+    "Material Design 3 Dark",
+    "141218 141218 49454F E6E0E9 CAC4D0 D0BCFF 381E72 4F378B EADDFF CCC2DC EFB8C8 49454F F2B8B5"
   ],
   "aero": [
     "Frutiger Aero",
