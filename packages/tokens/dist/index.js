@@ -90,8 +90,38 @@ export const PALETTES = {
       "gnd2": "#0C0814"
     }
   },
+  "lcars_tng": {
+    "name": "LCARS — TNG",
+    "note": "lcars-tng, canonical TNG Okuda palette on pure black (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#000000",
+      "surf": "#000000",
+      "surf2": "#9999CC",
+      "ink": "#FFCC99",
+      "ink2": "#000000",
+      "pri": "#FF9900",
+      "onpri": "#000000",
+      "priC": "#FFCC99",
+      "onpriC": "#000000",
+      "sec": "#CC99CC",
+      "onsec": "#000000",
+      "sec2": "#CC6699",
+      "bdg": "#CC99CC",
+      "onbdg": "#000000",
+      "info": "#CC6699",
+      "outv": "#CC99CC",
+      "ok": "#FF9900",
+      "err": "#FF0000",
+      "warn": "#FFC46B",
+      "sky1": "#333366",
+      "sky2": "#1f1f3d",
+      "gnd": "#1a1a33",
+      "gnd2": "#000000"
+    }
+  },
   "metro": {
-    "name": "Metro Cyan",
+    "name": "Windows Phone Metro",
     "note": "windows-phone-metro, flat cyan on black",
     "light": false,
     "c": {
@@ -177,6 +207,36 @@ export const PALETTES = {
       "sky1": "#3a081a",
       "sky2": "#1f040e",
       "gnd": "#1a050d",
+      "gnd2": "#000000"
+    }
+  },
+  "metro_cyan": {
+    "name": "Metro Cyan",
+    "note": "metro-cyan, vivid cyan tiles on black (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#000000",
+      "surf": "#0F0F0F",
+      "surf2": "#3D4854",
+      "ink": "#F0F8FF",
+      "ink2": "#B8CAD6",
+      "pri": "#00AEEF",
+      "onpri": "#001A33",
+      "priC": "#0078D7",
+      "onpriC": "#000508",
+      "sec": "#2D89EF",
+      "onsec": "#001A33",
+      "sec2": "#00CC6A",
+      "bdg": "#2D89EF",
+      "onbdg": "#001A33",
+      "info": "#00CC6A",
+      "outv": "#222222",
+      "ok": "#00AEEF",
+      "err": "#F13B4A",
+      "warn": "#F0A30A",
+      "sky1": "#0f3a5c",
+      "sky2": "#081f33",
+      "gnd": "#0d1a26",
       "gnd2": "#000000"
     }
   },
@@ -869,6 +929,66 @@ export const PALETTES = {
       "gnd": "#f8fefa",
       "gnd2": "#F2FBF4"
     }
+  },
+  "stargate_atlantis": {
+    "name": "Stargate Atlantis",
+    "note": "stargate-atlantis, Atlantean blue glass and bronze (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#0B1B2E",
+      "surf": "#133355",
+      "surf2": "#1A4068",
+      "ink": "#E8EFF7",
+      "ink2": "#8FB0CC",
+      "pri": "#C4A062",
+      "onpri": "#0B1B2E",
+      "priC": "#8A6E3D",
+      "onpriC": "#FFF9ED",
+      "sec": "#6FCFE8",
+      "onsec": "#001E2B",
+      "sec2": "#E8D7A3",
+      "bdg": "#6FCFE8",
+      "onbdg": "#001E2B",
+      "info": "#E8D7A3",
+      "outv": "#1F4E7A",
+      "ok": "#C4A062",
+      "err": "#C66866",
+      "warn": "#F59E0B",
+      "sky1": "#1a4068",
+      "sky2": "#0e2a44",
+      "gnd": "#10283f",
+      "gnd2": "#0b1b2e"
+    }
+  },
+  "stargate_sg1": {
+    "name": "Stargate SG-1",
+    "note": "stargate-sg1, iris-bronze and event-horizon teal (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#04141C",
+      "surf": "#0E2C3E",
+      "surf2": "#143A52",
+      "ink": "#E8F4FF",
+      "ink2": "#94B5C9",
+      "pri": "#FFC15A",
+      "onpri": "#1A0E04",
+      "priC": "#B07820",
+      "onpriC": "#251800",
+      "sec": "#4FE0FF",
+      "onsec": "#001E2B",
+      "sec2": "#B85AFF",
+      "bdg": "#4FE0FF",
+      "onbdg": "#001E2B",
+      "info": "#B85AFF",
+      "outv": "#1A4359",
+      "ok": "#FFC15A",
+      "err": "#FF6B6B",
+      "warn": "#F59E0B",
+      "sky1": "#143a52",
+      "sky2": "#0a2536",
+      "gnd": "#0e2c3e",
+      "gnd2": "#04141c"
+    }
   }
 };
 export const LEGACY_PALETTES = {
@@ -1201,8 +1321,12 @@ export const PK = {
     "LCARS Okuda Blue",
     "0C0814 161024 281E3D F0E6FF C5B5E6 5599FF 0C0814 3366CC F0E6FF CC99FF FF9900 3D305C FF4444"
   ],
+  "lcars_tng": [
+    "LCARS — TNG",
+    "000000 000000 9999CC FFCC99 000000 FF9900 000000 FFCC99 000000 CC99CC CC6699 CC99CC FF0000"
+  ],
   "metro": [
-    "Metro Cyan",
+    "Windows Phone Metro",
     "000000 0F0F0F 1F1F1F F0F8FF B8CAD6 00AEEF 00151F 0078D7 000508 9DB2C4 4DC3F5 4D5A66 CF6679"
   ],
   "metro_zune": [
@@ -1212,6 +1336,10 @@ export const PK = {
   "metro_magenta": [
     "Metro Magenta",
     "000000 141414 282828 FFFFFF B3B3B3 E0115F FFFFFF A00040 FFFFFF D80073 E0115F 404040 FF3366"
+  ],
+  "metro_cyan": [
+    "Metro Cyan",
+    "000000 0F0F0F 3D4854 F0F8FF B8CAD6 00AEEF 001A33 0078D7 000508 2D89EF 00CC6A 222222 F13B4A"
   ],
   "aero": [
     "Frutiger Aero",
@@ -1309,6 +1437,14 @@ export const PK = {
     "Solarpunk Civic",
     "F2FBF4 FBFFFC E2F2E8 224231 456355 26A258 000000 BFEFD0 0E3F20 3595D2 BD8211 B3D0BF BA1A1A",
     1
+  ],
+  "stargate_atlantis": [
+    "Stargate Atlantis",
+    "0B1B2E 133355 1A4068 E8EFF7 8FB0CC C4A062 0B1B2E 8A6E3D FFF9ED 6FCFE8 E8D7A3 1F4E7A C66866"
+  ],
+  "stargate_sg1": [
+    "Stargate SG-1",
+    "04141C 0E2C3E 143A52 E8F4FF 94B5C9 FFC15A 1A0E04 B07820 251800 4FE0FF B85AFF 1A4359 FF6B6B"
   ]
 };
 export const THEME_DESKTOP_CONFIGS = {

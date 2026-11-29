@@ -16,7 +16,7 @@ Ktheme is **not a single product UI** — it's a _theming substrate_ that other 
 <!-- GENERATED_PRESET_SUMMARY_END -->
 - **Inspiration / sibling project:** [Kaleaon/CleverFerret](https://github.com/Kaleaon/CleverFerret) (the metallic theming language originated here)
 - **Engine entry:** `src/index.ts`, `src/core/ThemeEngine.ts`
-- **Preset catalog:** `src/themes/presets.ts`, `themes/examples/*.json` (24 JSON files)
+- **Preset catalog:** `src/themes/presets.ts`, `themes/examples/*.json` (30 JSON files)
 
 <!-- GENERATED_PRESET_LIST_START -->
 
@@ -58,7 +58,7 @@ Ktheme includes **26 preset themes** defined in the shared catalog:
 ## Index
 
 - `colors_and_type.css` — semantic CSS variables for the Ktheme MD3 token system, plus Theme Creator's app shell tokens, plus active-theme defaults.
-- `themes/examples/*.json` — full preset catalog (24 themes), copied verbatim from the repo.
+- `themes/examples/*.json` — full preset catalog (30 themes), copied verbatim from the repo.
 - `themes/examples/iconic-previews.html` — original iconic-themes preview gallery.
 - `assets/` — logos and brand marks for the design system.
 - `preview/` — registered cards visible in the Design System tab.

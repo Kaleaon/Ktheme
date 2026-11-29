@@ -37,7 +37,20 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // (2026-11-28): warn is a vivid amber #F59E0B for both (distinct from
 // cobalt's sky-blue primary and gold's muted metallic-gold primary);
 // cobalt's scene gradient follows its metallic cobalt blues, gold's
-// mirrors navy-gold's navy scene values. Do NOT hand-edit dist to paper
+// mirrors navy-gold's navy scene values. Queue K13 (2026-11-29) promoted
+// four runtime-only themes to canonical — lcars-tng (study's canonical
+// TNG palette), metro-cyan (studied Metro variant), stargate-atlantis and
+// stargate-sg1 (full Ktheme-designed themes) — each with a PALETTES entry
+// under the K9 semantics; warn is a warm amber per theme (lcars-tng
+// #FFC46B like lcars, metro-cyan #F0A30A like the other Metro entries,
+// both Stargate themes #F59E0B), scene gradients derived from each
+// theme's own field tones. metro-zune stays runtime-only pending Joe's
+// DECISION X3 on its accent; cleverferret-gold, firestorm,
+// linkpoint-default and sl-classic stay runtime-only as app-specific
+// Linkpoint built-ins — see docs/runtime-only-themes.md. The `metro`
+// entry's display name was corrected to "Windows Phone Metro" (it tracks
+// windows-phone-metro.json; the real Metro Cyan entry is `metro_cyan`).
+// Do NOT hand-edit dist to paper
 // over drift — re-sync the table, rebuild, and re-verify WCAG on the
 // on*/base pairs.
 
@@ -163,8 +176,37 @@ const PALETTES = {
     },
     "lcars, Okuda ice blue + pale purple + gold on dark aubergine",
   ),
+  lcars_tng: mkPal(
+    "LCARS — TNG",
+    {
+      bg: "#000000",
+      surf: "#000000",
+      surf2: "#9999CC",
+      ink: "#FFCC99",
+      ink2: "#000000",
+      pri: "#FF9900",
+      onpri: "#000000",
+      priC: "#FFCC99",
+      onpriC: "#000000",
+      sec: "#CC99CC",
+      onsec: "#000000",
+      sec2: "#CC6699",
+      bdg: "#CC99CC",
+      onbdg: "#000000",
+      info: "#CC6699",
+      outv: "#CC99CC",
+      ok: "#FF9900",
+      err: "#FF0000",
+      warn: "#FFC46B",
+      sky1: "#333366",
+      sky2: "#1f1f3d",
+      gnd: "#1a1a33",
+      gnd2: "#000000",
+    },
+    "lcars-tng, canonical TNG Okuda palette on pure black (queue K13)",
+  ),
   metro: mkPal(
-    "Metro Cyan",
+    "Windows Phone Metro",
     {
       bg: "#000000",
       surf: "#0F0F0F",
@@ -249,6 +291,35 @@ const PALETTES = {
       gnd2: "#000000",
     },
     "windows-phone-metro, Windows Phone magenta on pitch black",
+  ),
+  metro_cyan: mkPal(
+    "Metro Cyan",
+    {
+      bg: "#000000",
+      surf: "#0F0F0F",
+      surf2: "#3D4854",
+      ink: "#F0F8FF",
+      ink2: "#B8CAD6",
+      pri: "#00AEEF",
+      onpri: "#001A33",
+      priC: "#0078D7",
+      onpriC: "#000508",
+      sec: "#2D89EF",
+      onsec: "#001A33",
+      sec2: "#00CC6A",
+      bdg: "#2D89EF",
+      onbdg: "#001A33",
+      info: "#00CC6A",
+      outv: "#222222",
+      ok: "#00AEEF",
+      err: "#F13B4A",
+      warn: "#F0A30A",
+      sky1: "#0f3a5c",
+      sky2: "#081f33",
+      gnd: "#0d1a26",
+      gnd2: "#000000",
+    },
+    "metro-cyan, vivid cyan tiles on black (queue K13)",
   ),
   aero: mkPal(
     "Frutiger Aero",
@@ -921,6 +992,64 @@ const PALETTES = {
     },
     "solarpunk-civic, optimistic civic palette with daylight greens and trust-building clarity",
     true,
+  ),
+  stargate_atlantis: mkPal(
+    "Stargate Atlantis",
+    {
+      bg: "#0B1B2E",
+      surf: "#133355",
+      surf2: "#1A4068",
+      ink: "#E8EFF7",
+      ink2: "#8FB0CC",
+      pri: "#C4A062",
+      onpri: "#0B1B2E",
+      priC: "#8A6E3D",
+      onpriC: "#FFF9ED",
+      sec: "#6FCFE8",
+      onsec: "#001E2B",
+      sec2: "#E8D7A3",
+      bdg: "#6FCFE8",
+      onbdg: "#001E2B",
+      info: "#E8D7A3",
+      outv: "#1F4E7A",
+      ok: "#C4A062",
+      err: "#C66866",
+      warn: "#F59E0B",
+      sky1: "#1a4068",
+      sky2: "#0e2a44",
+      gnd: "#10283f",
+      gnd2: "#0b1b2e",
+    },
+    "stargate-atlantis, Atlantean blue glass and bronze (queue K13)",
+  ),
+  stargate_sg1: mkPal(
+    "Stargate SG-1",
+    {
+      bg: "#04141C",
+      surf: "#0E2C3E",
+      surf2: "#143A52",
+      ink: "#E8F4FF",
+      ink2: "#94B5C9",
+      pri: "#FFC15A",
+      onpri: "#1A0E04",
+      priC: "#B07820",
+      onpriC: "#251800",
+      sec: "#4FE0FF",
+      onsec: "#001E2B",
+      sec2: "#B85AFF",
+      bdg: "#4FE0FF",
+      onbdg: "#001E2B",
+      info: "#B85AFF",
+      outv: "#1A4359",
+      ok: "#FFC15A",
+      err: "#FF6B6B",
+      warn: "#F59E0B",
+      sky1: "#143a52",
+      sky2: "#0a2536",
+      gnd: "#0e2c3e",
+      gnd2: "#04141c",
+    },
+    "stargate-sg1, iris-bronze and event-horizon teal (queue K13)",
   ),
 };
 
@@ -1909,6 +2038,11 @@ if (fs.existsSync(runtimeThemesDir)) {
 }
 
 // Synchronize JSON assets to core resources directory (libs/ktheme-core/src/main/resources/themes/examples/)
+// K13 (2026-11-29): syncJsonFile creates a missing destination, so the
+// build now creates copies for canonical themes that have none yet
+// (linkpoint-cobalt/gold never reached core/Swift because the old guard
+// below only updated files that already existed). New canonical themes
+// propagate to all three libs on the next build.
 if (fs.existsSync(coreThemesDir)) {
   console.log(
     `[build-tokens] Synchronizing theme JSON assets to ${coreThemesDir}...`,
@@ -1921,9 +2055,7 @@ if (fs.existsSync(coreThemesDir)) {
     for (const file of jsonFiles) {
       const srcPath = path.join(jsonDistDir, file);
       const destPath = path.join(coreThemesDir, file);
-      if (fs.existsSync(destPath)) {
-        if (syncJsonFile(srcPath, destPath)) syncedCoreCount++;
-      }
+      if (syncJsonFile(srcPath, destPath)) syncedCoreCount++;
     }
     console.log(
       `[build-tokens] Synchronized ${syncedCoreCount} canonical theme files to core resources directory.`,
@@ -1951,9 +2083,7 @@ if (fs.existsSync(swiftThemesDir)) {
     for (const file of jsonFiles) {
       const srcPath = path.join(jsonDistDir, file);
       const destPath = path.join(swiftThemesDir, file);
-      if (fs.existsSync(destPath)) {
-        if (syncJsonFile(srcPath, destPath)) syncedSwiftCount++;
-      }
+      if (syncJsonFile(srcPath, destPath)) syncedSwiftCount++;
     }
     console.log(
       `[build-tokens] Synchronized ${syncedSwiftCount} canonical theme files to Swift resources directory.`,
