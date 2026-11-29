@@ -162,11 +162,20 @@ IM screen — IM is a mode inside CHAT · 2010).
   samples (#8), and regenerated baseline screenshots (#9).
 - A dedicated PADD-form note for Sweep on phones (#9 in the study list):
   compressed portrait grammar, T-frame homage optional, not mandatory.
-- DS9 / Voyager era variants remain palette-only variants under the
-  existing rule; this study is TNG-specific and does not license calling
-  them TNG.
 
 ## Closed since the audit
+
+- 2026-11-28 (K5): era-variant honesty audit — no DS9/Voyager palette
+  exists anywhere in the repo (no theme file, no PALETTES entry, no
+  sample panel); every TNG label attaches to the canonical TNG palette
+  (`lcars-tng.json`, the TNG Warm panel in `iconic-previews.html`, the
+  open-field sample); the one concrete later-era variant, Picard Blue,
+  is headed "Picard-era variant" and described as a later-era variant,
+  not TNG. The `ds-docs.jsx` LCARS rule card no longer asserts invented
+  DS9/VOY palette characters ("DS9 cool, VOY desaturated") — its vary
+  line now states the palette-only rule and that no DS9/VOY palette is
+  defined yet. This study remains TNG-specific and does not license
+  calling any later-era variant TNG.
 
 - 2026-11-28 (K1): renderer support for #6 — trapezoid vertical ends
   (`frame.verticalEnd`) and the faint field grid (`frame.fieldGrid`) now

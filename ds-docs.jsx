@@ -490,7 +490,7 @@ function DSIconic() {
       name: "LCARS",
       colors: ["#FF9900", "#CC99CC", "#CC6699", "#000000"],
       keep: "Rail/sweep geometry · every segment labelled with the real screen/data name · titles left-aligned with numeric code · pill borders · UPPERCASE",
-      vary: "Palette by era (TNG warm, DS9 cool, VOY desaturated)",
+      vary: "Palette only — era variants change palette, never grammar (TNG warm is the defined palette; no DS9/VOY palette is defined yet)",
       sample: <LCARSSample />,
     },
     {
