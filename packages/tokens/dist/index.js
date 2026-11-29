@@ -300,6 +300,66 @@ export const PALETTES = {
       "gnd2": "#141218"
     }
   },
+  "liquid_glass": {
+    "name": "Liquid Glass",
+    "note": "liquid-glass, Apple Liquid Glass light, HIG system colours (queue K12)",
+    "light": true,
+    "c": {
+      "bg": "#FFFFFF",
+      "surf": "#FFFFFF",
+      "surf2": "#F2F2F7",
+      "ink": "#000000",
+      "ink2": "#3C3C43",
+      "pri": "#1E6EF4",
+      "onpri": "#FFFFFF",
+      "priC": "#E4EEFE",
+      "onpriC": "#092149",
+      "sec": "#564ADE",
+      "onsec": "#FFFFFF",
+      "sec2": "#008198",
+      "bdg": "#564ADE",
+      "onbdg": "#FFFFFF",
+      "info": "#008198",
+      "outv": "#C7C7CC",
+      "ok": "#1E6EF4",
+      "err": "#E9152D",
+      "warn": "#F59E0B",
+      "sky1": "#E4EEFE",
+      "sky2": "#C7DBFC",
+      "gnd": "#F2F2F7",
+      "gnd2": "#E5E5EA"
+    }
+  },
+  "liquid_glass_dark": {
+    "name": "Liquid Glass Dark",
+    "note": "liquid-glass-dark, Apple Liquid Glass dark, HIG system colours (queue K12)",
+    "light": false,
+    "c": {
+      "bg": "#000000",
+      "surf": "#000000",
+      "surf2": "#1C1C1E",
+      "ink": "#FFFFFF",
+      "ink2": "#EBEBF5",
+      "pri": "#0091FF",
+      "onpri": "#000000",
+      "priC": "#002C4C",
+      "onpriC": "#5CB8FF",
+      "sec": "#6D7CFF",
+      "onsec": "#000000",
+      "sec2": "#00D2E0",
+      "bdg": "#6D7CFF",
+      "onbdg": "#000000",
+      "info": "#00D2E0",
+      "outv": "#2C2C2E",
+      "ok": "#0091FF",
+      "err": "#FF4245",
+      "warn": "#F59E0B",
+      "sky1": "#002C4C",
+      "sky2": "#000000",
+      "gnd": "#2C2C2E",
+      "gnd2": "#000000"
+    }
+  },
   "aero": {
     "name": "Frutiger Aero",
     "note": "frutiger-aero, sky and nature, light-first",
@@ -1409,6 +1469,15 @@ export const PK = {
   "material_design_dark": [
     "Material Design 3 Dark",
     "141218 141218 49454F E6E0E9 CAC4D0 D0BCFF 381E72 4F378B EADDFF CCC2DC EFB8C8 49454F F2B8B5"
+  ],
+  "liquid_glass": [
+    "Liquid Glass",
+    "FFFFFF FFFFFF F2F2F7 000000 3C3C43 1E6EF4 FFFFFF E4EEFE 092149 564ADE 008198 C7C7CC E9152D",
+    1
+  ],
+  "liquid_glass_dark": [
+    "Liquid Glass Dark",
+    "000000 000000 1C1C1E FFFFFF EBEBF5 0091FF 000000 002C4C 5CB8FF 6D7CFF 00D2E0 2C2C2E FF4245"
   ],
   "aero": [
     "Frutiger Aero",

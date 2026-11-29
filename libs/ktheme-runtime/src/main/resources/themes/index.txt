@@ -16,6 +16,8 @@ lcars.json
 linkpoint-cobalt.json
 linkpoint-default.json
 linkpoint-gold.json
+liquid-glass-dark.json
+liquid-glass.json
 material-design-dark.json
 material-design.json
 metro-cyan.json

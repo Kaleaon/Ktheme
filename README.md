@@ -16,7 +16,7 @@ Ktheme is **not a single product UI** — it's a _theming substrate_ that other 
 <!-- GENERATED_PRESET_SUMMARY_END -->
 - **Inspiration / sibling project:** [Kaleaon/CleverFerret](https://github.com/Kaleaon/CleverFerret) (the metallic theming language originated here)
 - **Engine entry:** `src/index.ts`, `src/core/ThemeEngine.ts`
-- **Preset catalog:** `src/themes/presets.ts`, `themes/examples/*.json` (32 JSON files)
+- **Preset catalog:** `src/themes/presets.ts`, `themes/examples/*.json` (34 JSON files)
 
 <!-- GENERATED_PRESET_LIST_START -->
 
