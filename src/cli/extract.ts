@@ -199,7 +199,7 @@ export function extractReactComponents(
         const tokenMap: Record<string, string> = {
           pri: "primary",
           sec: "secondary",
-          sec2: "secondaryVariant",
+          sec2: "tertiary",
           bg: "background",
           surf: "surface",
           surf2: "surfaceVariant",
@@ -210,7 +210,7 @@ export function extractReactComponents(
           err: "error",
           bdg: "badge",
           onbdg: "onBadge",
-          outv: "outline",
+          outv: "outlineVariant",
           sbbg: "statusBarBackground",
           track: "track",
           ctash: "ctaShadow",
