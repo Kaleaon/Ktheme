@@ -97,9 +97,9 @@ const PALETTES = {
     "c": {
       "bg": "#000000",
       "surf": "#000000",
-      "surf2": "#9999CC",
+      "surf2": "#1F1F3D",
       "ink": "#FFCC99",
-      "ink2": "#000000",
+      "ink2": "#FFCC99",
       "pri": "#FF9900",
       "onpri": "#000000",
       "priC": "#FFCC99",
@@ -115,7 +115,7 @@ const PALETTES = {
       "err": "#FF0000",
       "warn": "#FFC46B",
       "sky1": "#333366",
-      "sky2": "#1f1f3d",
+      "sky2": "#1F1F3D",
       "gnd": "#1a1a33",
       "gnd2": "#000000"
     }
@@ -1323,7 +1323,7 @@ const PK = {
   ],
   "lcars_tng": [
     "LCARS — TNG",
-    "000000 000000 9999CC FFCC99 000000 FF9900 000000 FFCC99 000000 CC99CC CC6699 CC99CC FF0000"
+    "000000 000000 1F1F3D FFCC99 FFCC99 FF9900 000000 FFCC99 000000 CC99CC CC6699 CC99CC FF0000"
   ],
   "metro": [
     "Windows Phone Metro",
