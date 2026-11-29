@@ -296,21 +296,13 @@ function comparePNGBuffers(bufA, bufB, colorThreshold = 15) {
 // Helper to resolve Playwright browser launch
 async function getPlaywrightBrowser() {
   const playwright = await import("playwright");
-  const possiblePaths = [
-    process.env.CHROMIUM_PATH,
-    "/bin/google-chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium-browser",
-    "/usr/bin/chromium",
-  ].filter(Boolean);
-
-  let executablePath = possiblePaths.find((p) => fs.existsSync(p));
-
   const launchOpts = {
     headless: true,
     args: [
       "--no-sandbox",
       "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
       "--font-render-hinting=none",
       "--force-color-profile=srgb",
     ],
@@ -326,18 +318,43 @@ async function getPlaywrightBrowser() {
   try {
     return await playwright.chromium.launch(launchOpts);
   } catch (err) {
+    const msPlaywrightDir = path.join(
+      process.env.HOME || "/root",
+      ".cache/ms-playwright",
+    );
+    const cachedHeadlessShells = [];
+    if (fs.existsSync(msPlaywrightDir)) {
+      try {
+        for (const entry of fs
+          .readdirSync(msPlaywrightDir)
+          .filter((d) => d.startsWith("chromium_headless_shell-"))
+          .sort()
+          .reverse()) {
+          cachedHeadlessShells.push(
+            path.join(
+              msPlaywrightDir,
+              entry,
+              "chrome-headless-shell-linux64/chrome-headless-shell",
+            ),
+            path.join(msPlaywrightDir, entry, "chrome-linux/headless_shell"),
+          );
+        }
+      } catch (_) {}
+    }
+
     const possiblePaths = [
+      ...cachedHeadlessShells,
       "/bin/google-chrome",
       "/usr/bin/google-chrome",
       "/usr/bin/chromium-browser",
       "/usr/bin/chromium",
     ].filter(Boolean);
 
-    let executablePath = possiblePaths.find((p) => fs.existsSync(p));
-    if (executablePath) {
+    const fallbackExec = possiblePaths.find((p) => fs.existsSync(p));
+    if (fallbackExec) {
       return await playwright.chromium.launch({
         ...launchOpts,
-        executablePath,
+        executablePath: fallbackExec,
       });
     }
     throw err;
@@ -1129,12 +1146,22 @@ async function taskVisualSuite() {
         viewport: { width: vp.width, height: vp.height },
       });
       await page
-        .goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 })
-        .catch(() => {});
+        .goto(targetUrl, { waitUntil: "load", timeout: 15000 })
+        .catch(() =>
+          page
+            .goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 })
+            .catch(() => {}),
+        );
       await page
         .waitForSelector(waitSelector, { timeout: 20000 })
         .catch(() => {});
-      await page.evaluate(() => document.fonts?.ready).catch(() => {});
+      await page
+        .evaluate(async () => {
+          if (document.fonts) {
+            await document.fonts.ready;
+          }
+        })
+        .catch(() => {});
       await page.waitForTimeout(500);
 
       // Attempt interactive panel triggers if available
