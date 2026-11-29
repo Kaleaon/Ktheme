@@ -20,6 +20,9 @@ describe("Universal layout standards v1", () => {
     const inaccessible = JSON.parse(JSON.stringify(LAYOUT_STANDARDS));
     inaccessible.common.minimumTarget = 24;
     expect(validate(inaccessible)).toBe(false);
+    const undersizedMetadata = JSON.parse(JSON.stringify(LAYOUT_STANDARDS));
+    undersizedMetadata.layouts.tiles.typography.minimumMetadata = 10;
+    expect(validate(undersizedMetadata)).toBe(false);
   });
   it("registers seven independent layouts and accessible interaction requirements", () => {
     expect(Object.keys(LAYOUT_STANDARDS.layouts)).toEqual([
@@ -33,6 +36,14 @@ describe("Universal layout standards v1", () => {
     ]);
     expect(LAYOUT_STANDARDS.common.minimumTarget).toBeGreaterThanOrEqual(48);
     expect(LAYOUT_STANDARDS.common.bodyContrast).toBeGreaterThanOrEqual(4.5);
+    // K12: minimumMetadata is logical units, not points; the floor is 20
+    // (WP7 Guide v2.0 p. 40: avoid type smaller than 15 pt = 20 px at the
+    // guide's 96-dpi logical scale), so no layout may sit below it.
+    expect(
+      Object.values(LAYOUT_STANDARDS.layouts).every(
+        (layout) => layout.typography.minimumMetadata >= 20,
+      ),
+    ).toBe(true);
     expect(LAYOUT_STANDARDS.common.themeLayers).toEqual([
       "layout",
       "palette",

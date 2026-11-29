@@ -132,9 +132,12 @@ Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
 - **Light face is Segoe WP Semi-light** (p. 40) — the five Segoe WP
   styles are Regular, Bold, Semi-bold, Semi-light, Black. The
   contract's `headerWeight` now names Semi-light.
-- **Type floor: avoid sizes smaller than 15 pt** (p. 40). This sits
-  against the contract's `minimumMetadata` 10 in every layout — queued
-  as K12 (is the field points, or another unit?).
+- **Type floor: avoid sizes smaller than 15 pt** (p. 40). Resolved by
+  K12 (2026-11-28): the field is logical units, not points — the
+  document's `units` is `logical`, and 10 units ≈ 7.5 pt, below the
+  floor. Every layout now sets `minimumMetadata` 20 (15 pt = 20 px at
+  the guide's 96-dpi logical scale: 9 mm = 34 px, p. 74), the schema
+  enforces a minimum of 20, and the test suite pins it.
 - **Lowercase for page/list titles, all caps for application titles**
   (pp. 194–195) — the pivot casing rules are now sourced, not just
   "per study".
@@ -212,8 +215,9 @@ Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
   the proposed sizes/settle values with sourced ones. — Done
   2026-11-28 (K6): extracted in full; the guide publishes none of the
   three proposed numbers, so they stay proposed with the negative
-  result recorded above. Follow-ups: K12 (`minimumMetadata` 10 vs the
-  guide's 15 pt floor) and X3 (minted accent `#D83B01` vs published
+  result recorded above. Follow-ups: K12 — done 2026-11-28
+  (`minimumMetadata` raised 10 → 20 in every layout, logical units,
+  schema minimum 20) — and X3 (minted accent `#D83B01` vs published
   WP7 Metro orange `#F09609`).
 - Read the Zune Brand Guidelines palette pages before ever asserting
   an official Zune accent hex.

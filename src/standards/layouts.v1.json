@@ -32,7 +32,7 @@
       },
       "typography": {
         "body": "Roboto",
-        "minimumMetadata": 10,
+        "minimumMetadata": 20,
         "contentCase": "preserve",
         "navigationCase": "preserve",
         "mediaTracking": 0,
@@ -69,7 +69,7 @@
       },
       "typography": {
         "body": "JetBrains Mono",
-        "minimumMetadata": 12,
+        "minimumMetadata": 20,
         "contentCase": "uppercase",
         "navigationCase": "uppercase",
         "mediaTracking": 0,
@@ -106,7 +106,7 @@
       },
       "typography": {
         "body": "Antonio + Nunito Sans",
-        "minimumMetadata": 10,
+        "minimumMetadata": 20,
         "contentCase": "uppercase",
         "navigationCase": "uppercase",
         "mediaTracking": 0,
@@ -168,7 +168,7 @@
       },
       "typography": {
         "body": "'Segoe UI', 'Open Sans', sans-serif",
-        "minimumMetadata": 10,
+        "minimumMetadata": 20,
         "contentCase": "preserve",
         "navigationCase": "lowercase",
         "mediaTracking": 0,
@@ -229,7 +229,7 @@
       },
       "typography": {
         "body": "Nunito Sans",
-        "minimumMetadata": 10,
+        "minimumMetadata": 20,
         "contentCase": "preserve",
         "navigationCase": "preserve",
         "mediaTracking": 0,
@@ -266,7 +266,7 @@
       },
       "typography": {
         "body": "Jost",
-        "minimumMetadata": 10,
+        "minimumMetadata": 20,
         "contentCase": "uppercase",
         "navigationCase": "uppercase",
         "mediaTracking": 0.04,
@@ -303,7 +303,7 @@
       },
       "typography": {
         "body": "Source Serif 4 + Jost",
-        "minimumMetadata": 10,
+        "minimumMetadata": 20,
         "contentCase": "preserve",
         "navigationCase": "preserve",
         "mediaTracking": 0,

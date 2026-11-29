@@ -191,7 +191,7 @@ export class AndroidComposeRenderer
     },\n    val typographyBody: String = "${
       layoutStd?.typography?.body ?? "Roboto"
     }",\n    val minimumMetadataSp: Int = ${
-      layoutStd?.typography?.minimumMetadata ?? 10
+      layoutStd?.typography?.minimumMetadata ?? 20
     },\n    val contentCase: String = "${
       layoutStd?.typography?.contentCase ?? "preserve"
     }",\n    val navigationCase: String = "${

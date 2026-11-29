@@ -40,6 +40,14 @@ export interface LayoutStandard {
   };
   typography: {
     body: string;
+    /**
+     * Minimum metadata type size in logical units (the document's
+     * `units`: "logical"), emitted as px on web and sp on Android —
+     * NOT points. Floor is 20: the WP7 UI Design & Interaction Guide
+     * v2.0, p. 40, says to avoid type smaller than 15 pt, and
+     * 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px,
+     * p. 74). The schema enforces minimum 20 (K12, 2026-11-28).
+     */
     minimumMetadata: number;
     contentCase: string;
     navigationCase: string;
