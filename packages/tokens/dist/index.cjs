@@ -240,6 +240,66 @@ const PALETTES = {
       "gnd2": "#0a1630"
     }
   },
+  "cobalt": {
+    "name": "Linkpoint Cobalt",
+    "note": "linkpoint-cobalt, deep cobalt blue metallic on near-black",
+    "light": false,
+    "c": {
+      "bg": "#030712",
+      "surf": "#111827",
+      "surf2": "#1F2937",
+      "ink": "#F9FAFB",
+      "ink2": "#9CA3AF",
+      "pri": "#38BDF8",
+      "onpri": "#030712",
+      "priC": "#0369A1",
+      "onpriC": "#E0F2FE",
+      "sec": "#818CF8",
+      "onsec": "#030712",
+      "sec2": "#F43F5E",
+      "bdg": "#818CF8",
+      "onbdg": "#030712",
+      "info": "#F43F5E",
+      "outv": "#1F2937",
+      "ok": "#38BDF8",
+      "err": "#EF4444",
+      "warn": "#F59E0B",
+      "sky1": "#123a6b",
+      "sky2": "#0a2038",
+      "gnd": "#0e1626",
+      "gnd2": "#030712"
+    }
+  },
+  "gold": {
+    "name": "Linkpoint Gold",
+    "note": "linkpoint-gold, metallic gold on deep navy obsidian",
+    "light": false,
+    "c": {
+      "bg": "#0A0D14",
+      "surf": "#141722",
+      "surf2": "#1F293D",
+      "ink": "#F3F4F6",
+      "ink2": "#9CA3AF",
+      "pri": "#D4AF37",
+      "onpri": "#0A0D14",
+      "priC": "#856D34",
+      "onpriC": "#FFF8DC",
+      "sec": "#818CF8",
+      "onsec": "#0A0D14",
+      "sec2": "#38BDF8",
+      "bdg": "#818CF8",
+      "onbdg": "#0A0D14",
+      "info": "#38BDF8",
+      "outv": "#1F293D",
+      "ok": "#D4AF37",
+      "err": "#EF4444",
+      "warn": "#F59E0B",
+      "sky1": "#16305c",
+      "sky2": "#0e1f3f",
+      "gnd": "#121a2e",
+      "gnd2": "#0A0D14"
+    }
+  },
   "paper": {
     "name": "Paper & Ink",
     "note": "paper-ink, hueless, maximum legibility",
@@ -1161,6 +1221,14 @@ const PK = {
   "navy": [
     "Navy Gold",
     "0A1630 1A2645 2A3655 E8E3D8 C9C4B9 D4AF37 0A1630 856D34 FFF8DC 4A90E2 9C8970 44483E CF6679"
+  ],
+  "cobalt": [
+    "Linkpoint Cobalt",
+    "030712 111827 1F2937 F9FAFB 9CA3AF 38BDF8 030712 0369A1 E0F2FE 818CF8 F43F5E 1F2937 EF4444"
+  ],
+  "gold": [
+    "Linkpoint Gold",
+    "0A0D14 141722 1F293D F3F4F6 9CA3AF D4AF37 0A0D14 856D34 FFF8DC 818CF8 38BDF8 1F293D EF4444"
   ],
   "paper": [
     "Paper & Ink",
