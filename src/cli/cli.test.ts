@@ -125,6 +125,15 @@ export default function SampleCard({ title, disabled = false, onClick }) {
   <h1>{{ themeName }}</h1>
   <span>{{ screenTitle }}</span>
   <button style="background: var(--pri);">Click</button>
+  <section style="color: var(--sec2); border: 1px solid var(--outv); background: var(--pbg);">
+    <p style="color: var(--onsec2);">tertiary text</p>
+    <p style="color: var(--onsec2L);">tertiary light ink</p>
+    <p style="color: var(--onpriC); background: var(--priC);">container ink</p>
+    <p style="color: var(--err);">error</p>
+    <p style="background: var(--track);">track tint</p>
+    <p style="background: var(--navbg);">nav surface</p>
+    <p style="box-shadow: var(--ctash); background: var(--metal); font: 600 11px/1.2 var(--lf); border-radius: var(--rs);">non-colour vars</p>
+  </section>
 </div>
 </body>
 </html>
@@ -136,6 +145,24 @@ export default function SampleCard({ title, disabled = false, onClick }) {
     expect(items[0].framework).toBe("cleverferret");
     expect(items[0].props.some((p) => p.name === "themeName")).toBe(true);
     expect(items[0].tokenBindings?.pri).toBe("primary");
+
+    // K15: CF template vars follow CleverFerret ROLE_NAMES / resolve(),
+    // not the pre-K9 guesses.
+    expect(items[0].tokenBindings?.sec2).toBe("tertiary");
+    expect(items[0].tokenBindings?.outv).toBe("outlineVariant");
+    expect(items[0].tokenBindings?.onsec2).toBe("onTertiary");
+    expect(items[0].tokenBindings?.onsec2L).toBe("onTertiary");
+    expect(items[0].tokenBindings?.onpriC).toBe("onPrimaryContainer");
+    expect(items[0].tokenBindings?.err).toBe("error");
+    expect(items[0].tokenBindings?.track).toBe("track");
+    expect(items[0].tokenBindings?.pbg).toBe("background");
+    expect(items[0].tokenBindings?.navbg).toBe("surface");
+    // Non-colour values have no colour-token binding: ctash is a glow
+    // box-shadow, metal a gradient brush, lf a font stack, rs a radius.
+    expect(items[0].tokenBindings?.ctash).toBeUndefined();
+    expect(items[0].tokenBindings?.metal).toBeUndefined();
+    expect(items[0].tokenBindings?.lf).toBeUndefined();
+    expect(items[0].tokenBindings?.rs).toBeUndefined();
 
     const schemaPath = path.resolve(
       __dirname,

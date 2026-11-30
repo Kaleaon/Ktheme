@@ -103,6 +103,59 @@ describe("Exporters Normalization Utilities (src/exporters/utils.ts)", () => {
       expect(colorTokens.semantic.onSuccess).toBe("#000000");
       expect(colorTokens.semantic.critical).toBe("#FF00FF");
     });
+
+    it("passes M3 fixed roles + surfaceTint through when present, omits them otherwise (K17)", () => {
+      const m3Theme: Theme = {
+        ...minimalTheme,
+        colorScheme: {
+          ...minimalTheme.colorScheme,
+          primaryFixed: "#EADDFF",
+          primaryFixedDim: "#D0BCFF",
+          onPrimaryFixed: "#21005D",
+          onPrimaryFixedVariant: "#4F378B",
+          secondaryFixed: "#E8DEF8",
+          secondaryFixedDim: "#CCC2DC",
+          onSecondaryFixed: "#1D192B",
+          onSecondaryFixedVariant: "#4A4458",
+          tertiaryFixed: "#FFD8E4",
+          tertiaryFixedDim: "#EFB8C8",
+          onTertiaryFixed: "#31111D",
+          onTertiaryFixedVariant: "#633B48",
+          surfaceTint: "#6750A4",
+        },
+      };
+
+      const m3Tokens = normalizeColorTokens(m3Theme);
+      expect(m3Tokens.primaryFixed).toBe("#EADDFF");
+      expect(m3Tokens.primaryFixedDim).toBe("#D0BCFF");
+      expect(m3Tokens.onPrimaryFixed).toBe("#21005D");
+      expect(m3Tokens.onPrimaryFixedVariant).toBe("#4F378B");
+      expect(m3Tokens.secondaryFixed).toBe("#E8DEF8");
+      expect(m3Tokens.secondaryFixedDim).toBe("#CCC2DC");
+      expect(m3Tokens.onSecondaryFixed).toBe("#1D192B");
+      expect(m3Tokens.onSecondaryFixedVariant).toBe("#4A4458");
+      expect(m3Tokens.tertiaryFixed).toBe("#FFD8E4");
+      expect(m3Tokens.tertiaryFixedDim).toBe("#EFB8C8");
+      expect(m3Tokens.onTertiaryFixed).toBe("#31111D");
+      expect(m3Tokens.onTertiaryFixedVariant).toBe("#633B48");
+      expect(m3Tokens.surfaceTint).toBe("#6750A4");
+
+      // A non-M3 theme carries no fixed roles — nothing invented.
+      const baseTokens = normalizeColorTokens(minimalTheme);
+      expect(baseTokens.primaryFixed).toBeUndefined();
+      expect(baseTokens.primaryFixedDim).toBeUndefined();
+      expect(baseTokens.onPrimaryFixed).toBeUndefined();
+      expect(baseTokens.onPrimaryFixedVariant).toBeUndefined();
+      expect(baseTokens.secondaryFixed).toBeUndefined();
+      expect(baseTokens.secondaryFixedDim).toBeUndefined();
+      expect(baseTokens.onSecondaryFixed).toBeUndefined();
+      expect(baseTokens.onSecondaryFixedVariant).toBeUndefined();
+      expect(baseTokens.tertiaryFixed).toBeUndefined();
+      expect(baseTokens.tertiaryFixedDim).toBeUndefined();
+      expect(baseTokens.onTertiaryFixed).toBeUndefined();
+      expect(baseTokens.onTertiaryFixedVariant).toBeUndefined();
+      expect(baseTokens.surfaceTint).toBeUndefined();
+    });
   });
 
   describe("normalizeCorners & normalizeLayout", () => {

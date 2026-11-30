@@ -7,7 +7,7 @@
     "version": "1.0.0",
     "tags": ["metro", "zune", "dark", "flat", "pivot", "modern"],
     "createdAt": "2026-11-28T00:00:00.000Z",
-    "updatedAt": "2026-11-28T00:00:00.000Z"
+    "updatedAt": "2026-11-30T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
@@ -15,9 +15,9 @@
     "onError": "#FFFFFF",
     "errorContainer": "#5C0A12",
     "onErrorContainer": "#FFFFFF",
-    "primary": "#D83B01",
-    "onPrimary": "#FFFFFF",
-    "primaryContainer": "#8F2700",
+    "primary": "#F09609",
+    "onPrimary": "#000000",
+    "primaryContainer": "#9F6306",
     "onPrimaryContainer": "#FFFFFF",
     "secondary": "#CCCCCC",
     "onSecondary": "#000000",
@@ -38,7 +38,7 @@
     "scrim": "#000000",
     "inverseSurface": "#FFFFFF",
     "inverseOnSurface": "#000000",
-    "inversePrimary": "#D83B01"
+    "inversePrimary": "#9F6306"
   },
   "effects": {
     "metallic": {

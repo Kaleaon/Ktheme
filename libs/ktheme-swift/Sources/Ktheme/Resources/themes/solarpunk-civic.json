@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "metadata": {
     "id": "solarpunk-civic",
     "name": "Solarpunk Civic",
@@ -99,5 +100,6 @@
       "intensity": 0.32,
       "angle": 120
     }
-  }
+  },
+  "adaptation": {}
 }

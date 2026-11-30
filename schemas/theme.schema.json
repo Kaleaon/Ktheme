@@ -35,6 +35,7 @@
     },
     "colorScheme": {
       "type": "object",
+      "description": "Contrast doctrine (K7, 2026-11-29; cf. Cleverferret cf-system.js enforcePaletteContrast). The on*/base pairs are the guaranteed text roles and must clear WCAG AA 4.5:1. The accent/status roles (primary, secondary, tertiary, error) are accent-only: they are fills and large-text/UI accents, NOT guaranteed body-text colours — as text they are guaranteed only on background at the 3:1 large-text bar, are best-effort on surface (a few muted secondaries sit 2.7-2.9:1 there; moving them would break their on* 4.5:1 pair or the palette hue, so they stay), and are unsupported on surfaceVariant — use onSurfaceVariant there. Text that must read at normal size on a status colour uses the on* role on a filled chip (e.g. errorContainer/onErrorContainer), or a runtime ensure-style correction toward white/black as Cleverferret does.",
       "properties": {
         "primary": { "type": "string" },
         "onPrimary": { "type": "string" },
@@ -70,12 +71,44 @@
         "scrim": { "type": "string" },
         "inverseSurface": { "type": "string" },
         "inverseOnSurface": { "type": "string" },
-        "inversePrimary": { "type": "string" }
+        "inversePrimary": { "type": "string" },
+        "primaryFixed": { "type": "string" },
+        "primaryFixedDim": { "type": "string" },
+        "onPrimaryFixed": { "type": "string" },
+        "onPrimaryFixedVariant": { "type": "string" },
+        "secondaryFixed": { "type": "string" },
+        "secondaryFixedDim": { "type": "string" },
+        "onSecondaryFixed": { "type": "string" },
+        "onSecondaryFixedVariant": { "type": "string" },
+        "tertiaryFixed": { "type": "string" },
+        "tertiaryFixedDim": { "type": "string" },
+        "onTertiaryFixed": { "type": "string" },
+        "onTertiaryFixedVariant": { "type": "string" },
+        "surfaceTint": { "type": "string" }
       },
       "additionalProperties": true
     },
     "effects": {
       "type": "object",
+      "description": "Material Design 3 fixed roles + surfaceTint and the Apple Liquid Glass block are documented here (K16, 2026-11-29); every other effects key stays open via additionalProperties.",
+      "properties": {
+        "liquidGlass": {
+          "type": "object",
+          "description": "Apple Liquid Glass material parameters (docs/liquid-glass.md; HIG, June 9, 2025). Only the Liquid Glass pair carries this block.",
+          "properties": {
+            "variant": { "type": "string", "enum": ["regular", "clear"] },
+            "clearDimmingOpacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "layer": { "type": "string", "enum": ["functional", "content"] },
+            "specularEdge": { "type": "boolean" },
+            "concentricRadii": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        }
+      },
       "additionalProperties": true
     },
     "typography": {

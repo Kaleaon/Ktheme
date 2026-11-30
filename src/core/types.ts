@@ -111,6 +111,23 @@ export interface ColorScheme {
   surfaceContainerHigh?: Color;
   surfaceContainerHighest?: Color;
 
+  // Material Design 3 fixed roles (scheme-independent) + surface tint
+  // (docs/material-design.md; Google design tokens v0.192). Only the M3
+  // baseline pair carries them; every other theme omits them. K16.
+  primaryFixed?: Color;
+  primaryFixedDim?: Color;
+  onPrimaryFixed?: Color;
+  onPrimaryFixedVariant?: Color;
+  secondaryFixed?: Color;
+  secondaryFixedDim?: Color;
+  onSecondaryFixed?: Color;
+  onSecondaryFixedVariant?: Color;
+  tertiaryFixed?: Color;
+  tertiaryFixedDim?: Color;
+  onTertiaryFixed?: Color;
+  onTertiaryFixedVariant?: Color;
+  surfaceTint?: Color;
+
   outline: Color;
   outlineVariant: Color;
 
@@ -186,6 +203,19 @@ export interface VisualEffects {
   blur?: {
     enabled: boolean;
     radius: number;
+  };
+
+  // Apple Liquid Glass material parameters (docs/liquid-glass.md; HIG,
+  // June 9, 2025). Only the Liquid Glass pair carries this block.
+  // `variant` is "regular" by default; "clear" is the special case for
+  // media backgrounds. `layer` is "functional" in the canonical themes —
+  // the HIG forbids glass in the content layer. K16.
+  liquidGlass?: {
+    variant: "regular" | "clear";
+    clearDimmingOpacity: number; // 0-1
+    layer: "functional" | "content";
+    specularEdge: boolean;
+    concentricRadii: boolean;
   };
 
   // Animation effects

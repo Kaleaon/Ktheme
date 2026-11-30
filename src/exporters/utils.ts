@@ -109,6 +109,47 @@ export function normalizeColorTokens(theme: Theme): NormalizedColorTokens {
   const inverseOnSurface = toHexColor(cs?.inverseOnSurface ?? surface);
   const inversePrimary = toHexColor(cs?.inversePrimary ?? primary);
 
+  // M3 fixed roles + surfaceTint are scheme-independent and only the M3
+  // baseline pair carries them — pass through when present, omit otherwise
+  // (K17). No invented fallbacks: a non-M3 theme has no fixed roles.
+  const primaryFixed = cs?.primaryFixed
+    ? toHexColor(cs.primaryFixed)
+    : undefined;
+  const primaryFixedDim = cs?.primaryFixedDim
+    ? toHexColor(cs.primaryFixedDim)
+    : undefined;
+  const onPrimaryFixed = cs?.onPrimaryFixed
+    ? toHexColor(cs.onPrimaryFixed)
+    : undefined;
+  const onPrimaryFixedVariant = cs?.onPrimaryFixedVariant
+    ? toHexColor(cs.onPrimaryFixedVariant)
+    : undefined;
+  const secondaryFixed = cs?.secondaryFixed
+    ? toHexColor(cs.secondaryFixed)
+    : undefined;
+  const secondaryFixedDim = cs?.secondaryFixedDim
+    ? toHexColor(cs.secondaryFixedDim)
+    : undefined;
+  const onSecondaryFixed = cs?.onSecondaryFixed
+    ? toHexColor(cs.onSecondaryFixed)
+    : undefined;
+  const onSecondaryFixedVariant = cs?.onSecondaryFixedVariant
+    ? toHexColor(cs.onSecondaryFixedVariant)
+    : undefined;
+  const tertiaryFixed = cs?.tertiaryFixed
+    ? toHexColor(cs.tertiaryFixed)
+    : undefined;
+  const tertiaryFixedDim = cs?.tertiaryFixedDim
+    ? toHexColor(cs.tertiaryFixedDim)
+    : undefined;
+  const onTertiaryFixed = cs?.onTertiaryFixed
+    ? toHexColor(cs.onTertiaryFixed)
+    : undefined;
+  const onTertiaryFixedVariant = cs?.onTertiaryFixedVariant
+    ? toHexColor(cs.onTertiaryFixedVariant)
+    : undefined;
+  const surfaceTint = cs?.surfaceTint ? toHexColor(cs.surfaceTint) : undefined;
+
   const semantic = normalizeSemanticRoles(theme);
 
   return {
@@ -147,6 +188,19 @@ export function normalizeColorTokens(theme: Theme): NormalizedColorTokens {
     inverseSurface,
     inverseOnSurface,
     inversePrimary,
+    primaryFixed,
+    primaryFixedDim,
+    onPrimaryFixed,
+    onPrimaryFixedVariant,
+    secondaryFixed,
+    secondaryFixedDim,
+    onSecondaryFixed,
+    onSecondaryFixedVariant,
+    tertiaryFixed,
+    tertiaryFixedDim,
+    onTertiaryFixed,
+    onTertiaryFixedVariant,
+    surfaceTint,
     semantic,
   };
 }

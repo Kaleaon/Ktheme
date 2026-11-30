@@ -62,7 +62,7 @@ export const PALETTES = {
   },
   "lcars_blue": {
     "name": "LCARS Okuda Blue",
-    "note": "lcars, Okuda ice blue + pale purple + gold on dark aubergine",
+    "note": "lcars-blue, Okuda ice blue + pale purple + gold on dark aubergine (queue K18)",
     "light": false,
     "c": {
       "bg": "#0C0814",
@@ -72,7 +72,7 @@ export const PALETTES = {
       "ink2": "#C5B5E6",
       "pri": "#5599FF",
       "onpri": "#0C0814",
-      "priC": "#3366CC",
+      "priC": "#3164CA",
       "onpriC": "#F0E6FF",
       "sec": "#CC99FF",
       "onsec": "#0C0814",
@@ -90,8 +90,38 @@ export const PALETTES = {
       "gnd2": "#0C0814"
     }
   },
+  "lcars_tng": {
+    "name": "LCARS — TNG",
+    "note": "lcars-tng, canonical TNG Okuda palette on pure black (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#000000",
+      "surf": "#000000",
+      "surf2": "#1F1F3D",
+      "ink": "#FFCC99",
+      "ink2": "#FFCC99",
+      "pri": "#FF9900",
+      "onpri": "#000000",
+      "priC": "#FFCC99",
+      "onpriC": "#000000",
+      "sec": "#CC99CC",
+      "onsec": "#000000",
+      "sec2": "#CC6699",
+      "bdg": "#CC99CC",
+      "onbdg": "#000000",
+      "info": "#CC6699",
+      "outv": "#CC99CC",
+      "ok": "#FF9900",
+      "err": "#FF0000",
+      "warn": "#FFC46B",
+      "sky1": "#333366",
+      "sky2": "#1F1F3D",
+      "gnd": "#1a1a33",
+      "gnd2": "#000000"
+    }
+  },
   "metro": {
-    "name": "Metro Cyan",
+    "name": "Windows Phone Metro",
     "note": "windows-phone-metro, flat cyan on black",
     "light": false,
     "c": {
@@ -122,7 +152,7 @@ export const PALETTES = {
   },
   "metro_zune": {
     "name": "Metro Zune Orange",
-    "note": "metro-zune, Zune orange on black with neutral greys",
+    "note": "metro-zune, published WP7 Metro orange on black with neutral greys (queue K20)",
     "light": false,
     "c": {
       "bg": "#000000",
@@ -130,18 +160,18 @@ export const PALETTES = {
       "surf2": "#242424",
       "ink": "#FFFFFF",
       "ink2": "#CCCCCC",
-      "pri": "#D83B01",
-      "onpri": "#FFFFFF",
-      "priC": "#8F2700",
+      "pri": "#F09609",
+      "onpri": "#000000",
+      "priC": "#9F6306",
       "onpriC": "#FFFFFF",
       "sec": "#CCCCCC",
       "onsec": "#000000",
       "sec2": "#999999",
-      "bdg": "#D83B01",
-      "onbdg": "#FFFFFF",
+      "bdg": "#F09609",
+      "onbdg": "#000000",
       "info": "#CCCCCC",
       "outv": "#333333",
-      "ok": "#D83B01",
+      "ok": "#F09609",
       "err": "#E81123",
       "warn": "#F0A30A",
       "sky1": "#3a1a10",
@@ -152,7 +182,7 @@ export const PALETTES = {
   },
   "metro_magenta": {
     "name": "Metro Magenta",
-    "note": "windows-phone-metro, Windows Phone magenta on pitch black",
+    "note": "metro-magenta, Windows Phone magenta on pitch black (queue K18)",
     "light": false,
     "c": {
       "bg": "#000000",
@@ -177,6 +207,156 @@ export const PALETTES = {
       "sky1": "#3a081a",
       "sky2": "#1f040e",
       "gnd": "#1a050d",
+      "gnd2": "#000000"
+    }
+  },
+  "metro_cyan": {
+    "name": "Metro Cyan",
+    "note": "metro-cyan, vivid cyan tiles on black (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#000000",
+      "surf": "#0F0F0F",
+      "surf2": "#3D4854",
+      "ink": "#F0F8FF",
+      "ink2": "#B8CAD6",
+      "pri": "#00AEEF",
+      "onpri": "#001A33",
+      "priC": "#0078D7",
+      "onpriC": "#000508",
+      "sec": "#2D89EF",
+      "onsec": "#001A33",
+      "sec2": "#00CC6A",
+      "bdg": "#2D89EF",
+      "onbdg": "#001A33",
+      "info": "#00CC6A",
+      "outv": "#222222",
+      "ok": "#00AEEF",
+      "err": "#F13B4A",
+      "warn": "#F0A30A",
+      "sky1": "#0f3a5c",
+      "sky2": "#081f33",
+      "gnd": "#0d1a26",
+      "gnd2": "#000000"
+    }
+  },
+  "material_design": {
+    "name": "Material Design 3",
+    "note": "material-design, M3 baseline light scheme, seed #6750A4 (queue K11)",
+    "light": true,
+    "c": {
+      "bg": "#FEF7FF",
+      "surf": "#FEF7FF",
+      "surf2": "#E7E0EC",
+      "ink": "#1D1B20",
+      "ink2": "#49454F",
+      "pri": "#6750A4",
+      "onpri": "#FFFFFF",
+      "priC": "#EADDFF",
+      "onpriC": "#21005D",
+      "sec": "#625B71",
+      "onsec": "#FFFFFF",
+      "sec2": "#7D5260",
+      "bdg": "#625B71",
+      "onbdg": "#FFFFFF",
+      "info": "#7D5260",
+      "outv": "#CAC4D0",
+      "ok": "#6750A4",
+      "err": "#B3261E",
+      "warn": "#F59E0B",
+      "sky1": "#EADDFF",
+      "sky2": "#D0BCFF",
+      "gnd": "#E6E0E9",
+      "gnd2": "#DED8E1"
+    }
+  },
+  "material_design_dark": {
+    "name": "Material Design 3 Dark",
+    "note": "material-design-dark, M3 baseline dark scheme, seed #6750A4 (queue K11)",
+    "light": false,
+    "c": {
+      "bg": "#141218",
+      "surf": "#141218",
+      "surf2": "#49454F",
+      "ink": "#E6E0E9",
+      "ink2": "#CAC4D0",
+      "pri": "#D0BCFF",
+      "onpri": "#381E72",
+      "priC": "#4F378B",
+      "onpriC": "#EADDFF",
+      "sec": "#CCC2DC",
+      "onsec": "#332D41",
+      "sec2": "#EFB8C8",
+      "bdg": "#CCC2DC",
+      "onbdg": "#332D41",
+      "info": "#EFB8C8",
+      "outv": "#49454F",
+      "ok": "#D0BCFF",
+      "err": "#F2B8B5",
+      "warn": "#F59E0B",
+      "sky1": "#4F378B",
+      "sky2": "#381E72",
+      "gnd": "#211F26",
+      "gnd2": "#141218"
+    }
+  },
+  "liquid_glass": {
+    "name": "Liquid Glass",
+    "note": "liquid-glass, Apple Liquid Glass light, HIG system colours (queue K12)",
+    "light": true,
+    "c": {
+      "bg": "#FFFFFF",
+      "surf": "#FFFFFF",
+      "surf2": "#F2F2F7",
+      "ink": "#000000",
+      "ink2": "#3C3C43",
+      "pri": "#1E6EF4",
+      "onpri": "#FFFFFF",
+      "priC": "#E4EEFE",
+      "onpriC": "#092149",
+      "sec": "#564ADE",
+      "onsec": "#FFFFFF",
+      "sec2": "#008198",
+      "bdg": "#564ADE",
+      "onbdg": "#FFFFFF",
+      "info": "#008198",
+      "outv": "#C7C7CC",
+      "ok": "#1E6EF4",
+      "err": "#E9152D",
+      "warn": "#F59E0B",
+      "sky1": "#E4EEFE",
+      "sky2": "#C7DBFC",
+      "gnd": "#F2F2F7",
+      "gnd2": "#E5E5EA"
+    }
+  },
+  "liquid_glass_dark": {
+    "name": "Liquid Glass Dark",
+    "note": "liquid-glass-dark, Apple Liquid Glass dark, HIG system colours (queue K12)",
+    "light": false,
+    "c": {
+      "bg": "#000000",
+      "surf": "#000000",
+      "surf2": "#1C1C1E",
+      "ink": "#FFFFFF",
+      "ink2": "#EBEBF5",
+      "pri": "#0091FF",
+      "onpri": "#000000",
+      "priC": "#002C4C",
+      "onpriC": "#5CB8FF",
+      "sec": "#6D7CFF",
+      "onsec": "#000000",
+      "sec2": "#00D2E0",
+      "bdg": "#6D7CFF",
+      "onbdg": "#000000",
+      "info": "#00D2E0",
+      "outv": "#2C2C2E",
+      "ok": "#0091FF",
+      "err": "#FF4245",
+      "warn": "#F59E0B",
+      "sky1": "#002C4C",
+      "sky2": "#000000",
+      "gnd": "#2C2C2E",
       "gnd2": "#000000"
     }
   },
@@ -869,6 +1049,66 @@ export const PALETTES = {
       "gnd": "#f8fefa",
       "gnd2": "#F2FBF4"
     }
+  },
+  "stargate_atlantis": {
+    "name": "Stargate Atlantis",
+    "note": "stargate-atlantis, Atlantean blue glass and bronze (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#0B1B2E",
+      "surf": "#133355",
+      "surf2": "#1A4068",
+      "ink": "#E8EFF7",
+      "ink2": "#8FB0CC",
+      "pri": "#C4A062",
+      "onpri": "#0B1B2E",
+      "priC": "#8A6E3D",
+      "onpriC": "#FFF9ED",
+      "sec": "#6FCFE8",
+      "onsec": "#001E2B",
+      "sec2": "#E8D7A3",
+      "bdg": "#6FCFE8",
+      "onbdg": "#001E2B",
+      "info": "#E8D7A3",
+      "outv": "#1F4E7A",
+      "ok": "#C4A062",
+      "err": "#C66866",
+      "warn": "#F59E0B",
+      "sky1": "#1a4068",
+      "sky2": "#0e2a44",
+      "gnd": "#10283f",
+      "gnd2": "#0b1b2e"
+    }
+  },
+  "stargate_sg1": {
+    "name": "Stargate SG-1",
+    "note": "stargate-sg1, iris-bronze and event-horizon teal (queue K13)",
+    "light": false,
+    "c": {
+      "bg": "#04141C",
+      "surf": "#0E2C3E",
+      "surf2": "#143A52",
+      "ink": "#E8F4FF",
+      "ink2": "#94B5C9",
+      "pri": "#FFC15A",
+      "onpri": "#1A0E04",
+      "priC": "#B07820",
+      "onpriC": "#251800",
+      "sec": "#4FE0FF",
+      "onsec": "#001E2B",
+      "sec2": "#B85AFF",
+      "bdg": "#4FE0FF",
+      "onbdg": "#001E2B",
+      "info": "#B85AFF",
+      "outv": "#1A4359",
+      "ok": "#FFC15A",
+      "err": "#FF6B6B",
+      "warn": "#F59E0B",
+      "sky1": "#143a52",
+      "sky2": "#0a2536",
+      "gnd": "#0e2c3e",
+      "gnd2": "#04141c"
+    }
   }
 };
 export const LEGACY_PALETTES = {
@@ -1199,19 +1439,45 @@ export const PK = {
   ],
   "lcars_blue": [
     "LCARS Okuda Blue",
-    "0C0814 161024 281E3D F0E6FF C5B5E6 5599FF 0C0814 3366CC F0E6FF CC99FF FF9900 3D305C FF4444"
+    "0C0814 161024 281E3D F0E6FF C5B5E6 5599FF 0C0814 3164CA F0E6FF CC99FF FF9900 3D305C FF4444"
+  ],
+  "lcars_tng": [
+    "LCARS — TNG",
+    "000000 000000 1F1F3D FFCC99 FFCC99 FF9900 000000 FFCC99 000000 CC99CC CC6699 CC99CC FF0000"
   ],
   "metro": [
-    "Metro Cyan",
+    "Windows Phone Metro",
     "000000 0F0F0F 1F1F1F F0F8FF B8CAD6 00AEEF 00151F 0078D7 000508 9DB2C4 4DC3F5 4D5A66 CF6679"
   ],
   "metro_zune": [
     "Metro Zune Orange",
-    "000000 000000 242424 FFFFFF CCCCCC D83B01 FFFFFF 8F2700 FFFFFF CCCCCC 999999 333333 E81123"
+    "000000 000000 242424 FFFFFF CCCCCC F09609 000000 9F6306 FFFFFF CCCCCC 999999 333333 E81123"
   ],
   "metro_magenta": [
     "Metro Magenta",
     "000000 141414 282828 FFFFFF B3B3B3 E0115F FFFFFF A00040 FFFFFF D80073 E0115F 404040 FF3366"
+  ],
+  "metro_cyan": [
+    "Metro Cyan",
+    "000000 0F0F0F 3D4854 F0F8FF B8CAD6 00AEEF 001A33 0078D7 000508 2D89EF 00CC6A 222222 F13B4A"
+  ],
+  "material_design": [
+    "Material Design 3",
+    "FEF7FF FEF7FF E7E0EC 1D1B20 49454F 6750A4 FFFFFF EADDFF 21005D 625B71 7D5260 CAC4D0 B3261E",
+    1
+  ],
+  "material_design_dark": [
+    "Material Design 3 Dark",
+    "141218 141218 49454F E6E0E9 CAC4D0 D0BCFF 381E72 4F378B EADDFF CCC2DC EFB8C8 49454F F2B8B5"
+  ],
+  "liquid_glass": [
+    "Liquid Glass",
+    "FFFFFF FFFFFF F2F2F7 000000 3C3C43 1E6EF4 FFFFFF E4EEFE 092149 564ADE 008198 C7C7CC E9152D",
+    1
+  ],
+  "liquid_glass_dark": [
+    "Liquid Glass Dark",
+    "000000 000000 1C1C1E FFFFFF EBEBF5 0091FF 000000 002C4C 5CB8FF 6D7CFF 00D2E0 2C2C2E FF4245"
   ],
   "aero": [
     "Frutiger Aero",
@@ -1309,6 +1575,14 @@ export const PK = {
     "Solarpunk Civic",
     "F2FBF4 FBFFFC E2F2E8 224231 456355 26A258 000000 BFEFD0 0E3F20 3595D2 BD8211 B3D0BF BA1A1A",
     1
+  ],
+  "stargate_atlantis": [
+    "Stargate Atlantis",
+    "0B1B2E 133355 1A4068 E8EFF7 8FB0CC C4A062 0B1B2E 8A6E3D FFF9ED 6FCFE8 E8D7A3 1F4E7A C66866"
+  ],
+  "stargate_sg1": [
+    "Stargate SG-1",
+    "04141C 0E2C3E 143A52 E8F4FF 94B5C9 FFC15A 1A0E04 B07820 251800 4FE0FF B85AFF 1A4359 FF6B6B"
   ]
 };
 export const THEME_DESKTOP_CONFIGS = {

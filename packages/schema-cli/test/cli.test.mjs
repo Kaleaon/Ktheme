@@ -80,6 +80,56 @@ test("CLI: sync --check passes on valid schema v2 theme", () => {
   }
 });
 
+test("CLI: sync --check ignores colorScheme key order on valid schema v2 theme", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ktheme-test-"));
+  try {
+    const validThemeReordered = {
+      schemaVersion: 2,
+      metadata: {
+        id: "test-theme-ordered",
+        name: "Test Theme Ordered",
+        description: "Valid test theme with primary before error",
+        author: "Tester",
+        version: "1.0.0",
+        tags: ["light"],
+      },
+      darkMode: false,
+      adaptation: {},
+      colorScheme: {
+        primary: "#6750A4",
+        onPrimary: "#FFFFFF",
+        secondary: "#625B71",
+        onSecondary: "#FFFFFF",
+        background: "#FEF7FF",
+        onBackground: "#1D1B20",
+        surface: "#FEF7FF",
+        onSurface: "#1D1B20",
+        outline: "#79747E",
+        error: "#B3261E",
+        onError: "#FFFFFF",
+        errorContainer: "#F9DEDC",
+        onErrorContainer: "#410E0B",
+      },
+    };
+    const filePath = path.join(tmpDir, "theme.json");
+    fs.writeFileSync(
+      filePath,
+      JSON.stringify(validThemeReordered, null, 2),
+      "utf-8",
+    );
+
+    const output = execFileSync(
+      process.execPath,
+      [cliPath, "sync", "--check", filePath],
+      { encoding: "utf-8" },
+    );
+    assert.match(output, /Migrated: 0/);
+    assert.match(output, /Errors: 0/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test("CLI: sync --check detects drift on unmigrated theme and exits 1", () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ktheme-test-"));
   try {

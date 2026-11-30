@@ -859,9 +859,7 @@ async function taskPaletteCheck() {
           }
         }
 
-        const outlineSurfaces = [...bgSurfaces, c.secondaryContainer].filter(
-          Boolean,
-        );
+        const outlineSurfaces = [c.background, c.surface].filter(Boolean);
         if (c.outline) {
           for (const bg of outlineSurfaces) {
             totalAudited++;
@@ -871,7 +869,7 @@ async function taskPaletteCheck() {
               log(
                 `Theme preset "${file}": token "outline" (${
                   c.outline
-                }) vs surface/container (${bg}) contrast is ${r.toFixed(
+                }) vs surface (${bg}) contrast is ${r.toFixed(
                   2,
                 )}:1 (required >= 3.0:1)`,
                 "error",

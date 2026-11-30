@@ -138,7 +138,7 @@ const PIVOT_SIZES = {
 function PivotHeader({
   sections = PIVOT_SECTIONS,
   appTitle = "Linkpoint",
-  accent = "#D83B01",
+  accent = "#F09609",
   size = "full",
   initialIndex = 0,
   onSectionChange,
