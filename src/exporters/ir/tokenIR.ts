@@ -49,6 +49,23 @@ export interface NormalizedColorTokens {
   inverseOnSurface: string;
   inversePrimary: string;
 
+  // Material Design 3 fixed roles (scheme-independent) + surface tint.
+  // Only the M3 baseline pair carries them (K16); every other theme omits
+  // them, so they stay optional here and in normalizeColorTokens (K17).
+  primaryFixed?: string;
+  primaryFixedDim?: string;
+  onPrimaryFixed?: string;
+  onPrimaryFixedVariant?: string;
+  secondaryFixed?: string;
+  secondaryFixedDim?: string;
+  onSecondaryFixed?: string;
+  onSecondaryFixedVariant?: string;
+  tertiaryFixed?: string;
+  tertiaryFixedDim?: string;
+  onTertiaryFixed?: string;
+  onTertiaryFixedVariant?: string;
+  surfaceTint?: string;
+
   semantic: {
     success: string;
     onSuccess: string;

@@ -10,7 +10,7 @@ import {
   swiftUIRenderer,
   tailwindRenderer,
 } from "./renderers";
-import { NavyGoldTheme } from "../themes/presets";
+import { MaterialDesignDarkTheme, MaterialDesignTheme, NavyGoldTheme } from "../themes/presets";
 import { toAndroidCompose } from "./toAndroidCompose";
 import { toBlenderPropertyGroup } from "./toBlenderPropertyGroup";
 import { toCssVars } from "./toCssVars";
@@ -359,6 +359,26 @@ const material3Roles = [
   "inversePrimary",
 ] as const;
 
+// M3 fixed roles (scheme-independent) + surfaceTint: only the M3 baseline
+// pair carries them, so they are pinned by a separate test (K17) — the
+// fixture theme below has none, and material3Roles stays the always-
+// present set.
+const material3FixedRoles = [
+  "primaryFixed",
+  "primaryFixedDim",
+  "onPrimaryFixed",
+  "onPrimaryFixedVariant",
+  "secondaryFixed",
+  "secondaryFixedDim",
+  "onSecondaryFixed",
+  "onSecondaryFixedVariant",
+  "tertiaryFixed",
+  "tertiaryFixedDim",
+  "onTertiaryFixed",
+  "onTertiaryFixedVariant",
+  "surfaceTint",
+] as const;
+
 describe("exporter parity & IR pipeline", () => {
   describe("IR Extraction (extractThemeTokens)", () => {
     it("extracts complete NormalizedThemeTokens covering color, layout, typography, and effects categories", () => {
@@ -572,6 +592,59 @@ describe("exporter parity & IR pipeline", () => {
       expect(argSet.has("warning")).toBe(false);
       expect(argSet.has("info")).toBe(false);
       expect(argSet.has("critical")).toBe(false);
+    });
+
+    it("exports the M3 fixed roles + surfaceTint in Android Compose, and omits them for other themes (K17)", () => {
+      const light = toAndroidCompose(MaterialDesignTheme);
+      const dark = toAndroidCompose(MaterialDesignDarkTheme);
+
+      // Fixed roles are scheme-independent: identical in both schemes
+      // (Google design tokens v0.192, seed #6750A4). surfaceTint differs.
+      const expectedFixed: Record<string, string> = {
+        primaryFixed: "#EADDFF",
+        primaryFixedDim: "#D0BCFF",
+        onPrimaryFixed: "#21005D",
+        onPrimaryFixedVariant: "#4F378B",
+        secondaryFixed: "#E8DEF8",
+        secondaryFixedDim: "#CCC2DC",
+        onSecondaryFixed: "#1D192B",
+        onSecondaryFixedVariant: "#4A4458",
+        tertiaryFixed: "#FFD8E4",
+        tertiaryFixedDim: "#EFB8C8",
+        onTertiaryFixed: "#31111D",
+        onTertiaryFixedVariant: "#633B48",
+      };
+
+      for (const role of Object.keys(expectedFixed)) {
+        const value = expectedFixed[role];
+        expect(light.colorScheme[role]).toBe(value);
+        expect(dark.colorScheme[role]).toBe(value);
+        expect(light.kotlin).toContain(
+          `${role} = Color(0xFF${value.slice(1)})`,
+        );
+        expect(dark.kotlin).toContain(
+          `${role} = Color(0xFF${value.slice(1)})`,
+        );
+      }
+
+      expect(light.colorScheme.surfaceTint).toBe("#6750A4");
+      expect(dark.colorScheme.surfaceTint).toBe("#D0BCFF");
+      expect(light.kotlin).toContain("surfaceTint = Color(0xFF6750A4)");
+      expect(dark.kotlin).toContain("surfaceTint = Color(0xFFD0BCFF)");
+
+      expect(light.kotlin).toContain(
+        "val KthemeColorScheme = lightColorScheme(",
+      );
+      expect(dark.kotlin).toContain(
+        "val KthemeColorScheme = darkColorScheme(",
+      );
+
+      // A non-M3 theme emits none of them — the undefined-skip guard.
+      const fixture = toAndroidCompose(fixtureTheme);
+      for (const role of material3FixedRoles) {
+        expect(fixture.colorScheme[role]).toBeUndefined();
+        expect(fixture.kotlin).not.toContain(`${role} =`);
+      }
     });
 
     it("exports semantic Android Compose roles separately from ColorScheme", () => {
