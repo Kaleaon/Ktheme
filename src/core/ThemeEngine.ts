@@ -370,6 +370,21 @@ export class ThemeEngine {
           "inverseSurface",
           "inverseOnSurface",
           "inversePrimary",
+          // Material Design 3 fixed roles + surface tint (K16; only the
+          // M3 baseline pair carries them).
+          "primaryFixed",
+          "primaryFixedDim",
+          "onPrimaryFixed",
+          "onPrimaryFixedVariant",
+          "secondaryFixed",
+          "secondaryFixedDim",
+          "onSecondaryFixed",
+          "onSecondaryFixedVariant",
+          "tertiaryFixed",
+          "tertiaryFixedDim",
+          "onTertiaryFixed",
+          "onTertiaryFixedVariant",
+          "surfaceTint",
           "stateLayers",
           "semanticRoles",
         ],
@@ -460,6 +475,9 @@ export class ThemeEngine {
           "gradients",
           "shimmer",
           "blur",
+          // Apple Liquid Glass material parameters (K16; only the
+          // Liquid Glass pair carries this block).
+          "liquidGlass",
           "animations",
           "transitions",
           "overlays",

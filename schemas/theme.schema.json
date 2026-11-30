@@ -71,12 +71,40 @@
         "scrim": { "type": "string" },
         "inverseSurface": { "type": "string" },
         "inverseOnSurface": { "type": "string" },
-        "inversePrimary": { "type": "string" }
+        "inversePrimary": { "type": "string" },
+        "primaryFixed": { "type": "string" },
+        "primaryFixedDim": { "type": "string" },
+        "onPrimaryFixed": { "type": "string" },
+        "onPrimaryFixedVariant": { "type": "string" },
+        "secondaryFixed": { "type": "string" },
+        "secondaryFixedDim": { "type": "string" },
+        "onSecondaryFixed": { "type": "string" },
+        "onSecondaryFixedVariant": { "type": "string" },
+        "tertiaryFixed": { "type": "string" },
+        "tertiaryFixedDim": { "type": "string" },
+        "onTertiaryFixed": { "type": "string" },
+        "onTertiaryFixedVariant": { "type": "string" },
+        "surfaceTint": { "type": "string" }
       },
       "additionalProperties": true
     },
     "effects": {
       "type": "object",
+      "description": "Material Design 3 fixed roles + surfaceTint and the Apple Liquid Glass block are documented here (K16, 2026-11-29); every other effects key stays open via additionalProperties.",
+      "properties": {
+        "liquidGlass": {
+          "type": "object",
+          "description": "Apple Liquid Glass material parameters (docs/liquid-glass.md; HIG, June 9, 2025). Only the Liquid Glass pair carries this block.",
+          "properties": {
+            "variant": { "type": "string", "enum": ["regular", "clear"] },
+            "clearDimmingOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "layer": { "type": "string", "enum": ["functional", "content"] },
+            "specularEdge": { "type": "boolean" },
+            "concentricRadii": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        }
+      },
       "additionalProperties": true
     },
     "typography": {

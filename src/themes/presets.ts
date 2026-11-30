@@ -2400,8 +2400,8 @@ export const LinkpointCobaltTheme: Theme = {
  * README catalog it generates) covers every canonical theme. The JSON
  * file stays canonical.
  *
- * Omitted here: the engine's `Theme` type cannot yet represent
- * `onPrimaryFixed`, `onPrimaryFixedVariant`, `onSecondaryFixed`, `onSecondaryFixedVariant`, `onTertiaryFixed`, `onTertiaryFixedVariant`, `primaryFixed`, `primaryFixedDim`, `secondaryFixed`, `secondaryFixedDim`, `surfaceTint`, `tertiaryFixed`, `tertiaryFixedDim` — see the JSON file.
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
  */
 export const MaterialDesignTheme: Theme = {
   schemaVersion: 2,
@@ -2460,6 +2460,19 @@ export const MaterialDesignTheme: Theme = {
     inverseSurface: "#322F35",
     inverseOnSurface: "#F5EFF7",
     inversePrimary: "#D0BCFF",
+    primaryFixed: "#EADDFF",
+    primaryFixedDim: "#D0BCFF",
+    onPrimaryFixed: "#21005D",
+    onPrimaryFixedVariant: "#4F378B",
+    secondaryFixed: "#E8DEF8",
+    secondaryFixedDim: "#CCC2DC",
+    onSecondaryFixed: "#1D192B",
+    onSecondaryFixedVariant: "#4A4458",
+    tertiaryFixed: "#FFD8E4",
+    tertiaryFixedDim: "#EFB8C8",
+    onTertiaryFixed: "#31111D",
+    onTertiaryFixedVariant: "#633B48",
+    surfaceTint: "#6750A4",
   },
   effects: {
     shadows: {
@@ -2497,8 +2510,8 @@ export const MaterialDesignTheme: Theme = {
  * README catalog it generates) covers every canonical theme. The JSON
  * file stays canonical.
  *
- * Omitted here: the engine's `Theme` type cannot yet represent
- * `onPrimaryFixed`, `onPrimaryFixedVariant`, `onSecondaryFixed`, `onSecondaryFixedVariant`, `onTertiaryFixed`, `onTertiaryFixedVariant`, `primaryFixed`, `primaryFixedDim`, `secondaryFixed`, `secondaryFixedDim`, `surfaceTint`, `tertiaryFixed`, `tertiaryFixedDim` — see the JSON file.
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
  */
 export const MaterialDesignDarkTheme: Theme = {
   schemaVersion: 2,
@@ -2557,6 +2570,19 @@ export const MaterialDesignDarkTheme: Theme = {
     inverseSurface: "#E6E0E9",
     inverseOnSurface: "#322F35",
     inversePrimary: "#6750A4",
+    primaryFixed: "#EADDFF",
+    primaryFixedDim: "#D0BCFF",
+    onPrimaryFixed: "#21005D",
+    onPrimaryFixedVariant: "#4F378B",
+    secondaryFixed: "#E8DEF8",
+    secondaryFixedDim: "#CCC2DC",
+    onSecondaryFixed: "#1D192B",
+    onSecondaryFixedVariant: "#4A4458",
+    tertiaryFixed: "#FFD8E4",
+    tertiaryFixedDim: "#EFB8C8",
+    onTertiaryFixed: "#31111D",
+    onTertiaryFixedVariant: "#633B48",
+    surfaceTint: "#D0BCFF",
   },
   effects: {
     shadows: {
@@ -2594,8 +2620,8 @@ export const MaterialDesignDarkTheme: Theme = {
  * README catalog it generates) covers every canonical theme. The JSON
  * file stays canonical.
  *
- * Omitted here: the engine's `Theme` type cannot yet represent
- * `liquidGlass` — see the JSON file.
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
  */
 export const LiquidGlassTheme: Theme = {
   schemaVersion: 2,
@@ -2659,6 +2685,13 @@ export const LiquidGlassTheme: Theme = {
       enabled: true,
       radius: 20,
     },
+    liquidGlass: {
+      clearDimmingOpacity: 0.35,
+      concentricRadii: true,
+      layer: "functional",
+      specularEdge: true,
+      variant: "regular",
+    },
     metallic: {
       enabled: false,
       gradient: {
@@ -2711,8 +2744,8 @@ export const LiquidGlassTheme: Theme = {
  * README catalog it generates) covers every canonical theme. The JSON
  * file stays canonical.
  *
- * Omitted here: the engine's `Theme` type cannot yet represent
- * `liquidGlass` — see the JSON file.
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
  */
 export const LiquidGlassDarkTheme: Theme = {
   schemaVersion: 2,
@@ -2775,6 +2808,13 @@ export const LiquidGlassDarkTheme: Theme = {
     blur: {
       enabled: true,
       radius: 20,
+    },
+    liquidGlass: {
+      clearDimmingOpacity: 0.35,
+      concentricRadii: true,
+      layer: "functional",
+      specularEdge: true,
+      variant: "regular",
     },
     metallic: {
       enabled: false,

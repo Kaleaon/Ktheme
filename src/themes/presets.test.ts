@@ -1,4 +1,5 @@
 import { ThemeEngine } from "../core/ThemeEngine";
+import type { Theme } from "../core/types";
 import * as fs from "fs";
 import * as path from "path";
 import {
@@ -276,6 +277,34 @@ describe("preset themes coverage", () => {
       const result = engine.validateTheme(theme);
       expect(result.valid).toBe(true);
       expect(result.errors).toEqual([]);
+    }
+  });
+
+  it("keeps the 8 K13-generated presets verbatim against their canonical JSON (K16)", () => {
+    // The 8 presets generated from themes/examples/*.json at K13 must carry
+    // the JSON verbatim. K16 closed the type gap that forced the M3 fixed
+    // roles + surfaceTint and the Liquid Glass block to be dropped, so a
+    // preset that silently omits them fails here instead of drifting.
+    const generatedIds = [
+      "lcars-tng",
+      "metro-cyan",
+      "stargate-atlantis",
+      "stargate-sg1",
+      "material-design",
+      "material-design-dark",
+      "liquid-glass",
+      "liquid-glass-dark",
+    ];
+    const examplesDir = path.resolve(__dirname, "../../themes/examples");
+    for (const id of generatedIds) {
+      const theme = JSON.parse(
+        fs.readFileSync(path.join(examplesDir, `${id}.json`), "utf8"),
+      ) as Theme;
+      const preset = Object.values(PresetThemes).find(
+        (t) => t.metadata.id === id,
+      );
+      expect(preset).toBeDefined();
+      expect(preset).toEqual(theme);
     }
   });
 
