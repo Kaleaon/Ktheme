@@ -208,6 +208,11 @@ describe("preset themes coverage", () => {
     "updatedAt": "2026-11-30T00:00:00.000Z",
   },
   {
+    "createdAt": "2026-11-28T00:00:00.000Z",
+    "id": "metro-zune",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+  },
+  {
     "createdAt": "2026-03-30T00:00:00.000Z",
     "id": "midnight-amber",
     "updatedAt": "2026-03-30T00:00:00.000Z",
@@ -290,9 +295,10 @@ describe("preset themes coverage", () => {
     }
   });
 
-  it("keeps the 10 generated presets verbatim against their canonical JSON (K16, K18)", () => {
+  it("keeps the 11 generated presets verbatim against their canonical JSON (K16, K18, K20)", () => {
     // The 8 presets generated from themes/examples/*.json at K13 plus the 2
-    // minted at K18 must carry the JSON verbatim. K16 closed the type gap
+    // minted at K18 plus metro-zune promoted at K20 must carry the JSON
+    // verbatim. K16 closed the type gap
     // that forced the M3 fixed roles + surfaceTint and the Liquid Glass
     // block to be dropped, so a preset that silently omits them fails here
     // instead of drifting.
@@ -307,6 +313,7 @@ describe("preset themes coverage", () => {
       "liquid-glass-dark",
       "lcars-blue",
       "metro-magenta",
+      "metro-zune",
     ];
     const examplesDir = path.resolve(__dirname, "../../themes/examples");
     for (const id of generatedIds) {

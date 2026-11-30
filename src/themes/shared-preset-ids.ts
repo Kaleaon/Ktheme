@@ -181,6 +181,12 @@ export const SHARED_PRESET_REGISTRY = [
     status: "stable",
   },
   {
+    id: "metro-zune",
+    name: "Metro Zune",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
     id: "stargate-atlantis",
     name: "Stargate Atlantis",
     category: "official-iconic",

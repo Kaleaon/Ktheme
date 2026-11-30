@@ -152,7 +152,7 @@ const PALETTES = {
   },
   "metro_zune": {
     "name": "Metro Zune Orange",
-    "note": "metro-zune, Zune orange on black with neutral greys",
+    "note": "metro-zune, published WP7 Metro orange on black with neutral greys (queue K20)",
     "light": false,
     "c": {
       "bg": "#000000",
@@ -160,18 +160,18 @@ const PALETTES = {
       "surf2": "#242424",
       "ink": "#FFFFFF",
       "ink2": "#CCCCCC",
-      "pri": "#D83B01",
-      "onpri": "#FFFFFF",
-      "priC": "#8F2700",
+      "pri": "#F09609",
+      "onpri": "#000000",
+      "priC": "#9F6306",
       "onpriC": "#FFFFFF",
       "sec": "#CCCCCC",
       "onsec": "#000000",
       "sec2": "#999999",
-      "bdg": "#D83B01",
-      "onbdg": "#FFFFFF",
+      "bdg": "#F09609",
+      "onbdg": "#000000",
       "info": "#CCCCCC",
       "outv": "#333333",
-      "ok": "#D83B01",
+      "ok": "#F09609",
       "err": "#E81123",
       "warn": "#F0A30A",
       "sky1": "#3a1a10",
@@ -1451,7 +1451,7 @@ const PK = {
   ],
   "metro_zune": [
     "Metro Zune Orange",
-    "000000 000000 242424 FFFFFF CCCCCC D83B01 FFFFFF 8F2700 FFFFFF CCCCCC 999999 333333 E81123"
+    "000000 000000 242424 FFFFFF CCCCCC F09609 000000 9F6306 FFFFFF CCCCCC 999999 333333 E81123"
   ],
   "metro_magenta": [
     "Metro Magenta",

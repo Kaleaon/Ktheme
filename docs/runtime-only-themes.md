@@ -1,6 +1,6 @@
 # Runtime-only themes
 
-Five themes live only in `libs/ktheme-runtime/src/main/resources/themes/`
+Four themes live only in `libs/ktheme-runtime/src/main/resources/themes/`
 with no canonical `themes/examples/` source. They ship in the Android
 runtime (and in `index.txt`) but the root does not govern them — the K7
 audit lists them, it does not check them against a canonical copy.
@@ -8,6 +8,10 @@ audit lists them, it does not check them against a canonical copy.
 Decided by queue K13 (2026-11-29). Four other runtime-only themes were
 promoted to canonical in the same run — `lcars-tng`, `metro-cyan`,
 `stargate-atlantis`, `stargate-sg1` — and are no longer listed here.
+`metro-zune` was promoted later by queue K20 (2026-11-30, Joe's X3
+ruling "align to published value"): its accent moved from the minted
+`#D83B01` to the published WP7 Metro orange `#F09609` (WP7 Guide p. 62)
+and it is canonical now — see `docs/metro-zune-study.md`.
 
 ## App-specific (owned by the Linkpoint app, exempt from the canonical set)
 
@@ -24,11 +28,11 @@ theme schema and their on\*/base pairs today, so they stay shippable.
 | `linkpoint-default` | Linkpoint app | The default Linkpoint blue theme. Tertiary sits **2.48:1 on surface** — below the K7 3:1 advisory line for status-as-text, the worst of the 11 advisory pairs. That is the app's call to fix; there is nowhere to fix it at the root while it is app-specific. |
 | `sl-classic` | Linkpoint app | Classic Linden Lab viewer look, Linden blue on deep slate. |
 
-## Held pending a Joe decision
+## Decided, no longer held
 
-| Theme | Blocked by | Notes |
+| Theme | Decided by | Notes |
 | --- | --- | --- |
-| `metro-zune` | DECISION X3 | Ktheme-minted 2026-11-28 (full Zune design, black field, Segoe pivot). Promoting it to canonical would mint its accent `#D83B01` as the canonical Zune accent; the published WP7 Metro orange is `#F09609` (WP7 Guide p. 62) and Joe has not chosen between them. Stays runtime-only until X3 is decided, then promote on the winning accent. Its PALETTES entry (`metro_zune`) already exists. |
+| `metro-zune` | DECISION X3, queue K20 (2026-11-30) | Joe ruled "align to published value": accent `#D83B01` → `#F09609` (WP7 Guide p. 62), onPrimary `#FFFFFF` → `#000000`, primaryContainer/inversePrimary `#9F6306`, and the theme promoted to canonical. Nothing is held pending a decision here now. |
 
 ## Rules for future runtime-only themes
 

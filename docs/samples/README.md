@@ -44,9 +44,9 @@ that guide (pp. 40, 86, 194–195).
 - Palette values in the LCARS sample are the canonical Okuda-role
   approximations from the corrected `lcars-tng` theme; the source
   gallery publishes no hex values (see the study's source limits).
-- The Zune accent `#D83B01` is a product decision from the Windows
-  Phone accent family, not a recovered Zune brand hex (see the study's
-  honest gaps).
+- The Zune accent is now `#F09609`, the published WP7 Metro orange
+  (WP7 Guide p. 62) — aligned at queue K20 on Joe's X3 ruling; it is
+  still not a verified Zune brand hex (see the study's honest gaps).
 - These samples are design proof for the standards, not production
   components. Both now have renderer coverage in the preview surfaces:
   the sweep frame (`frame.verticalEnd`, `frame.fieldGrid`) in

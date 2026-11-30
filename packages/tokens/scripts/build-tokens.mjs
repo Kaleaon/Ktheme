@@ -18,8 +18,7 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // canonical files; the values are what matter).
 //
 // Role semantics (settled queue K9, 2026-11-28) — PALETTES is an alias
-// table over the canonical themes in themes/examples/ (plus metro-zune in
-// libs/ktheme-runtime/.../themes). Uniform aliases: bg=background,
+// table over the canonical themes in themes/examples/. Uniform aliases: bg=background,
 // surf=surface, surf2=surfaceVariant, ink=onSurface, ink2=onSurfaceVariant,
 // pri=primary, onpri=onPrimary, priC=primaryContainer,
 // onpriC=onPrimaryContainer, sec=secondary, onsec=onSecondary,
@@ -30,7 +29,9 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // nouveau and paper carry an independent green instead); info tracks
 // sec2/tertiary (crimson/paper track ink2). warn is PALETTES-only, a warm
 // amber per theme (metro-zune keeps mango #F0A30A — the study's "amber
-// survives only as the semantic warning colour"); sky1/sky2/gnd/gnd2 are
+// survives only as the semantic warning colour"; since K20 the primary
+// #F09609 sits in the same amber family, so warn is distinct from the
+// accent only by role — see the study doc); sky1/sky2/gnd/gnd2 are
 // PALETTES-only scene gradients with no canonical source. Queue K18
 // (2026-11-30, Joe's X1 ruling "mint them") minted lcars_blue and
 // metro_magenta as canonical themes (themes/examples/lcars-blue.json,
@@ -56,10 +57,17 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // info tracks tertiary, scene gradients from each scheme's own tonal
 // ladder (light: primaryContainer/tone-80 + surfaceContainerHighest/Dim;
 // dark: primaryContainer/onPrimary + surfaceContainer/background).
-// metro-zune stays runtime-only pending Joe's
-// DECISION X3 on its accent; cleverferret-gold, firestorm,
-// linkpoint-default and sl-classic stay runtime-only as app-specific
-// Linkpoint built-ins — see docs/runtime-only-themes.md. The `metro`
+// Queue K20 (2026-11-30, Joe's X3 ruling "align to published value")
+// promoted metro-zune to canonical and aligned its accent to the
+// published WP7 Metro orange #F09609 (WP7 Guide p. 62); onPrimary went
+// #FFFFFF -> #000000 (white on #F09609 is 2.31:1) and primaryContainer /
+// inversePrimary to #9F6306 (the minted file's own x0.66 darkening of
+// the accent — white on it is 4.93:1, so inversePrimary still clears
+// AA on the white inverseSurface). Warn stays mango #F0A30A: it now
+// sits in the same amber family as the primary — distinct only by
+// role — recorded in docs/metro-zune-study.md. Cleverferret-gold,
+// firestorm, linkpoint-default and sl-classic stay runtime-only as
+// app-specific Linkpoint built-ins — see docs/runtime-only-themes.md. The `metro`
 // entry's display name was corrected to "Windows Phone Metro" (it tracks
 // windows-phone-metro.json; the real Metro Cyan entry is `metro_cyan`).
 // Do NOT hand-edit dist to paper
@@ -254,18 +262,18 @@ const PALETTES = {
       surf2: "#242424",
       ink: "#FFFFFF",
       ink2: "#CCCCCC",
-      pri: "#D83B01",
-      onpri: "#FFFFFF",
-      priC: "#8F2700",
+      pri: "#F09609",
+      onpri: "#000000",
+      priC: "#9F6306",
       onpriC: "#FFFFFF",
       sec: "#CCCCCC",
       onsec: "#000000",
       sec2: "#999999",
-      bdg: "#D83B01",
-      onbdg: "#FFFFFF",
+      bdg: "#F09609",
+      onbdg: "#000000",
       info: "#CCCCCC",
       outv: "#333333",
-      ok: "#D83B01",
+      ok: "#F09609",
       err: "#E81123",
       warn: "#F0A30A",
       sky1: "#3a1a10",
@@ -273,7 +281,7 @@ const PALETTES = {
       gnd: "#201510",
       gnd2: "#181818",
     },
-    "metro-zune, Zune orange on black with neutral greys",
+    "metro-zune, published WP7 Metro orange on black with neutral greys (queue K20)",
   ),
   metro_magenta: mkPal(
     "Metro Magenta",
