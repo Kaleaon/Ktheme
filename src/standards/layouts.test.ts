@@ -1,5 +1,7 @@
 import Ajv2020 from "ajv/dist/2020";
 import schema from "./layouts.schema.json";
+import materialDesign from "../../themes/examples/material-design.json";
+import liquidGlass from "../../themes/examples/liquid-glass.json";
 import {
   getLayoutStandard,
   lcarsFrameGeometry,
@@ -85,5 +87,57 @@ describe("Universal layout standards v1", () => {
       "press",
     );
     expect(resolveLayoutStandard(null).id).toBe("compose");
+  });
+  it("pins the K19 type-scale standard: rung names, platform precedents, floor", () => {
+    const { typeScale } = LAYOUT_STANDARDS;
+    // Rung names are the ones every typography-carrying canonical theme
+    // already uses in its typography.fontSize / fontWeight blocks.
+    expect(typeScale.sizeRungs).toEqual([
+      "small",
+      "medium",
+      "large",
+      "xlarge",
+    ]);
+    expect(typeScale.weightRungs).toEqual([
+      "light",
+      "regular",
+      "medium",
+      "bold",
+    ]);
+    // Platform precedents stay verbatim with their canonical theme
+    // files: M3 (Google design tokens v0.192) and Liquid Glass (HIG).
+    const m3 = typeScale.platformPrecedents["material-design"];
+    expect(m3.small).toBe(materialDesign.typography.fontSize.small);
+    expect(m3.medium).toBe(materialDesign.typography.fontSize.medium);
+    expect(m3.large).toBe(materialDesign.typography.fontSize.large);
+    expect(m3.xlarge).toBe(materialDesign.typography.fontSize.xlarge);
+    expect(m3.lineHeight).toBe(materialDesign.typography.lineHeight);
+    const lg = typeScale.platformPrecedents["liquid-glass"];
+    expect(lg.small).toBe(liquidGlass.typography.fontSize.small);
+    expect(lg.medium).toBe(liquidGlass.typography.fontSize.medium);
+    expect(lg.large).toBe(liquidGlass.typography.fontSize.large);
+    expect(lg.xlarge).toBe(liquidGlass.typography.fontSize.xlarge);
+    expect(lg.lineHeight).toBe(liquidGlass.typography.lineHeight);
+    // The floor is 20 logical units (WP7 Guide v2.0 p. 40: 15 pt = 20 px
+    // at the guide's 96-dpi scale, K12) and no layout sits below it.
+    expect(typeScale.floor).toBe(20);
+    expect(
+      Object.values(LAYOUT_STANDARDS.layouts).every(
+        (layout) => layout.typography.minimumMetadata >= typeScale.floor,
+      ),
+    ).toBe(true);
+    expect(typeScale.rules.length).toBeGreaterThan(0);
+  });
+  it("pins the K19 motion standard: profiles, settled settle, proposed rest", () => {
+    const { motion } = LAYOUT_STANDARDS;
+    expect(motion.profiles).toEqual(["STANDARD", "EXPRESSIVE"]);
+    // Settle is the one settled token: 280 ms, implemented in
+    // pivot-header.jsx, inside the proposed 250-300 ms range.
+    expect(motion.tokens.settle).toContain("280 ms");
+    expect(motion.tokens.settle).toContain("cubic-bezier(0.1, 0.9, 0.2, 1)");
+    expect(motion.tokens.press).toContain("PROPOSED");
+    expect(motion.tokens.reflow).toContain("PROPOSED");
+    expect(motion.tokens.reducedMotion).toContain("respect-system");
+    expect(motion.rules.length).toBeGreaterThan(0);
   });
 });

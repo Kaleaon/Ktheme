@@ -28,6 +28,71 @@ to media content and must preserve identity; uppercase content headings are allo
 terminal and deco layouts. Minimum 48-unit interaction targets apply to the clickable region,
 not necessarily to decorative visual glyphs. Every icon action needs an accessible name.
 
+## Type scale and motion tokens (v1 draft — K19, 2026-11-30)
+
+Until this draft, typography and motion were not tokenised anywhere in the contract: each layout
+named only its body font stack and a minimum metadata size, and each canonical theme carried its
+own `typography` block. The downstream Linkpoint spec records the same gap in its §2.3 ("Typography
+& motion — not yet tokenised"). This section drafts the shared token tables, now in the contract as
+top-level `typeScale` and `motion`; renderer adoption and the downstream re-mirror are follow-ups,
+not part of this draft.
+
+### Type scale — what is settled
+
+- **Rung names.** Four size rungs — `small`, `medium`, `large`, `xlarge` — and four weight rungs —
+  `light`, `regular`, `medium`, `bold`. These are not invented: they are the exact rung names all 17
+  typography-carrying canonical themes already use in their `typography.fontSize` /
+  `typography.fontWeight` blocks. A theme that carries a `typography` block uses these names.
+- **Platform precedents.** Two published scales, verbatim from their canonical theme files and
+  pinned by test against them: Material Design 3 — 12 / 14 / 16 / 22, line height 1.5 (Google
+  design tokens v0.192; see `docs/material-design.md`); Apple Liquid Glass — 12 / 15 / 17 / 22,
+  line height 1.29 (HIG, June 9, 2025; see `docs/liquid-glass.md`). These are precedents, not a
+  single mandated scale: the two platforms disagree at `medium`/`large`, so the contract records
+  both rather than minting a false consensus.
+- **The floor.** Metadata and label text renders at no less than the layout's
+  `typography.minimumMetadata` — 20 logical units (WP7 UI Design & Interaction Guide v2.0, p. 40:
+  avoid type smaller than 15 pt; 15 pt = 20 px at the guide's 96-dpi logical scale; K12). The
+  contract restates the floor as `typeScale.floor` and the suite pins every layout at or above it.
+- **Per-layout font stacks.** Unchanged by this draft: the seven `typography.body` stacks in the
+  contract are the shared stacks (Segoe-first for tiles, Roboto for compose, JetBrains Mono for
+  terminal, Antonio + Nunito Sans for sweep, Nunito Sans for glass, Jost for rules, Source Serif 4
+  + Jost for press).
+
+### Type scale — what is NOT settled
+
+- **Theme `fontSize.small` vs the floor.** Canonical themes carry `small` at 12–13, below the
+  20-unit floor. That is not a contradiction the draft resolves by fiat: the small rung is a
+  theme-scale rung for body and display text from each theme's published source, and it does not
+  satisfy the metadata floor. A renderer must not render metadata or labels from the small rung.
+  Whether any renderer currently does is an adoption-follow-up audit.
+- **Preview hardcodes.** `preview-surface.jsx` hardcodes 10–13 px label sizes — below the floor at
+  1:1 scale. Whether the preview's scale exempts them is adoption-follow-up scope; the draft does
+  not claim the previews comply.
+- **LCARS three-tier display scale.** The downstream spec's §4.3 records the sweep precedent
+  (Antonio 24–36 px titles, telemetry strip, micro status codes). It is a sweep-layout precedent,
+  not a shared rung, and its micro codes carry no published size there — whether they clear the
+  floor is adoption-follow-up scope.
+
+### Motion — what is settled
+
+- **Settle: 280 ms ease-out `cubic-bezier(0.1, 0.9, 0.2, 1)`, ~200 ms on a fast flick.** The one
+  settled token. It was proposed as 250–300 ms in `tiles.pivot.settle` (the WP7 Guide v2.0
+  publishes no settle duration or easing — built-in transitions are system-reserved, p. 64) and the
+  renderer already implements exactly 280 ms (`pivot-header.jsx`, `PIVOT_SETTLE_MS`). No bounce or
+  fade on settle.
+- **Profiles: `STANDARD` / `EXPRESSIVE`.** The two motion profiles named per layout variation in
+  the downstream `layout-variations.json`.
+- **Reduced motion: respect-system.** The system reduced-motion setting disables or shortens motion
+  (`common.motion`).
+
+### Motion — what is proposed, not settled
+
+- **Press: 80–150 ms ease.** The range observed in code — `styles.css` 0.15 s card/button and
+  0.1 s button transform, `preview-surface.jsx` 0.08 s transform — not a value any source publishes.
+- **Reflow: 200 ms.** From `preview-surface.jsx` width/margin/padding 0.2 s. Likewise proposed.
+- **Screen transitions: do not mint.** Built-in screen transitions are system-reserved (WP7 Guide
+  v2.0, p. 64); the standard defines no screen-transition duration token.
+
 ## LCARS reference and variants
 
 The reference is `sweep` with LCARS colors and Flat effects. Rail 76, bar 12, gap 4 and inner radius
