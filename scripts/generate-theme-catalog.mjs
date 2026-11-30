@@ -125,10 +125,14 @@ function buildGeneratedMarkdown(registry) {
 }
 
 function replaceSection(content, startMarker, endMarker, generated) {
+  // Global: README.md carries the preset summary + list TWICE (once under
+  // "Source", once under "Preset Catalog"), and a first-only replace left
+  // the second copy stale at 26 while --check still passed (K13).
   const pattern = new RegExp(
     `(${startMarker}\\n)([\\s\\S]*?)(\\n${endMarker})`,
+    "g",
   );
-  if (!pattern.test(content)) {
+  if (!content.match(pattern)) {
     throw new Error(`Missing marker section: ${startMarker} ... ${endMarker}`);
   }
 

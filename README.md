@@ -171,13 +171,12 @@ Ktheme has no committed logo asset in the repo. The README header uses an emoji 
 ## Preset Catalog
 
 <!-- GENERATED_PRESET_SUMMARY_START -->
-
-- 📱 **26 Preset Themes** - Generated from the shared preset registry (26 stable).
+- 📱 **34 Preset Themes** - Generated from the shared preset registry (34 stable).
 <!-- GENERATED_PRESET_SUMMARY_END -->
 
 <!-- GENERATED_PRESET_LIST_START -->
 
-Ktheme includes **26 preset themes** defined in the shared catalog:
+Ktheme includes **34 preset themes** defined in the shared catalog:
 
 1. **Navy Gold** (navy-gold) — Category: cleverferret core; Status: stable
 2. **Emerald Silver** (emerald-silver) — Category: cleverferret core; Status: stable
@@ -203,6 +202,14 @@ Ktheme includes **26 preset themes** defined in the shared catalog:
 22. **LCARS** (lcars) — Category: official iconic; Status: stable
 23. **Art Nouveau** (art-nouveau) — Category: official iconic; Status: stable
 24. **Art Deco** (art-deco) — Category: official iconic; Status: stable
-25. **Linkpoint Gold** (linkpoint-gold) — Category: linkpoint core; Status: stable
-26. **Linkpoint Cobalt** (linkpoint-cobalt) — Category: linkpoint core; Status: stable
+25. **LCARS — TNG** (lcars-tng) — Category: official iconic; Status: stable
+26. **Metro Cyan** (metro-cyan) — Category: official iconic; Status: stable
+27. **Stargate Atlantis** (stargate-atlantis) — Category: official iconic; Status: stable
+28. **Stargate SG-1** (stargate-sg1) — Category: official iconic; Status: stable
+29. **Linkpoint Gold** (linkpoint-gold) — Category: linkpoint core; Status: stable
+30. **Linkpoint Cobalt** (linkpoint-cobalt) — Category: linkpoint core; Status: stable
+31. **Material Design 3** (material-design) — Category: platform baseline; Status: stable
+32. **Material Design 3 Dark** (material-design-dark) — Category: platform baseline; Status: stable
+33. **Liquid Glass** (liquid-glass) — Category: platform baseline; Status: stable
+34. **Liquid Glass Dark** (liquid-glass-dark) — Category: platform baseline; Status: stable
 <!-- GENERATED_PRESET_LIST_END -->
