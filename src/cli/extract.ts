@@ -315,36 +315,34 @@ export function extractCleverferretTemplates(
     const varToTokenMap: Record<string, string> = {
       pri: "primary",
       sec: "secondary",
-      sec2: "secondaryContainer",
+      sec2: "tertiary",
+      err: "error",
       bg: "background",
       appbg: "background",
       surf: "surface",
       surf2: "surfaceVariant",
       ink: "onSurface",
       ink2: "onSurfaceVariant",
-      outv: "outline",
+      outv: "outlineVariant",
       sbbg: "surfaceVariant",
-      track: "outlineVariant",
-      rs: "surface",
-      ctash: "primaryContainer",
-      lf: "onSurface",
+      track: "track",
+      pbg: "background",
+      ff: "font",
+      dff: "dfont",
       "focus-ring-color": "primary",
       onpri: "onPrimary",
       onpriL: "onPrimary",
+      onpriC: "onPrimaryContainer",
       onsec: "onSecondary",
       onsecL: "onSecondary",
-      onsec2: "onSecondaryContainer",
-      onsec2L: "onSecondaryContainer",
-      pbg: "surface",
-      ff: "font",
-      dff: "dfont",
-      metal: "tertiary",
+      onsec2: "onTertiary",
+      onsec2L: "onTertiary",
       sub: "onSurfaceVariant",
       border: "outline",
       panel: "surface",
       cbg: "surface",
       fbg: "surfaceVariant",
-      navbg: "surfaceVariant",
+      navbg: "surface",
       navbt: "outline",
       navbr: "outline",
       rpbg: "surface",
@@ -360,6 +358,22 @@ export function extractCleverferretTemplates(
       cardBorder: "outline",
       cardShadow: "scrim",
     };
+    // NOTE (K15): sec2/outv follow CleverFerret ROLE_NAMES (tertiary /
+    // outlineVariant), not the pre-K9 guesses secondaryContainer /
+    // outline; onsec2/onsec2L are inks picked to read on sec2, so
+    // onTertiary (CF resolve(): pickInk(c.sec2, ...)); onpriC was
+    // missing (ROLE_NAMES: onPrimaryContainer) and err was missing
+    // (ROLE_NAMES: error). Deliberately UNMAPPED — the value is not a
+    // colour, so no colour token can represent it: ctash is a glow
+    // box-shadow (`0 0 18px <glow>` / "none"), metal is a four-stop
+    // gradient brush (gradOf/accessibleMetal), lf is a font stack
+    // (L.lf, used as `font: ... var(--lf)`), rs is a radius in px
+    // (L.rs, used as `border-radius: var(--rs)`). Unmapped vars get no
+    // binding, same as --metalText/--wglow/--shim today. track follows
+    // the V.* map in this file ("track", not outlineVariant — CF
+    // --track is rgba(c.ink, 0.14)); pbg is bgimg + c.bg, so
+    // "background" not "surface"; navbg is c.surf-based, so "surface"
+    // not "surfaceVariant".
 
     while ((m = cssVarRegex.exec(content)) !== null) {
       const varName = m[1].trim();

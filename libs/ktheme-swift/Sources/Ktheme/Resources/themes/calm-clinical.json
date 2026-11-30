@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "metadata": {
     "id": "calm-clinical",
     "name": "Calm Clinical",
@@ -54,5 +55,6 @@
       "blur": 2,
       "color": "#00000011"
     }
-  }
+  },
+  "adaptation": {}
 }

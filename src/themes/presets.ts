@@ -1417,6 +1417,1448 @@ export const ArtDecoTheme: Theme = {
   adaptation: ArtDecoAdaptation,
 };
 
+/**
+ * LCARS — TNG Theme - Canonical TNG LCARS palette (Okuda orange, peach, lilac, periwinkle, mauve) on a pure black field, strict pill geometry; titles left-aligned with numeric code
+ *
+ * Canonical theme (lcars-tng.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ */
+export const LcarsTngTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "lcars-tng",
+    name: "LCARS \u2014 TNG",
+    description:
+      "Canonical TNG LCARS palette (Okuda orange, peach, lilac, periwinkle, mauve) on a pure black field, strict pill geometry; titles left-aligned with numeric code",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: ["dark", "sci-fi", "lcars", "console", "tng"],
+    createdAt: "2026-04-27T00:00:00.000Z",
+    updatedAt: "2026-11-28T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#FF0000",
+    onError: "#000000",
+    errorContainer: "#000000",
+    onErrorContainer: "#FF6666",
+    primary: "#FF9900",
+    onPrimary: "#000000",
+    primaryContainer: "#FFCC99",
+    onPrimaryContainer: "#000000",
+    secondary: "#CC99CC",
+    onSecondary: "#000000",
+    secondaryContainer: "#9999CC",
+    onSecondaryContainer: "#000000",
+    tertiary: "#CC6699",
+    onTertiary: "#000000",
+    tertiaryContainer: "#9999FF",
+    onTertiaryContainer: "#000000",
+    background: "#000000",
+    onBackground: "#FFCC99",
+    surface: "#000000",
+    onSurface: "#FFCC99",
+    surfaceVariant: "#1F1F3D",
+    onSurfaceVariant: "#FFCC99",
+    outline: "#FF9900",
+    outlineVariant: "#CC99CC",
+    scrim: "#000000",
+    inverseSurface: "#FFCC99",
+    inverseOnSurface: "#000000",
+    inversePrimary: "#FF9900",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.BRONZE,
+      gradient: {
+        base: "#CD7F32",
+        highlight: "#D99952",
+        shadow: "#6B4423",
+        shimmer: "#F0D9C0",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Antonio', 'Oswald', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 32,
+    },
+    fontWeight: {
+      light: 400,
+      regular: 500,
+      medium: 600,
+      bold: 700,
+    },
+    lineHeight: 1.2,
+    letterSpacing: 1.1,
+  },
+  adaptation: {
+    layout: {
+      density: "compact",
+      cornerStyle: "pill",
+      spacingScale: 0.92,
+      panelStyle: "flat",
+      navigationStyle: "rail",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "custom",
+      style: "filled",
+      sizeScale: 0.95,
+      strokeWidth: 0,
+      cornerStyle: "rounded",
+    },
+    componentOverrides: [
+      {
+        selector: ".lcars-bar",
+        styles: {
+          "border-top-left-radius": 48,
+          "border-bottom-left-radius": 48,
+          "padding-inline": 16,
+          "letter-spacing": 1.1,
+          "text-transform": "uppercase",
+        },
+      },
+      {
+        selector: ".lcars-panel",
+        styles: {
+          display: "grid",
+          "grid-template-columns": "220px 1fr",
+          gap: 10,
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "border-top-left-radius": 22,
+          "border-bottom-left-radius": 22,
+          "text-transform": "uppercase",
+          "letter-spacing": "1.5px",
+          "font-weight": 700,
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "uppercase",
+          "letter-spacing": "1px",
+          "font-weight": 700,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "lcars-elbow",
+        cornerStyle: "pill",
+        panelRadius: 18,
+        controlRadius: 999,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 18,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 999,
+        dockAlignment: "left",
+        quickChatBorderRadius: 999,
+      },
+      cameraHud: {
+        panelRadius: 18,
+        buttonRadius: 999,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "999px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * Metro Cyan Theme - High-contrast Windows Phone Metro variant on a pure black field with vivid cyan tile accent
+ *
+ * Canonical theme (metro-cyan.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ */
+export const MetroCyanTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "metro-cyan",
+    name: "Metro Cyan",
+    description:
+      "High-contrast Windows Phone Metro variant on a pure black field with vivid cyan tile accent",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: ["dark", "metro", "windows-phone", "flat", "tile", "modern"],
+    createdAt: "2026-04-27T00:00:00.000Z",
+    updatedAt: "2026-11-28T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#F13B4A",
+    onError: "#181818",
+    errorContainer: "#7A0810",
+    onErrorContainer: "#FFD9DC",
+    primary: "#00AEEF",
+    onPrimary: "#001A33",
+    primaryContainer: "#0078D7",
+    onPrimaryContainer: "#000508",
+    secondary: "#2D89EF",
+    onSecondary: "#001A33",
+    secondaryContainer: "#005A9E",
+    onSecondaryContainer: "#E8F0F5",
+    tertiary: "#00CC6A",
+    onTertiary: "#001A0D",
+    tertiaryContainer: "#007A40",
+    onTertiaryContainer: "#D9FFEC",
+    background: "#000000",
+    onBackground: "#F0F8FF",
+    surface: "#0F0F0F",
+    onSurface: "#F0F8FF",
+    surfaceVariant: "#3D4854",
+    onSurfaceVariant: "#B8CAD6",
+    outline: "#AAAAAA",
+    outlineVariant: "#222222",
+    scrim: "#000000",
+    inverseSurface: "#FFFFFF",
+    inverseOnSurface: "#000000",
+    inversePrimary: "#0080A0",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.TITANIUM,
+      gradient: {
+        base: "#878681",
+        highlight: "#BDBBB8",
+        shadow: "#4A4A48",
+        shimmer: "#D0CFCC",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Segoe UI', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 36,
+    },
+    fontWeight: {
+      light: 200,
+      regular: 300,
+      medium: 400,
+      bold: 600,
+    },
+    lineHeight: 1.3,
+    letterSpacing: 0,
+  },
+  adaptation: {
+    layout: {
+      density: "spacious",
+      cornerStyle: "sharp",
+      spacingScale: 1.25,
+      panelStyle: "flat",
+      navigationStyle: "pivot",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "fluent",
+      style: "line",
+      sizeScale: 1,
+      strokeWidth: 1.6,
+      cornerStyle: "sharp",
+    },
+    componentOverrides: [
+      {
+        selector: ".tile-grid",
+        styles: {
+          gap: 8,
+          "grid-auto-rows": 92,
+        },
+      },
+      {
+        selector: ".tile",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "font-weight": 300,
+          "letter-spacing": "0.5px",
+        },
+      },
+      {
+        selector: ".display-heading",
+        styles: {
+          "font-weight": 200,
+          "letter-spacing": "-0.5px",
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+          "font-weight": 300,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "standard",
+        cornerStyle: "sharp",
+        panelRadius: 0,
+        controlRadius: 0,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 0,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 0,
+        dockAlignment: "left",
+        quickChatBorderRadius: 0,
+      },
+      cameraHud: {
+        panelRadius: 0,
+        buttonRadius: 0,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "0px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * Stargate Atlantis Theme - Atlantean blue glass and bronze with Art Deco geometry and Frank Lloyd Wright prairie banding
+ *
+ * Canonical theme (stargate-atlantis.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ */
+export const StargateAtlantisTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "stargate-atlantis",
+    name: "Stargate Atlantis",
+    description:
+      "Atlantean blue glass and bronze with Art Deco geometry and Frank Lloyd Wright prairie banding",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: [
+      "dark",
+      "sci-fi",
+      "stargate",
+      "atlantis",
+      "art-deco",
+      "wright",
+      "prairie",
+      "ornate",
+    ],
+    createdAt: "2026-04-27T00:00:00.000Z",
+    updatedAt: "2026-11-25T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#C66866",
+    onError: "#2A0A0A",
+    errorContainer: "#6B1F1F",
+    onErrorContainer: "#FFD9D9",
+    primary: "#C4A062",
+    onPrimary: "#0B1B2E",
+    primaryContainer: "#8A6E3D",
+    onPrimaryContainer: "#FFF9ED",
+    secondary: "#6FCFE8",
+    onSecondary: "#001E2B",
+    secondaryContainer: "#1A4E66",
+    onSecondaryContainer: "#D6F4FF",
+    tertiary: "#E8D7A3",
+    onTertiary: "#2A2008",
+    tertiaryContainer: "#7A6638",
+    onTertiaryContainer: "#FFF8E0",
+    background: "#0B1B2E",
+    onBackground: "#E8EFF7",
+    surface: "#133355",
+    onSurface: "#E8EFF7",
+    surfaceVariant: "#1A4068",
+    onSurfaceVariant: "#8FB0CC",
+    outline: "#C4A062",
+    outlineVariant: "#1F4E7A",
+    scrim: "#000000",
+    inverseSurface: "#E8EFF7",
+    inverseOnSurface: "#0B1B2E",
+    inversePrimary: "#7A5F2A",
+  },
+  effects: {
+    metallic: {
+      enabled: true,
+      variant: MetallicVariant.BRONZE,
+      gradient: {
+        base: "#C4A062",
+        highlight: "#E8D7A3",
+        shadow: "#5C3D1F",
+        shimmer: "#F0E2B8",
+      },
+      intensity: 0.6,
+    },
+    shadows: {
+      enabled: true,
+      elevation: 3,
+      blur: 6,
+      color: "#00000088",
+    },
+    blur: {
+      enabled: false,
+      radius: 0,
+    },
+    shimmer: {
+      enabled: true,
+      speed: 6,
+      intensity: 0.2,
+      angle: 180,
+    },
+    gradients: {
+      enabled: true,
+      angle: 180,
+      stops: [
+        {
+          offset: 0,
+          color: "#0B1B2E",
+        },
+        {
+          offset: 0.42,
+          color: "#0B1B2E",
+        },
+        {
+          offset: 0.425,
+          color: "#1F4E7A",
+        },
+        {
+          offset: 0.43,
+          color: "#0B1B2E",
+        },
+        {
+          offset: 0.56,
+          color: "#0B1B2E",
+        },
+        {
+          offset: 0.565,
+          color: "#1F4E7A",
+        },
+        {
+          offset: 0.57,
+          color: "#0B1B2E",
+        },
+        {
+          offset: 1,
+          color: "#0B1B2E",
+        },
+      ],
+    },
+  },
+  typography: {
+    fontFamily: "'Inter', system-ui, sans-serif",
+    displayFontFamily: "'Cinzel', 'Trajan Pro', serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 20,
+      xlarge: 28,
+    },
+    fontWeight: {
+      light: 300,
+      regular: 400,
+      medium: 500,
+      bold: 600,
+    },
+    lineHeight: 1.5,
+    letterSpacing: 0.04,
+  },
+  adaptation: {
+    layout: {
+      density: "comfortable",
+      cornerStyle: "sharp",
+      spacingScale: 1,
+      panelStyle: "flat",
+      navigationStyle: "tabs",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "custom",
+      style: "line",
+      sizeScale: 1,
+      strokeWidth: 1.5,
+      cornerStyle: "sharp",
+    },
+    componentOverrides: [
+      {
+        selector: ".panel",
+        styles: {
+          "border-radius": 0,
+          border: "1px solid #C4A062",
+          "border-top-width": 2,
+          "box-shadow":
+            "inset 0 1px 0 rgba(232,215,163,0.25), 0 4px 0 rgba(0,0,0,0.4)",
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "uppercase",
+          "letter-spacing": "0.14em",
+          "font-weight": 600,
+        },
+      },
+      {
+        selector: ".display-heading",
+        styles: {
+          "font-family": "'Cinzel', 'Trajan Pro', serif",
+          "text-transform": "uppercase",
+          "letter-spacing": "0.18em",
+          color: "#C4A062",
+        },
+      },
+      {
+        selector: ".prairie-band",
+        styles: {
+          background:
+            "repeating-linear-gradient(180deg, transparent 0 42%, rgba(196,160,98,0.06) 42% 43%, transparent 43% 56%, rgba(196,160,98,0.04) 56% 57%, transparent 57% 100%)",
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "standard",
+        cornerStyle: "sharp",
+        panelRadius: 0,
+        controlRadius: 0,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 0,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 0,
+        dockAlignment: "left",
+        quickChatBorderRadius: 0,
+      },
+      cameraHud: {
+        panelRadius: 0,
+        buttonRadius: 0,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "0px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * Stargate SG-1 Theme - Iris-bronze and event-horizon teal — warm gate-room console feel with restrained neon accents
+ *
+ * Canonical theme (stargate-sg1.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ */
+export const StargateSg1Theme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "stargate-sg1",
+    name: "Stargate SG-1",
+    description:
+      "Iris-bronze and event-horizon teal \u2014 warm gate-room console feel with restrained neon accents",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: ["dark", "sci-fi", "stargate", "console", "metallic"],
+    createdAt: "2026-04-27T00:00:00.000Z",
+    updatedAt: "2026-11-25T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#FF6B6B",
+    onError: "#2A0A0A",
+    errorContainer: "#7A1F1F",
+    onErrorContainer: "#FFD9D9",
+    primary: "#FFC15A",
+    onPrimary: "#1A0E04",
+    primaryContainer: "#B07820",
+    onPrimaryContainer: "#251800",
+    secondary: "#4FE0FF",
+    onSecondary: "#001E2B",
+    secondaryContainer: "#0E5D78",
+    onSecondaryContainer: "#D6F4FF",
+    tertiary: "#B85AFF",
+    onTertiary: "#1B0033",
+    tertiaryContainer: "#5C2B80",
+    onTertiaryContainer: "#F0DAFF",
+    background: "#04141C",
+    onBackground: "#E8F4FF",
+    surface: "#0E2C3E",
+    onSurface: "#E8F4FF",
+    surfaceVariant: "#143A52",
+    onSurfaceVariant: "#94B5C9",
+    outline: "#71AFCD",
+    outlineVariant: "#1A4359",
+    scrim: "#000000",
+    inverseSurface: "#E8F4FF",
+    inverseOnSurface: "#04141C",
+    inversePrimary: "#8A6128",
+  },
+  effects: {
+    metallic: {
+      enabled: true,
+      variant: MetallicVariant.GOLD,
+      gradient: {
+        base: "#FFC15A",
+        highlight: "#FFD789",
+        shadow: "#8A5F28",
+        shimmer: "#FFE9B0",
+      },
+      intensity: 0.7,
+    },
+    shadows: {
+      enabled: true,
+      elevation: 4,
+      blur: 10,
+      color: "#00000077",
+    },
+    blur: {
+      enabled: true,
+      radius: 14,
+    },
+    shimmer: {
+      enabled: true,
+      speed: 4,
+      intensity: 0.35,
+      angle: 130,
+    },
+    overlays: {
+      enabled: true,
+      color: "#4FE0FF",
+      opacity: 0.12,
+      blendMode: "screen",
+    },
+  },
+  typography: {
+    fontFamily: "'Inter', system-ui, sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 20,
+      xlarge: 28,
+    },
+    fontWeight: {
+      light: 300,
+      regular: 400,
+      medium: 500,
+      bold: 700,
+    },
+    lineHeight: 1.5,
+    letterSpacing: 0,
+  },
+  adaptation: {
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "standard",
+        cornerStyle: "rounded",
+        panelRadius: 10,
+        controlRadius: 8,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 10,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 8,
+        dockAlignment: "left",
+        quickChatBorderRadius: 8,
+      },
+      cameraHud: {
+        panelRadius: 10,
+        buttonRadius: 8,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "10px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * LCARS Okuda Blue Theme - LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry
+ *
+ * Canonical theme (lcars-blue.json); engine preset generated from the
+ * JSON for the K18 mint (Joe's X1 ruling) so the shared registry (and
+ * the README catalog it generates) covers every canonical theme. The
+ * JSON file stays canonical.
+ */
+export const LcarsBlueTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "lcars-blue",
+    name: "LCARS Okuda Blue",
+    description:
+      "LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: ["dark", "sci-fi", "lcars", "console", "blue"],
+    createdAt: "2026-11-30T00:00:00.000Z",
+    updatedAt: "2026-11-30T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#FF4444",
+    onError: "#0C0814",
+    errorContainer: "#5C1218",
+    onErrorContainer: "#FFD9D9",
+    primary: "#5599FF",
+    onPrimary: "#0C0814",
+    primaryContainer: "#3164CA",
+    onPrimaryContainer: "#F0E6FF",
+    secondary: "#CC99FF",
+    onSecondary: "#0C0814",
+    secondaryContainer: "#4A2E73",
+    onSecondaryContainer: "#F0E6FF",
+    tertiary: "#FF9900",
+    onTertiary: "#0C0814",
+    tertiaryContainer: "#7A4D00",
+    onTertiaryContainer: "#FFE8CC",
+    background: "#0C0814",
+    onBackground: "#F0E6FF",
+    surface: "#161024",
+    onSurface: "#F0E6FF",
+    surfaceVariant: "#281E3D",
+    onSurfaceVariant: "#C5B5E6",
+    outline: "#7A6AA8",
+    outlineVariant: "#3D305C",
+    scrim: "#000000",
+    inverseSurface: "#F0E6FF",
+    inverseOnSurface: "#0C0814",
+    inversePrimary: "#3164CA",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.BRONZE,
+      gradient: {
+        base: "#CD7F32",
+        highlight: "#D99952",
+        shadow: "#6B4423",
+        shimmer: "#F0D9C0",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Antonio', 'Oswald', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 32,
+    },
+    fontWeight: {
+      light: 400,
+      regular: 500,
+      medium: 600,
+      bold: 700,
+    },
+    lineHeight: 1.2,
+    letterSpacing: 1.1,
+  },
+  adaptation: {
+    layout: {
+      density: "compact",
+      cornerStyle: "pill",
+      spacingScale: 0.92,
+      panelStyle: "flat",
+      navigationStyle: "rail",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "custom",
+      style: "filled",
+      sizeScale: 0.95,
+      strokeWidth: 0,
+      cornerStyle: "rounded",
+    },
+    componentOverrides: [
+      {
+        selector: ".lcars-bar",
+        styles: {
+          "border-top-left-radius": 48,
+          "border-bottom-left-radius": 48,
+          "padding-inline": 16,
+          "letter-spacing": 1.1,
+          "text-transform": "uppercase",
+        },
+      },
+      {
+        selector: ".lcars-panel",
+        styles: {
+          display: "grid",
+          "grid-template-columns": "220px 1fr",
+          gap: 10,
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "border-top-left-radius": 22,
+          "border-bottom-left-radius": 22,
+          "text-transform": "uppercase",
+          "letter-spacing": "1.5px",
+          "font-weight": 700,
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "uppercase",
+          "letter-spacing": "1px",
+          "font-weight": 700,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "lcars-elbow",
+        cornerStyle: "pill",
+        panelRadius: 18,
+        controlRadius: 999,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 18,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 999,
+        dockAlignment: "left",
+        quickChatBorderRadius: 999,
+      },
+      cameraHud: {
+        panelRadius: 18,
+        buttonRadius: 999,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "999px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * Metro Magenta Theme - High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent
+ *
+ * Canonical theme (metro-magenta.json); engine preset generated from the
+ * JSON for the K18 mint (Joe's X1 ruling) so the shared registry (and
+ * the README catalog it generates) covers every canonical theme. The
+ * JSON file stays canonical.
+ */
+export const MetroMagentaTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "metro-magenta",
+    name: "Metro Magenta",
+    description:
+      "High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: ["dark", "metro", "windows-phone", "flat", "tile", "magenta"],
+    createdAt: "2026-11-30T00:00:00.000Z",
+    updatedAt: "2026-11-30T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#FF3366",
+    onError: "#000000",
+    errorContainer: "#6B0E26",
+    onErrorContainer: "#FFD9E2",
+    primary: "#E0115F",
+    onPrimary: "#FFFFFF",
+    primaryContainer: "#A00040",
+    onPrimaryContainer: "#FFFFFF",
+    secondary: "#D80073",
+    onSecondary: "#FFFFFF",
+    secondaryContainer: "#6E0038",
+    onSecondaryContainer: "#FFD9EC",
+    tertiary: "#E0115F",
+    onTertiary: "#FFFFFF",
+    tertiaryContainer: "#7A0A33",
+    onTertiaryContainer: "#FFD9E8",
+    background: "#000000",
+    onBackground: "#FFFFFF",
+    surface: "#141414",
+    onSurface: "#FFFFFF",
+    surfaceVariant: "#282828",
+    onSurfaceVariant: "#B3B3B3",
+    outline: "#A66A80",
+    outlineVariant: "#404040",
+    scrim: "#000000",
+    inverseSurface: "#FFFFFF",
+    inverseOnSurface: "#000000",
+    inversePrimary: "#A00040",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.TITANIUM,
+      gradient: {
+        base: "#878681",
+        highlight: "#BDBBB8",
+        shadow: "#4A4A48",
+        shimmer: "#D0CFCC",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Segoe UI', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 36,
+    },
+    fontWeight: {
+      light: 200,
+      regular: 300,
+      medium: 400,
+      bold: 600,
+    },
+    lineHeight: 1.3,
+    letterSpacing: 0,
+  },
+  adaptation: {
+    layout: {
+      density: "spacious",
+      cornerStyle: "sharp",
+      spacingScale: 1.25,
+      panelStyle: "flat",
+      navigationStyle: "pivot",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "fluent",
+      style: "line",
+      sizeScale: 1,
+      strokeWidth: 1.6,
+      cornerStyle: "sharp",
+    },
+    componentOverrides: [
+      {
+        selector: ".tile-grid",
+        styles: {
+          gap: 8,
+          "grid-auto-rows": 92,
+        },
+      },
+      {
+        selector: ".tile",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "font-weight": 300,
+          "letter-spacing": "0.5px",
+        },
+      },
+      {
+        selector: ".display-heading",
+        styles: {
+          "font-weight": 200,
+          "letter-spacing": "-0.5px",
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+          "font-weight": 300,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "standard",
+        cornerStyle: "sharp",
+        panelRadius: 0,
+        controlRadius: 0,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 0,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 0,
+        dockAlignment: "left",
+        quickChatBorderRadius: 0,
+      },
+      cameraHud: {
+        panelRadius: 0,
+        buttonRadius: 0,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "0px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * Metro Zune Theme - Full Zune design: black field, Segoe light lowercase pivot headers, one orange accent, no chrome — typography is the interface
+ *
+ * Canonical theme (metro-zune.json); engine preset generated from the
+ * JSON for the K20 promotion (Joe's X3 ruling) so the shared registry
+ * (and the README catalog it generates) covers every canonical theme.
+ * The JSON file stays canonical.
+ */
+export const MetroZuneTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "metro-zune",
+    name: "Metro Zune",
+    description:
+      "Full Zune design: black field, Segoe light lowercase pivot headers, one orange accent, no chrome \u2014 typography is the interface",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: ["metro", "zune", "dark", "flat", "pivot", "modern"],
+    createdAt: "2026-11-28T00:00:00.000Z",
+    updatedAt: "2026-11-30T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#E81123",
+    onError: "#FFFFFF",
+    errorContainer: "#5C0A12",
+    onErrorContainer: "#FFFFFF",
+    primary: "#F09609",
+    onPrimary: "#000000",
+    primaryContainer: "#9F6306",
+    onPrimaryContainer: "#FFFFFF",
+    secondary: "#CCCCCC",
+    onSecondary: "#000000",
+    secondaryContainer: "#242424",
+    onSecondaryContainer: "#FFFFFF",
+    tertiary: "#999999",
+    onTertiary: "#000000",
+    tertiaryContainer: "#333333",
+    onTertiaryContainer: "#FFFFFF",
+    background: "#000000",
+    onBackground: "#FFFFFF",
+    surface: "#000000",
+    onSurface: "#FFFFFF",
+    surfaceVariant: "#242424",
+    onSurfaceVariant: "#CCCCCC",
+    outline: "#7D7D7D",
+    outlineVariant: "#333333",
+    scrim: "#000000",
+    inverseSurface: "#FFFFFF",
+    inverseOnSurface: "#000000",
+    inversePrimary: "#9F6306",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.TITANIUM,
+      gradient: {
+        base: "#878681",
+        highlight: "#BDBBB8",
+        shadow: "#4A4A48",
+        shimmer: "#D0CFCC",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Segoe UI', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 48,
+    },
+    fontWeight: {
+      light: 200,
+      regular: 300,
+      medium: 400,
+      bold: 600,
+    },
+    lineHeight: 1.3,
+    letterSpacing: 0,
+  },
+  adaptation: {
+    layout: {
+      density: "spacious",
+      cornerStyle: "sharp",
+      spacingScale: 1.25,
+      panelStyle: "flat",
+      navigationStyle: "pivot",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "fluent",
+      style: "line",
+      sizeScale: 1,
+      strokeWidth: 1.6,
+      cornerStyle: "sharp",
+    },
+    componentOverrides: [
+      {
+        selector: ".tile-grid",
+        styles: {
+          gap: 8,
+          "grid-auto-rows": 92,
+        },
+      },
+      {
+        selector: ".tile",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+          background: "primary",
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "font-weight": 300,
+          "letter-spacing": "0.5px",
+        },
+      },
+      {
+        selector: ".display-heading",
+        styles: {
+          "font-weight": 200,
+          "letter-spacing": "-0.5px",
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+          "font-weight": 300,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "standard",
+        cornerStyle: "sharp",
+        panelRadius: 0,
+        controlRadius: 0,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 0,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 0,
+        dockAlignment: "left",
+        quickChatBorderRadius: 0,
+      },
+      cameraHud: {
+        panelRadius: 0,
+        buttonRadius: 0,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "0px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
 export const SharedPresetThemeIds = [...SHARED_PRESET_IDS];
 /**
  * All preset themes
@@ -1559,6 +3001,464 @@ export const LinkpointCobaltTheme: Theme = {
   },
 };
 
+/**
+ * Material Design 3 Theme - Material Design 3 baseline light scheme — Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.
+ *
+ * Canonical theme (material-design.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ *
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
+ */
+export const MaterialDesignTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    author: "Google (Material Design 3 baseline) / Ktheme",
+    createdAt: "2026-11-29T00:00:00.000Z",
+    description:
+      "Material Design 3 baseline light scheme \u2014 Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.",
+    id: "material-design",
+    name: "Material Design 3",
+    tags: [
+      "material",
+      "material-design-3",
+      "m3",
+      "light",
+      "baseline",
+      "roboto",
+      "google",
+    ],
+    updatedAt: "2026-11-29T00:00:00.000Z",
+    version: "1.0.0",
+  },
+  darkMode: false,
+  colorScheme: {
+    primary: "#6750A4",
+    onPrimary: "#FFFFFF",
+    primaryContainer: "#EADDFF",
+    onPrimaryContainer: "#21005D",
+    secondary: "#625B71",
+    onSecondary: "#FFFFFF",
+    secondaryContainer: "#E8DEF8",
+    onSecondaryContainer: "#1D192B",
+    tertiary: "#7D5260",
+    onTertiary: "#FFFFFF",
+    tertiaryContainer: "#FFD8E4",
+    onTertiaryContainer: "#31111D",
+    error: "#B3261E",
+    onError: "#FFFFFF",
+    errorContainer: "#F9DEDC",
+    onErrorContainer: "#410E0B",
+    background: "#FEF7FF",
+    onBackground: "#1D1B20",
+    surface: "#FEF7FF",
+    onSurface: "#1D1B20",
+    surfaceVariant: "#E7E0EC",
+    onSurfaceVariant: "#49454F",
+    surfaceDim: "#DED8E1",
+    surfaceBright: "#FEF7FF",
+    surfaceContainerLowest: "#FFFFFF",
+    surfaceContainerLow: "#F7F2FA",
+    surfaceContainer: "#F3EDF7",
+    surfaceContainerHigh: "#ECE6F0",
+    surfaceContainerHighest: "#E6E0E9",
+    outline: "#79747E",
+    outlineVariant: "#CAC4D0",
+    scrim: "#000000",
+    inverseSurface: "#322F35",
+    inverseOnSurface: "#F5EFF7",
+    inversePrimary: "#D0BCFF",
+    primaryFixed: "#EADDFF",
+    primaryFixedDim: "#D0BCFF",
+    onPrimaryFixed: "#21005D",
+    onPrimaryFixedVariant: "#4F378B",
+    secondaryFixed: "#E8DEF8",
+    secondaryFixedDim: "#CCC2DC",
+    onSecondaryFixed: "#1D192B",
+    onSecondaryFixedVariant: "#4A4458",
+    tertiaryFixed: "#FFD8E4",
+    tertiaryFixedDim: "#EFB8C8",
+    onTertiaryFixed: "#31111D",
+    onTertiaryFixedVariant: "#633B48",
+    surfaceTint: "#6750A4",
+  },
+  effects: {
+    shadows: {
+      blur: 2,
+      color: "#00000022",
+      elevation: 1,
+      enabled: true,
+    },
+  },
+  typography: {
+    fontFamily: "Roboto, system-ui, sans-serif",
+    fontSize: {
+      large: 16,
+      medium: 14,
+      small: 12,
+      xlarge: 22,
+    },
+    fontWeight: {
+      bold: 700,
+      light: 300,
+      medium: 500,
+      regular: 400,
+    },
+    letterSpacing: 0,
+    lineHeight: 1.5,
+  },
+  adaptation: {},
+};
+
+/**
+ * Material Design 3 Dark Theme - Material Design 3 baseline dark scheme — Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.
+ *
+ * Canonical theme (material-design-dark.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ *
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
+ */
+export const MaterialDesignDarkTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    author: "Google (Material Design 3 baseline) / Ktheme",
+    createdAt: "2026-11-29T00:00:00.000Z",
+    description:
+      "Material Design 3 baseline dark scheme \u2014 Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.",
+    id: "material-design-dark",
+    name: "Material Design 3 Dark",
+    tags: [
+      "material",
+      "material-design-3",
+      "m3",
+      "dark",
+      "baseline",
+      "roboto",
+      "google",
+    ],
+    updatedAt: "2026-11-29T00:00:00.000Z",
+    version: "1.0.0",
+  },
+  darkMode: true,
+  colorScheme: {
+    primary: "#D0BCFF",
+    onPrimary: "#381E72",
+    primaryContainer: "#4F378B",
+    onPrimaryContainer: "#EADDFF",
+    secondary: "#CCC2DC",
+    onSecondary: "#332D41",
+    secondaryContainer: "#4A4458",
+    onSecondaryContainer: "#E8DEF8",
+    tertiary: "#EFB8C8",
+    onTertiary: "#492532",
+    tertiaryContainer: "#633B48",
+    onTertiaryContainer: "#FFD8E4",
+    error: "#F2B8B5",
+    onError: "#601410",
+    errorContainer: "#8C1D18",
+    onErrorContainer: "#F9DEDC",
+    background: "#141218",
+    onBackground: "#E6E0E9",
+    surface: "#141218",
+    onSurface: "#E6E0E9",
+    surfaceVariant: "#49454F",
+    onSurfaceVariant: "#CAC4D0",
+    surfaceDim: "#141218",
+    surfaceBright: "#3B383E",
+    surfaceContainerLowest: "#0F0D13",
+    surfaceContainerLow: "#1D1B20",
+    surfaceContainer: "#211F26",
+    surfaceContainerHigh: "#2B2930",
+    surfaceContainerHighest: "#36343B",
+    outline: "#938F99",
+    outlineVariant: "#49454F",
+    scrim: "#000000",
+    inverseSurface: "#E6E0E9",
+    inverseOnSurface: "#322F35",
+    inversePrimary: "#6750A4",
+    primaryFixed: "#EADDFF",
+    primaryFixedDim: "#D0BCFF",
+    onPrimaryFixed: "#21005D",
+    onPrimaryFixedVariant: "#4F378B",
+    secondaryFixed: "#E8DEF8",
+    secondaryFixedDim: "#CCC2DC",
+    onSecondaryFixed: "#1D192B",
+    onSecondaryFixedVariant: "#4A4458",
+    tertiaryFixed: "#FFD8E4",
+    tertiaryFixedDim: "#EFB8C8",
+    onTertiaryFixed: "#31111D",
+    onTertiaryFixedVariant: "#633B48",
+    surfaceTint: "#D0BCFF",
+  },
+  effects: {
+    shadows: {
+      blur: 2,
+      color: "#00000044",
+      elevation: 1,
+      enabled: true,
+    },
+  },
+  typography: {
+    fontFamily: "Roboto, system-ui, sans-serif",
+    fontSize: {
+      large: 16,
+      medium: 14,
+      small: 12,
+      xlarge: 22,
+    },
+    fontWeight: {
+      bold: 700,
+      light: 300,
+      medium: 500,
+      regular: 400,
+    },
+    letterSpacing: 0,
+    lineHeight: 1.5,
+  },
+  adaptation: {},
+};
+
+/**
+ * Liquid Glass Theme - Apple Liquid Glass light scheme — HIG system colours (June 2025 values) with the accessible variants for AA-safe on* pairs; glass lives only in the functional layer (tab bars, toolbars, controls) over the content layer. Pairs with liquid-glass-dark.json and the modern_glass layout.
+ *
+ * Canonical theme (liquid-glass.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ *
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
+ */
+export const LiquidGlassTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    author: "Apple (Liquid Glass, iOS 26) / Ktheme",
+    createdAt: "2026-11-29T00:00:00.000Z",
+    description:
+      "Apple Liquid Glass light scheme \u2014 HIG system colours (June 2025 values) with the accessible variants for AA-safe on* pairs; glass lives only in the functional layer (tab bars, toolbars, controls) over the content layer. Pairs with liquid-glass-dark.json and the modern_glass layout.",
+    id: "liquid-glass",
+    name: "Liquid Glass",
+    tags: ["apple", "liquid-glass", "ios-26", "glass", "light", "sf-pro"],
+    updatedAt: "2026-11-29T00:00:00.000Z",
+    version: "1.0.0",
+  },
+  darkMode: false,
+  colorScheme: {
+    background: "#FFFFFF",
+    error: "#E9152D",
+    errorContainer: "#FCE3E6",
+    inverseOnSurface: "#F2F2F7",
+    inversePrimary: "#5CB8FF",
+    inverseSurface: "#1C1C1E",
+    onBackground: "#000000",
+    onError: "#FFFFFF",
+    onErrorContainer: "#46060E",
+    onPrimary: "#FFFFFF",
+    onPrimaryContainer: "#092149",
+    onSecondary: "#FFFFFF",
+    onSecondaryContainer: "#1A1643",
+    onSurface: "#000000",
+    onSurfaceVariant: "#3C3C43",
+    onTertiary: "#FFFFFF",
+    onTertiaryContainer: "#00272E",
+    outline: "#8E8E93",
+    outlineVariant: "#C7C7CC",
+    primary: "#1E6EF4",
+    primaryContainer: "#E4EEFE",
+    scrim: "#000000",
+    secondary: "#564ADE",
+    secondaryContainer: "#EBE9FB",
+    surface: "#FFFFFF",
+    surfaceBright: "#FFFFFF",
+    surfaceContainer: "#E5E5EA",
+    surfaceContainerHigh: "#D1D1D6",
+    surfaceContainerHighest: "#C7C7CC",
+    surfaceContainerLow: "#F2F2F7",
+    surfaceContainerLowest: "#FFFFFF",
+    surfaceDim: "#E5E5EA",
+    surfaceVariant: "#F2F2F7",
+    tertiary: "#008198",
+    tertiaryContainer: "#E0F0F3",
+  },
+  effects: {
+    blur: {
+      enabled: true,
+      radius: 20,
+    },
+    liquidGlass: {
+      clearDimmingOpacity: 0.35,
+      concentricRadii: true,
+      layer: "functional",
+      specularEdge: true,
+      variant: "regular",
+    },
+    metallic: {
+      enabled: false,
+      gradient: {
+        base: "#C0C0C0",
+        highlight: "#E8E8E8",
+        shadow: "#808080",
+        shimmer: "#FFFFFF",
+      },
+      intensity: 0,
+      variant: MetallicVariant.SILVER,
+    },
+    overlays: {
+      blendMode: "screen",
+      color: "#FFFFFF",
+      enabled: true,
+      opacity: 0.25,
+    },
+    shadows: {
+      blur: 2,
+      color: "#00000022",
+      elevation: 1,
+      enabled: true,
+    },
+  },
+  typography: {
+    fontFamily: "SF Pro, -apple-system, system-ui, sans-serif",
+    fontSize: {
+      large: 17,
+      medium: 15,
+      small: 12,
+      xlarge: 22,
+    },
+    fontWeight: {
+      bold: 700,
+      light: 300,
+      medium: 500,
+      regular: 400,
+    },
+    letterSpacing: 0,
+    lineHeight: 1.29,
+  },
+  adaptation: {},
+};
+
+/**
+ * Liquid Glass Dark Theme - Apple Liquid Glass dark scheme — HIG system colours (June 2025 values); default dark accents with black on* ink (the M3-dark pattern) so every on* /base pair clears WCAG AA. Glass lives only in the functional layer over the content layer. Pairs with liquid-glass.json and the modern_glass layout.
+ *
+ * Canonical theme (liquid-glass-dark.json); engine preset generated from the
+ * JSON for the K13 design-doc audit so the shared registry (and the
+ * README catalog it generates) covers every canonical theme. The JSON
+ * file stays canonical.
+ *
+ * K16: the engine type now represents the full JSON, so this preset
+ * carries every role and effects block verbatim — nothing omitted.
+ */
+export const LiquidGlassDarkTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    author: "Apple (Liquid Glass, iOS 26) / Ktheme",
+    createdAt: "2026-11-29T00:00:00.000Z",
+    description:
+      "Apple Liquid Glass dark scheme \u2014 HIG system colours (June 2025 values); default dark accents with black on* ink (the M3-dark pattern) so every on*/base pair clears WCAG AA. Glass lives only in the functional layer over the content layer. Pairs with liquid-glass.json and the modern_glass layout.",
+    id: "liquid-glass-dark",
+    name: "Liquid Glass Dark",
+    tags: ["apple", "liquid-glass", "ios-26", "glass", "dark", "sf-pro"],
+    updatedAt: "2026-11-29T00:00:00.000Z",
+    version: "1.0.0",
+  },
+  darkMode: true,
+  colorScheme: {
+    background: "#000000",
+    error: "#FF4245",
+    errorContainer: "#4C1415",
+    inverseOnSurface: "#1C1C1E",
+    inversePrimary: "#1E6EF4",
+    inverseSurface: "#F2F2F7",
+    onBackground: "#FFFFFF",
+    onError: "#000000",
+    onErrorContainer: "#FF6165",
+    onPrimary: "#000000",
+    onPrimaryContainer: "#5CB8FF",
+    onSecondary: "#000000",
+    onSecondaryContainer: "#A7AAFF",
+    onSurface: "#FFFFFF",
+    onSurfaceVariant: "#EBEBF5",
+    onTertiary: "#000000",
+    onTertiaryContainer: "#3BDDEC",
+    outline: "#636366",
+    outlineVariant: "#2C2C2E",
+    primary: "#0091FF",
+    primaryContainer: "#002C4C",
+    scrim: "#000000",
+    secondary: "#6D7CFF",
+    secondaryContainer: "#21254C",
+    surface: "#000000",
+    surfaceBright: "#3A3A3C",
+    surfaceContainer: "#2C2C2E",
+    surfaceContainerHigh: "#3A3A3C",
+    surfaceContainerHighest: "#48484A",
+    surfaceContainerLow: "#1C1C1E",
+    surfaceContainerLowest: "#000000",
+    surfaceDim: "#000000",
+    surfaceVariant: "#1C1C1E",
+    tertiary: "#00D2E0",
+    tertiaryContainer: "#003F43",
+  },
+  effects: {
+    blur: {
+      enabled: true,
+      radius: 20,
+    },
+    liquidGlass: {
+      clearDimmingOpacity: 0.35,
+      concentricRadii: true,
+      layer: "functional",
+      specularEdge: true,
+      variant: "regular",
+    },
+    metallic: {
+      enabled: false,
+      gradient: {
+        base: "#C0C0C0",
+        highlight: "#E8E8E8",
+        shadow: "#808080",
+        shimmer: "#FFFFFF",
+      },
+      intensity: 0,
+      variant: MetallicVariant.SILVER,
+    },
+    overlays: {
+      blendMode: "screen",
+      color: "#FFFFFF",
+      enabled: true,
+      opacity: 0.25,
+    },
+    shadows: {
+      blur: 2,
+      color: "#00000022",
+      elevation: 1,
+      enabled: true,
+    },
+  },
+  typography: {
+    fontFamily: "SF Pro, -apple-system, system-ui, sans-serif",
+    fontSize: {
+      large: 17,
+      medium: 15,
+      small: 12,
+      xlarge: 22,
+    },
+    fontWeight: {
+      bold: 700,
+      light: 300,
+      medium: 500,
+      regular: 400,
+    },
+    letterSpacing: 0,
+    lineHeight: 1.29,
+  },
+  adaptation: {},
+};
+
 export const PresetThemes = {
   NavyGold: NavyGoldTheme,
   EmeraldSilver: EmeraldSilverTheme,
@@ -1584,8 +3484,19 @@ export const PresetThemes = {
   LCARS: LCARSTheme,
   ArtNouveau: ArtNouveauTheme,
   ArtDeco: ArtDecoTheme,
+  LcarsTng: LcarsTngTheme,
+  LcarsBlue: LcarsBlueTheme,
+  MetroCyan: MetroCyanTheme,
+  MetroMagenta: MetroMagentaTheme,
+  MetroZune: MetroZuneTheme,
+  StargateAtlantis: StargateAtlantisTheme,
+  StargateSg1: StargateSg1Theme,
   LinkpointGold: LinkpointGoldTheme,
   LinkpointCobalt: LinkpointCobaltTheme,
+  MaterialDesign: MaterialDesignTheme,
+  MaterialDesignDark: MaterialDesignDarkTheme,
+  LiquidGlass: LiquidGlassTheme,
+  LiquidGlassDark: LiquidGlassDarkTheme,
 };
 
 export const ENGINE_PRESET_IDS = Object.values(PresetThemes).map(

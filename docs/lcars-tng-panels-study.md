@@ -188,3 +188,20 @@ IM screen — IM is a mode inside CHAT · 2010).
   the console overflowing the 375px viewport (right column clipped) —
   the PADD-form portrait grammar above remains open. #7
   readout-vs-actionable styling is still open.
+
+- 2026-11-29 (K14): `surfaceVariant` is a dark surface, not a light
+  accent — canonical `lcars-tng.json` moved `surfaceVariant` from
+  periwinkle `#9999CC` to dark periwinkle-navy `#1F1F3D`, with
+  `onSurfaceVariant` peach `#FFCC99` (the theme's reading ink, same as
+  `onSurface`). Verified against this study: the field stays black
+  (bg/surface `#000000`, rule 1), `#9999CC` stays the container
+  periwinkle (`secondaryContainer`, rule 5) and the rail/segment
+  periwinkle in the samples, and `#1F1F3D` is a darkened periwinkle
+  already in the theme's own palette data (PALETTES `sky2`). The study
+  publishes no `surfaceVariant` value, so the dark value is a Ktheme
+  design choice inside the study's grammar, not a study-quoted value.
+  The old value broke downstream readers that treat `surfaceVariant`
+  as a reading surface (no ink clears 4.5:1 on both black and
+  `#9999CC`); peach on `#1F1F3D` is ~10.9:1. PALETTES `surf2` and
+  `ink2` follow the K9 aliases (`surf2` = `surfaceVariant`,
+  `ink2` = `onSurfaceVariant`).

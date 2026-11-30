@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "metadata": {
     "id": "ink-terminal-modern",
     "name": "Ink Terminal Modern",
@@ -75,5 +76,6 @@
     },
     "lineHeight": 1.55,
     "letterSpacing": 0
-  }
+  },
+  "adaptation": {}
 }

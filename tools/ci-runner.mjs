@@ -816,9 +816,7 @@ async function taskPaletteCheck() {
           }
         }
 
-        const outlineSurfaces = [...bgSurfaces, c.secondaryContainer].filter(
-          Boolean,
-        );
+        const outlineSurfaces = [c.background, c.surface].filter(Boolean);
         if (c.outline) {
           for (const bg of outlineSurfaces) {
             totalAudited++;

@@ -38,6 +38,22 @@ export const VALID_DESIGN_TOKENS: Set<string> = new Set([
   "inverseOnSurface",
   "inversePrimary",
 
+  // Material Design 3 fixed roles (scheme-independent) + surface tint
+  // (K17; K16 added them to the ColorScheme type and theme schema).
+  "primaryFixed",
+  "primaryFixedDim",
+  "onPrimaryFixed",
+  "onPrimaryFixedVariant",
+  "secondaryFixed",
+  "secondaryFixedDim",
+  "onSecondaryFixed",
+  "onSecondaryFixedVariant",
+  "tertiaryFixed",
+  "tertiaryFixedDim",
+  "onTertiaryFixed",
+  "onTertiaryFixedVariant",
+  "surfaceTint",
+
   // Linkpoint & Ktheme Shorthand Token Keys
   "pri",
   "sec",

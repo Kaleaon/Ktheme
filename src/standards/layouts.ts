@@ -25,6 +25,57 @@ export interface PivotStandard {
   forbiddenInside?: string[];
 }
 
+export interface TypeScaleStandard {
+  /** The four size rungs every typography-carrying canonical theme
+   * already uses in its typography.fontSize block (K19). */
+  sizeRungs: ["small", "medium", "large", "xlarge"];
+  /** The four weight rungs every typography-carrying canonical theme
+   * already uses in its typography.fontWeight block (K19). */
+  weightRungs: ["light", "regular", "medium", "bold"];
+  /** Published platform scales, verbatim from the canonical theme
+   * files: Material Design 3 (Google design tokens v0.192) and Apple
+   * Liquid Glass (HIG, June 9, 2025). */
+  platformPrecedents: {
+    "material-design": {
+      small: number;
+      medium: number;
+      large: number;
+      xlarge: number;
+      lineHeight: number;
+    };
+    "liquid-glass": {
+      small: number;
+      medium: number;
+      large: number;
+      xlarge: number;
+      lineHeight: number;
+    };
+  };
+  /** Minimum metadata type size in logical units (K12 floor, WP7
+   * Guide v2.0 p. 40: avoid type smaller than 15 pt = 20 px at the
+   * guide's 96-dpi logical scale). Enforced per layout in
+   * typography.minimumMetadata. */
+  floor: 20;
+  floorSource: string;
+  rules: string[];
+}
+
+export interface MotionStandard {
+  /** The two motion profiles named per layout variation downstream
+   * (layout-variations.json). */
+  profiles: ["STANDARD", "EXPRESSIVE"];
+  /** Named duration tokens. `settle` is settled (280 ms, implemented
+   * in pivot-header.jsx); `press` and `reflow` are proposed ranges
+   * observed in code — see docs/universal-layout-standards.md. */
+  tokens: {
+    settle: string;
+    press: string;
+    reflow: string;
+    reducedMotion: string;
+  };
+  rules: string[];
+}
+
 export interface LayoutStandard {
   id: LayoutId;
   name: string;
@@ -40,6 +91,14 @@ export interface LayoutStandard {
   };
   typography: {
     body: string;
+    /**
+     * Minimum metadata type size in logical units (the document's
+     * `units`: "logical"), emitted as px on web and sp on Android —
+     * NOT points. Floor is 20: the WP7 UI Design & Interaction Guide
+     * v2.0, p. 40, says to avoid type smaller than 15 pt, and
+     * 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px,
+     * p. 74). The schema enforces minimum 20 (K12, 2026-11-28).
+     */
     minimumMetadata: number;
     contentCase: string;
     navigationCase: string;
@@ -92,6 +151,11 @@ export interface LayoutStandardsDocument {
     themeLayers: string[];
   };
   layouts: Record<LayoutId, LayoutStandard>;
+  /** Shared type-scale tokens (K19): rung names, platform precedents,
+   * the metadata floor and the rules binding them. */
+  typeScale: TypeScaleStandard;
+  /** Shared motion tokens (K19): profiles, named durations and rules. */
+  motion: MotionStandard;
 }
 
 /** Versioned conventions shared by web/native consumers, independently of palette and effects. */

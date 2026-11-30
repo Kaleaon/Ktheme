@@ -108,14 +108,27 @@ The two patterns are different and must not be conflated:
 
 - No authoritative "Zune orange" hex could be verified from a primary
   source (the Zune Brand Guidelines PDF did not render). The accent
-  used here, `#D83B01`, is the Windows Phone accent-family orange
+  minted here was `#D83B01`, the Windows Phone accent-family orange
   already carried by the design repo's `metro_zune` palette — a
-  product decision, not a recovered brand value. The WP7 Guide does
-  publish a Metro orange, `#F09609` (p. 62), as one of the ten system
-  accent colours — that is the Windows Phone 7 Metro orange, not a
-  Zune brand value, and the minted `#D83B01` is unchanged; whether the
-  minted accent moves to the published Metro orange is an open
-  product call (DECISION X3).
+  product decision, not a recovered brand value. **Resolved 2026-11-30
+  (queue K20, Joe's X3 ruling "align to published value"):** the accent
+  is now `#F09609`, the Metro orange the WP7 Guide publishes (p. 62)
+  as one of the ten system accent colours — that is the Windows Phone 7
+  Metro orange, still not a Zune brand value, and the Zune brand orange
+  itself remains unverified. The move forced two contrast consequences,
+  both settled by recomputation, not by keeping the old ink:
+  `onPrimary` went `#FFFFFF` → `#000000` (white on `#F09609` is
+  2.31:1; black is 9.07:1) and `primaryContainer` /
+  `inversePrimary` went to `#9F6306` — the minted file's own ×0.66
+  darkening of the accent, so white on the container is 4.93:1 and the
+  inverse accent still clears AA on the white inverse surface (4.93:1,
+  vs 4.62:1 for the old `#D83B01`). One wart the move introduces:
+  the semantic warning colour stays mango `#F0A30A` per the K9
+  decision ("amber survives only as warn"), and it now sits in the
+  same amber family as the primary — warn and accent are distinct
+  only by role, not by hue. Changing warn would mean minting a new
+  value with no source, so it stays, and the collision is recorded
+  here rather than papered over.
 - The WP7 Guide was extracted in full 2026-11-28 (K6) and it contains
   **no point-size table, no pivot peek width, no unselected-label
   opacity, and no settle duration or easing** — so the three values
@@ -132,9 +145,12 @@ Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
 - **Light face is Segoe WP Semi-light** (p. 40) — the five Segoe WP
   styles are Regular, Bold, Semi-bold, Semi-light, Black. The
   contract's `headerWeight` now names Semi-light.
-- **Type floor: avoid sizes smaller than 15 pt** (p. 40). This sits
-  against the contract's `minimumMetadata` 10 in every layout — queued
-  as K12 (is the field points, or another unit?).
+- **Type floor: avoid sizes smaller than 15 pt** (p. 40). Resolved by
+  K12 (2026-11-28): the field is logical units, not points — the
+  document's `units` is `logical`, and 10 units ≈ 7.5 pt, below the
+  floor. Every layout now sets `minimumMetadata` 20 (15 pt = 20 px at
+  the guide's 96-dpi logical scale: 9 mm = 34 px, p. 74), the schema
+  enforces a minimum of 20, and the test suite pins it.
 - **Lowercase for page/list titles, all caps for application titles**
   (pp. 194–195) — the pivot casing rules are now sourced, not just
   "per study".
@@ -199,9 +215,19 @@ sans-serif"`; new `pivot` contract object (pattern, labels,
   `themes/examples/iconic-previews.html` (vanilla port of the sample).
   The Metro preview panels lost their rounded tinted cards and navy
   field — audit finding #7 closed.
+- **Promotion + accent alignment (K20, 2026-11-30, Joe's X3 ruling):**
+  `metro-zune.json` is canonical now (`themes/examples/`, core +
+  Swift libs, engine preset + registry, dist) with the accent
+  `#F09609`, `onPrimary` `#000000`, `primaryContainer` /
+  `inversePrimary` `#9F6306` (see the honest gaps above for the
+  derivation and the warn collision). `docs/runtime-only-themes.md`
+  no longer holds it. The pivot renderer's default accent
+  (`pivot-header.jsx`), the `zune-pivot.html` sample, and the Metro
+  sample in `iconic-previews.html` all follow the new accent.
 - `DESIGN_LANGUAGE.md` §3.1 updated: Zune minting is settled and
-  recorded; `lcars_blue` and `metro_magenta` remain mockup-only and
-  open for Joe.
+  recorded; `lcars_blue` and `metro_magenta` are now canonical themes
+  (minted at queue K18, 2026-11-30, on Joe's X1 ruling); `metro-zune`
+  itself is canonical as of queue K20 (2026-11-30, Joe's X3 ruling).
 
 ## Open items
 
@@ -212,8 +238,9 @@ sans-serif"`; new `pivot` contract object (pattern, labels,
   the proposed sizes/settle values with sourced ones. — Done
   2026-11-28 (K6): extracted in full; the guide publishes none of the
   three proposed numbers, so they stay proposed with the negative
-  result recorded above. Follow-ups: K12 (`minimumMetadata` 10 vs the
-  guide's 15 pt floor) and X3 (minted accent `#D83B01` vs published
-  WP7 Metro orange `#F09609`).
+  result recorded above. Follow-ups: K12 — done 2026-11-28
+  (`minimumMetadata` raised 10 → 20 in every layout, logical units,
+  schema minimum 20) — and X3 — done 2026-11-30 at K20 (accent aligned
+  to the published `#F09609`, theme promoted to canonical).
 - Read the Zune Brand Guidelines palette pages before ever asserting
   an official Zune accent hex.

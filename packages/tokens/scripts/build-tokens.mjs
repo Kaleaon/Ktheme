@@ -18,8 +18,7 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // canonical files; the values are what matter).
 //
 // Role semantics (settled queue K9, 2026-11-28) — PALETTES is an alias
-// table over the canonical themes in themes/examples/ (plus metro-zune in
-// libs/ktheme-runtime/.../themes). Uniform aliases: bg=background,
+// table over the canonical themes in themes/examples/. Uniform aliases: bg=background,
 // surf=surface, surf2=surfaceVariant, ink=onSurface, ink2=onSurfaceVariant,
 // pri=primary, onpri=onPrimary, priC=primaryContainer,
 // onpriC=onPrimaryContainer, sec=secondary, onsec=onSecondary,
@@ -30,14 +29,48 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // nouveau and paper carry an independent green instead); info tracks
 // sec2/tertiary (crimson/paper track ink2). warn is PALETTES-only, a warm
 // amber per theme (metro-zune keeps mango #F0A30A — the study's "amber
-// survives only as the semantic warning colour"); sky1/sky2/gnd/gnd2 are
-// PALETTES-only scene gradients with no canonical source. lcars_blue and
-// metro_magenta are mockup-only pending Joe (queue X1) and are NOT
-// canonicalised here. linkpoint-cobalt/gold gained entries in queue K10
+// survives only as the semantic warning colour"; since K20 the primary
+// #F09609 sits in the same amber family, so warn is distinct from the
+// accent only by role — see the study doc); sky1/sky2/gnd/gnd2 are
+// PALETTES-only scene gradients with no canonical source. Queue K18
+// (2026-11-30, Joe's X1 ruling "mint them") minted lcars_blue and
+// metro_magenta as canonical themes (themes/examples/lcars-blue.json,
+// metro-magenta.json); the mockup-only note that stood here is gone, and
+// lcars_blue primaryContainer moved #3366CC -> #3164CA so its
+// onPrimaryContainer pair clears WCAG AA (4.46:1 -> 4.59:1 — the smallest
+// honest adjustment; the ink #F0E6FF is untouched).
 // (2026-11-28): warn is a vivid amber #F59E0B for both (distinct from
 // cobalt's sky-blue primary and gold's muted metallic-gold primary);
 // cobalt's scene gradient follows its metallic cobalt blues, gold's
-// mirrors navy-gold's navy scene values. Do NOT hand-edit dist to paper
+// mirrors navy-gold's navy scene values. Queue K13 (2026-11-29) promoted
+// four runtime-only themes to canonical — lcars-tng (study's canonical
+// TNG palette), metro-cyan (studied Metro variant), stargate-atlantis and
+// stargate-sg1 (full Ktheme-designed themes) — each with a PALETTES entry
+// under the K9 semantics; warn is a warm amber per theme (lcars-tng
+// #FFC46B like lcars, metro-cyan #F0A30A like the other Metro entries,
+// both Stargate themes #F59E0B), scene gradients derived from each
+// theme's own field tones. Queue K11 (2026-11-29) minted the Material
+// Design 3 baseline pair from the published Google design tokens v0.192
+// (seed #6750A4) — material-design (light) and material-design-dark —
+// each with a PALETTES entry under the K9 semantics; warn is the vivid
+// amber #F59E0B for both, ok tracks primary, bdg tracks secondary,
+// info tracks tertiary, scene gradients from each scheme's own tonal
+// ladder (light: primaryContainer/tone-80 + surfaceContainerHighest/Dim;
+// dark: primaryContainer/onPrimary + surfaceContainer/background).
+// Queue K20 (2026-11-30, Joe's X3 ruling "align to published value")
+// promoted metro-zune to canonical and aligned its accent to the
+// published WP7 Metro orange #F09609 (WP7 Guide p. 62); onPrimary went
+// #FFFFFF -> #000000 (white on #F09609 is 2.31:1) and primaryContainer /
+// inversePrimary to #9F6306 (the minted file's own x0.66 darkening of
+// the accent — white on it is 4.93:1, so inversePrimary still clears
+// AA on the white inverseSurface). Warn stays mango #F0A30A: it now
+// sits in the same amber family as the primary — distinct only by
+// role — recorded in docs/metro-zune-study.md. Cleverferret-gold,
+// firestorm, linkpoint-default and sl-classic stay runtime-only as
+// app-specific Linkpoint built-ins — see docs/runtime-only-themes.md. The `metro`
+// entry's display name was corrected to "Windows Phone Metro" (it tracks
+// windows-phone-metro.json; the real Metro Cyan entry is `metro_cyan`).
+// Do NOT hand-edit dist to paper
 // over drift — re-sync the table, rebuild, and re-verify WCAG on the
 // on*/base pairs.
 
@@ -55,6 +88,10 @@ const runtimeThemesDir = path.resolve(
 const coreThemesDir = path.resolve(
   kthemeRoot,
   "libs/ktheme-core/src/main/resources/themes/examples",
+);
+const swiftThemesDir = path.resolve(
+  kthemeRoot,
+  "libs/ktheme-swift/Sources/Ktheme/Resources/themes",
 );
 
 if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
@@ -140,7 +177,7 @@ const PALETTES = {
       ink2: "#C5B5E6",
       pri: "#5599FF",
       onpri: "#0C0814",
-      priC: "#3366CC",
+      priC: "#3164CA",
       onpriC: "#F0E6FF",
       sec: "#CC99FF",
       onsec: "#0C0814",
@@ -157,10 +194,39 @@ const PALETTES = {
       gnd: "#181228",
       gnd2: "#0C0814",
     },
-    "lcars, Okuda ice blue + pale purple + gold on dark aubergine",
+    "lcars-blue, Okuda ice blue + pale purple + gold on dark aubergine (queue K18)",
+  ),
+  lcars_tng: mkPal(
+    "LCARS — TNG",
+    {
+      bg: "#000000",
+      surf: "#000000",
+      surf2: "#1F1F3D",
+      ink: "#FFCC99",
+      ink2: "#FFCC99",
+      pri: "#FF9900",
+      onpri: "#000000",
+      priC: "#FFCC99",
+      onpriC: "#000000",
+      sec: "#CC99CC",
+      onsec: "#000000",
+      sec2: "#CC6699",
+      bdg: "#CC99CC",
+      onbdg: "#000000",
+      info: "#CC6699",
+      outv: "#CC99CC",
+      ok: "#FF9900",
+      err: "#FF0000",
+      warn: "#FFC46B",
+      sky1: "#333366",
+      sky2: "#1F1F3D",
+      gnd: "#1a1a33",
+      gnd2: "#000000",
+    },
+    "lcars-tng, canonical TNG Okuda palette on pure black (queue K13)",
   ),
   metro: mkPal(
-    "Metro Cyan",
+    "Windows Phone Metro",
     {
       bg: "#000000",
       surf: "#0F0F0F",
@@ -196,18 +262,18 @@ const PALETTES = {
       surf2: "#242424",
       ink: "#FFFFFF",
       ink2: "#CCCCCC",
-      pri: "#D83B01",
-      onpri: "#FFFFFF",
-      priC: "#8F2700",
+      pri: "#F09609",
+      onpri: "#000000",
+      priC: "#9F6306",
       onpriC: "#FFFFFF",
       sec: "#CCCCCC",
       onsec: "#000000",
       sec2: "#999999",
-      bdg: "#D83B01",
-      onbdg: "#FFFFFF",
+      bdg: "#F09609",
+      onbdg: "#000000",
       info: "#CCCCCC",
       outv: "#333333",
-      ok: "#D83B01",
+      ok: "#F09609",
       err: "#E81123",
       warn: "#F0A30A",
       sky1: "#3a1a10",
@@ -215,7 +281,7 @@ const PALETTES = {
       gnd: "#201510",
       gnd2: "#181818",
     },
-    "metro-zune, Zune orange on black with neutral greys",
+    "metro-zune, published WP7 Metro orange on black with neutral greys (queue K20)",
   ),
   metro_magenta: mkPal(
     "Metro Magenta",
@@ -244,7 +310,154 @@ const PALETTES = {
       gnd: "#1a050d",
       gnd2: "#000000",
     },
-    "windows-phone-metro, Windows Phone magenta on pitch black",
+    "metro-magenta, Windows Phone magenta on pitch black (queue K18)",
+  ),
+  metro_cyan: mkPal(
+    "Metro Cyan",
+    {
+      bg: "#000000",
+      surf: "#0F0F0F",
+      surf2: "#3D4854",
+      ink: "#F0F8FF",
+      ink2: "#B8CAD6",
+      pri: "#00AEEF",
+      onpri: "#001A33",
+      priC: "#0078D7",
+      onpriC: "#000508",
+      sec: "#2D89EF",
+      onsec: "#001A33",
+      sec2: "#00CC6A",
+      bdg: "#2D89EF",
+      onbdg: "#001A33",
+      info: "#00CC6A",
+      outv: "#222222",
+      ok: "#00AEEF",
+      err: "#F13B4A",
+      warn: "#F0A30A",
+      sky1: "#0f3a5c",
+      sky2: "#081f33",
+      gnd: "#0d1a26",
+      gnd2: "#000000",
+    },
+    "metro-cyan, vivid cyan tiles on black (queue K13)",
+  ),
+  material_design: mkPal(
+    "Material Design 3",
+    {
+      bg: "#FEF7FF",
+      surf: "#FEF7FF",
+      surf2: "#E7E0EC",
+      ink: "#1D1B20",
+      ink2: "#49454F",
+      pri: "#6750A4",
+      onpri: "#FFFFFF",
+      priC: "#EADDFF",
+      onpriC: "#21005D",
+      sec: "#625B71",
+      onsec: "#FFFFFF",
+      sec2: "#7D5260",
+      bdg: "#625B71",
+      onbdg: "#FFFFFF",
+      info: "#7D5260",
+      outv: "#CAC4D0",
+      ok: "#6750A4",
+      err: "#B3261E",
+      warn: "#F59E0B",
+      sky1: "#EADDFF",
+      sky2: "#D0BCFF",
+      gnd: "#E6E0E9",
+      gnd2: "#DED8E1",
+    },
+    "material-design, M3 baseline light scheme, seed #6750A4 (queue K11)",
+    true,
+  ),
+  material_design_dark: mkPal(
+    "Material Design 3 Dark",
+    {
+      bg: "#141218",
+      surf: "#141218",
+      surf2: "#49454F",
+      ink: "#E6E0E9",
+      ink2: "#CAC4D0",
+      pri: "#D0BCFF",
+      onpri: "#381E72",
+      priC: "#4F378B",
+      onpriC: "#EADDFF",
+      sec: "#CCC2DC",
+      onsec: "#332D41",
+      sec2: "#EFB8C8",
+      bdg: "#CCC2DC",
+      onbdg: "#332D41",
+      info: "#EFB8C8",
+      outv: "#49454F",
+      ok: "#D0BCFF",
+      err: "#F2B8B5",
+      warn: "#F59E0B",
+      sky1: "#4F378B",
+      sky2: "#381E72",
+      gnd: "#211F26",
+      gnd2: "#141218",
+    },
+    "material-design-dark, M3 baseline dark scheme, seed #6750A4 (queue K11)",
+  ),
+  liquid_glass: mkPal(
+    "Liquid Glass",
+    {
+      bg: "#FFFFFF",
+      surf: "#FFFFFF",
+      surf2: "#F2F2F7",
+      ink: "#000000",
+      ink2: "#3C3C43",
+      pri: "#1E6EF4",
+      onpri: "#FFFFFF",
+      priC: "#E4EEFE",
+      onpriC: "#092149",
+      sec: "#564ADE",
+      onsec: "#FFFFFF",
+      sec2: "#008198",
+      bdg: "#564ADE",
+      onbdg: "#FFFFFF",
+      info: "#008198",
+      outv: "#C7C7CC",
+      ok: "#1E6EF4",
+      err: "#E9152D",
+      warn: "#F59E0B",
+      sky1: "#E4EEFE",
+      sky2: "#C7DBFC",
+      gnd: "#F2F2F7",
+      gnd2: "#E5E5EA",
+    },
+    "liquid-glass, Apple Liquid Glass light, HIG system colours (queue K12)",
+    true,
+  ),
+  liquid_glass_dark: mkPal(
+    "Liquid Glass Dark",
+    {
+      bg: "#000000",
+      surf: "#000000",
+      surf2: "#1C1C1E",
+      ink: "#FFFFFF",
+      ink2: "#EBEBF5",
+      pri: "#0091FF",
+      onpri: "#000000",
+      priC: "#002C4C",
+      onpriC: "#5CB8FF",
+      sec: "#6D7CFF",
+      onsec: "#000000",
+      sec2: "#00D2E0",
+      bdg: "#6D7CFF",
+      onbdg: "#000000",
+      info: "#00D2E0",
+      outv: "#2C2C2E",
+      ok: "#0091FF",
+      err: "#FF4245",
+      warn: "#F59E0B",
+      sky1: "#002C4C",
+      sky2: "#000000",
+      gnd: "#2C2C2E",
+      gnd2: "#000000",
+    },
+    "liquid-glass-dark, Apple Liquid Glass dark, HIG system colours (queue K12)",
   ),
   aero: mkPal(
     "Frutiger Aero",
@@ -917,6 +1130,64 @@ const PALETTES = {
     },
     "solarpunk-civic, optimistic civic palette with daylight greens and trust-building clarity",
     true,
+  ),
+  stargate_atlantis: mkPal(
+    "Stargate Atlantis",
+    {
+      bg: "#0B1B2E",
+      surf: "#133355",
+      surf2: "#1A4068",
+      ink: "#E8EFF7",
+      ink2: "#8FB0CC",
+      pri: "#C4A062",
+      onpri: "#0B1B2E",
+      priC: "#8A6E3D",
+      onpriC: "#FFF9ED",
+      sec: "#6FCFE8",
+      onsec: "#001E2B",
+      sec2: "#E8D7A3",
+      bdg: "#6FCFE8",
+      onbdg: "#001E2B",
+      info: "#E8D7A3",
+      outv: "#1F4E7A",
+      ok: "#C4A062",
+      err: "#C66866",
+      warn: "#F59E0B",
+      sky1: "#1a4068",
+      sky2: "#0e2a44",
+      gnd: "#10283f",
+      gnd2: "#0b1b2e",
+    },
+    "stargate-atlantis, Atlantean blue glass and bronze (queue K13)",
+  ),
+  stargate_sg1: mkPal(
+    "Stargate SG-1",
+    {
+      bg: "#04141C",
+      surf: "#0E2C3E",
+      surf2: "#143A52",
+      ink: "#E8F4FF",
+      ink2: "#94B5C9",
+      pri: "#FFC15A",
+      onpri: "#1A0E04",
+      priC: "#B07820",
+      onpriC: "#251800",
+      sec: "#4FE0FF",
+      onsec: "#001E2B",
+      sec2: "#B85AFF",
+      bdg: "#4FE0FF",
+      onbdg: "#001E2B",
+      info: "#B85AFF",
+      outv: "#1A4359",
+      ok: "#FFC15A",
+      err: "#FF6B6B",
+      warn: "#F59E0B",
+      sky1: "#143a52",
+      sky2: "#0a2536",
+      gnd: "#0e2c3e",
+      gnd2: "#04141c",
+    },
+    "stargate-sg1, iris-bronze and event-horizon teal (queue K13)",
   ),
 };
 
@@ -1905,6 +2176,11 @@ if (fs.existsSync(runtimeThemesDir)) {
 }
 
 // Synchronize JSON assets to core resources directory (libs/ktheme-core/src/main/resources/themes/examples/)
+// K13 (2026-11-29): syncJsonFile creates a missing destination, so the
+// build now creates copies for canonical themes that have none yet
+// (linkpoint-cobalt/gold never reached core/Swift because the old guard
+// below only updated files that already existed). New canonical themes
+// propagate to all three libs on the next build.
 if (fs.existsSync(coreThemesDir)) {
   console.log(
     `[build-tokens] Synchronizing theme JSON assets to ${coreThemesDir}...`,
@@ -1917,12 +2193,38 @@ if (fs.existsSync(coreThemesDir)) {
     for (const file of jsonFiles) {
       const srcPath = path.join(jsonDistDir, file);
       const destPath = path.join(coreThemesDir, file);
-      if (fs.existsSync(destPath)) {
-        if (syncJsonFile(srcPath, destPath)) syncedCoreCount++;
-      }
+      if (syncJsonFile(srcPath, destPath)) syncedCoreCount++;
     }
     console.log(
       `[build-tokens] Synchronized ${syncedCoreCount} canonical theme files to core resources directory.`,
+    );
+  }
+}
+
+// Synchronize JSON assets to Swift resources directory
+// (libs/ktheme-swift/Sources/Ktheme/Resources/themes/). K7 found these
+// copies stale since 07c72ed — the build never synced Swift, so the
+// Nov 28 LCARS pass (86718a8) and the adaptation/schemaVersion additions
+// never reached the Swift presets. The Swift Theme type mirrors
+// themes/examples/*.json 1:1 (see Model/Theme.swift), so the copies must
+// track canonical exactly; syncJsonFile keeps the key-order-only churn
+// out, as for runtime/core.
+if (fs.existsSync(swiftThemesDir)) {
+  console.log(
+    `[build-tokens] Synchronizing theme JSON assets to ${swiftThemesDir}...`,
+  );
+  if (fs.existsSync(jsonDistDir)) {
+    const jsonFiles = fs
+      .readdirSync(jsonDistDir)
+      .filter((f) => f.endsWith(".json"));
+    let syncedSwiftCount = 0;
+    for (const file of jsonFiles) {
+      const srcPath = path.join(jsonDistDir, file);
+      const destPath = path.join(swiftThemesDir, file);
+      if (syncJsonFile(srcPath, destPath)) syncedSwiftCount++;
+    }
+    console.log(
+      `[build-tokens] Synchronized ${syncedSwiftCount} canonical theme files to Swift resources directory.`,
     );
   }
 }

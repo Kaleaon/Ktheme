@@ -55,6 +55,22 @@ const MATERIAL3_COLOR_SCHEME_KEYS = [
   "inverseSurface",
   "inverseOnSurface",
   "inversePrimary",
+  // Material Design 3 fixed roles (scheme-independent) + surface tint
+  // (K17). Compose's own ColorScheme defines them; only the M3 baseline
+  // pair carries values, so the reduce below skips the undefined ones.
+  "primaryFixed",
+  "primaryFixedDim",
+  "onPrimaryFixed",
+  "onPrimaryFixedVariant",
+  "secondaryFixed",
+  "secondaryFixedDim",
+  "onSecondaryFixed",
+  "onSecondaryFixedVariant",
+  "tertiaryFixed",
+  "tertiaryFixedDim",
+  "onTertiaryFixed",
+  "onTertiaryFixedVariant",
+  "surfaceTint",
 ] as const;
 
 function formatArgbHex(hex: string): string {
@@ -95,7 +111,13 @@ export class AndroidComposeRenderer
     const colorScheme = MATERIAL3_COLOR_SCHEME_KEYS.reduce<
       Record<string, string>
     >((acc, key) => {
-      acc[key] = tokens.color[key];
+      // Fixed roles + surfaceTint are optional in the IR (K17): a theme
+      // that does not carry them must not emit an undefined argument —
+      // asComposeColor(undefined) would crash the export.
+      const value = tokens.color[key];
+      if (value !== undefined) {
+        acc[key] = value;
+      }
       return acc;
     }, {});
 
@@ -191,7 +213,7 @@ export class AndroidComposeRenderer
     },\n    val typographyBody: String = "${
       layoutStd?.typography?.body ?? "Roboto"
     }",\n    val minimumMetadataSp: Int = ${
-      layoutStd?.typography?.minimumMetadata ?? 10
+      layoutStd?.typography?.minimumMetadata ?? 20
     },\n    val contentCase: String = "${
       layoutStd?.typography?.contentCase ?? "preserve"
     }",\n    val navigationCase: String = "${

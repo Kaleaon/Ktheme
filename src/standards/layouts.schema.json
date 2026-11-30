@@ -1,7 +1,15 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "units", "scope", "common", "layouts"],
+  "required": [
+    "version",
+    "units",
+    "scope",
+    "common",
+    "typeScale",
+    "motion",
+    "layouts"
+  ],
   "properties": {
     "version": {
       "const": 1
@@ -62,6 +70,119 @@
         },
         "themeLayers": {
           "const": ["layout", "palette", "effect"]
+        }
+      }
+    },
+    "typeScale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sizeRungs",
+        "weightRungs",
+        "platformPrecedents",
+        "floor",
+        "floorSource",
+        "rules"
+      ],
+      "properties": {
+        "sizeRungs": {
+          "const": ["small", "medium", "large", "xlarge"],
+          "description": "The four size rungs every typography-carrying canonical theme already uses in its typography.fontSize block (K19, 2026-11-30)."
+        },
+        "weightRungs": {
+          "const": ["light", "regular", "medium", "bold"],
+          "description": "The four weight rungs every typography-carrying canonical theme already uses in its typography.fontWeight block (K19, 2026-11-30)."
+        },
+        "platformPrecedents": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["material-design", "liquid-glass"],
+          "properties": {
+            "material-design": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["small", "medium", "large", "xlarge", "lineHeight"],
+              "properties": {
+                "small": { "type": "number", "minimum": 0 },
+                "medium": { "type": "number", "minimum": 0 },
+                "large": { "type": "number", "minimum": 0 },
+                "xlarge": { "type": "number", "minimum": 0 },
+                "lineHeight": { "type": "number", "minimum": 0 }
+              }
+            },
+            "liquid-glass": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["small", "medium", "large", "xlarge", "lineHeight"],
+              "properties": {
+                "small": { "type": "number", "minimum": 0 },
+                "medium": { "type": "number", "minimum": 0 },
+                "large": { "type": "number", "minimum": 0 },
+                "xlarge": { "type": "number", "minimum": 0 },
+                "lineHeight": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "floor": {
+          "const": 20,
+          "description": "Minimum metadata type size in logical units, restated from the per-layout typography.minimumMetadata floor (K12): the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale."
+        },
+        "floorSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profiles", "tokens", "rules"],
+      "properties": {
+        "profiles": {
+          "const": ["STANDARD", "EXPRESSIVE"],
+          "description": "The two motion profiles named per layout variation in the downstream layout-variations.json (K19, 2026-11-30)."
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["settle", "press", "reflow", "reducedMotion"],
+          "properties": {
+            "settle": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Settled value: 280 ms ease-out cubic-bezier(0.1, 0.9, 0.2, 1), implemented in pivot-header.jsx (PIVOT_SETTLE_MS = 280)."
+            },
+            "press": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Proposed: the 80-150 ms ease range observed in code (styles.css, preview-surface.jsx)."
+            },
+            "reflow": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Proposed: 200 ms, from preview-surface.jsx width/margin/padding 0.2 s."
+            },
+            "reducedMotion": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Respect the system reduced-motion setting (common.motion)."
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
         }
       }
     },
@@ -178,7 +299,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
@@ -324,7 +446,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
@@ -471,7 +594,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
@@ -720,7 +844,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
@@ -904,7 +1029,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
@@ -1051,7 +1177,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
@@ -1197,7 +1324,8 @@
                 },
                 "minimumMetadata": {
                   "type": "number",
-                  "minimum": 0
+                  "minimum": 20,
+                  "description": "Minimum metadata type size in logical units (the document's `units`), emitted as px on web and sp on Android. Floor is 20: the WP7 UI Design & Interaction Guide v2.0, p. 40, says to avoid type smaller than 15 pt, and 15 pt = 20 px at the guide's 96-dpi logical scale (9 mm = 34 px, p. 74)."
                 },
                 "contentCase": {
                   "enum": ["preserve", "uppercase"]
