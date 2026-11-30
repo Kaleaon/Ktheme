@@ -2250,6 +2250,431 @@ export const StargateSg1Theme: Theme = {
   },
 };
 
+/**
+ * LCARS Okuda Blue Theme - LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry
+ *
+ * Canonical theme (lcars-blue.json); engine preset generated from the
+ * JSON for the K18 mint (Joe's X1 ruling) so the shared registry (and
+ * the README catalog it generates) covers every canonical theme. The
+ * JSON file stays canonical.
+ */
+export const LcarsBlueTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "lcars-blue",
+    name: "LCARS Okuda Blue",
+    description: "LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: [
+      "dark",
+      "sci-fi",
+      "lcars",
+      "console",
+      "blue",
+    ],
+    createdAt: "2026-11-30T00:00:00.000Z",
+    updatedAt: "2026-11-30T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#FF4444",
+    onError: "#0C0814",
+    errorContainer: "#5C1218",
+    onErrorContainer: "#FFD9D9",
+    primary: "#5599FF",
+    onPrimary: "#0C0814",
+    primaryContainer: "#3164CA",
+    onPrimaryContainer: "#F0E6FF",
+    secondary: "#CC99FF",
+    onSecondary: "#0C0814",
+    secondaryContainer: "#4A2E73",
+    onSecondaryContainer: "#F0E6FF",
+    tertiary: "#FF9900",
+    onTertiary: "#0C0814",
+    tertiaryContainer: "#7A4D00",
+    onTertiaryContainer: "#FFE8CC",
+    background: "#0C0814",
+    onBackground: "#F0E6FF",
+    surface: "#161024",
+    onSurface: "#F0E6FF",
+    surfaceVariant: "#281E3D",
+    onSurfaceVariant: "#C5B5E6",
+    outline: "#7A6AA8",
+    outlineVariant: "#3D305C",
+    scrim: "#000000",
+    inverseSurface: "#F0E6FF",
+    inverseOnSurface: "#0C0814",
+    inversePrimary: "#3164CA",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.BRONZE,
+      gradient: {
+        base: "#CD7F32",
+        highlight: "#D99952",
+        shadow: "#6B4423",
+        shimmer: "#F0D9C0",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Antonio', 'Oswald', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 32,
+    },
+    fontWeight: {
+      light: 400,
+      regular: 500,
+      medium: 600,
+      bold: 700,
+    },
+    lineHeight: 1.2,
+    letterSpacing: 1.1,
+  },
+  adaptation: {
+    layout: {
+      density: "compact",
+      cornerStyle: "pill",
+      spacingScale: 0.92,
+      panelStyle: "flat",
+      navigationStyle: "rail",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "custom",
+      style: "filled",
+      sizeScale: 0.95,
+      strokeWidth: 0,
+      cornerStyle: "rounded",
+    },
+    componentOverrides: [
+      {
+        selector: ".lcars-bar",
+        styles: {
+          "border-top-left-radius": 48,
+          "border-bottom-left-radius": 48,
+          "padding-inline": 16,
+          "letter-spacing": 1.1,
+          "text-transform": "uppercase",
+        },
+      },
+      {
+        selector: ".lcars-panel",
+        styles: {
+          display: "grid",
+          "grid-template-columns": "220px 1fr",
+          gap: 10,
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "border-top-left-radius": 22,
+          "border-bottom-left-radius": 22,
+          "text-transform": "uppercase",
+          "letter-spacing": "1.5px",
+          "font-weight": 700,
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "uppercase",
+          "letter-spacing": "1px",
+          "font-weight": 700,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "lcars-elbow",
+        cornerStyle: "pill",
+        panelRadius: 18,
+        controlRadius: 999,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 18,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 999,
+        dockAlignment: "left",
+        quickChatBorderRadius: 999,
+      },
+      cameraHud: {
+        panelRadius: 18,
+        buttonRadius: 999,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "999px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
+/**
+ * Metro Magenta Theme - High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent
+ *
+ * Canonical theme (metro-magenta.json); engine preset generated from the
+ * JSON for the K18 mint (Joe's X1 ruling) so the shared registry (and
+ * the README catalog it generates) covers every canonical theme. The
+ * JSON file stays canonical.
+ */
+export const MetroMagentaTheme: Theme = {
+  schemaVersion: 2,
+  metadata: {
+    id: "metro-magenta",
+    name: "Metro Magenta",
+    description: "High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent",
+    author: "Linkpoint",
+    version: "1.0.0",
+    tags: [
+      "dark",
+      "metro",
+      "windows-phone",
+      "flat",
+      "tile",
+      "magenta",
+    ],
+    createdAt: "2026-11-30T00:00:00.000Z",
+    updatedAt: "2026-11-30T00:00:00.000Z",
+  },
+  darkMode: true,
+  colorScheme: {
+    error: "#FF3366",
+    onError: "#000000",
+    errorContainer: "#6B0E26",
+    onErrorContainer: "#FFD9E2",
+    primary: "#E0115F",
+    onPrimary: "#FFFFFF",
+    primaryContainer: "#A00040",
+    onPrimaryContainer: "#FFFFFF",
+    secondary: "#D80073",
+    onSecondary: "#FFFFFF",
+    secondaryContainer: "#6E0038",
+    onSecondaryContainer: "#FFD9EC",
+    tertiary: "#E0115F",
+    onTertiary: "#FFFFFF",
+    tertiaryContainer: "#7A0A33",
+    onTertiaryContainer: "#FFD9E8",
+    background: "#000000",
+    onBackground: "#FFFFFF",
+    surface: "#141414",
+    onSurface: "#FFFFFF",
+    surfaceVariant: "#282828",
+    onSurfaceVariant: "#B3B3B3",
+    outline: "#A66A80",
+    outlineVariant: "#404040",
+    scrim: "#000000",
+    inverseSurface: "#FFFFFF",
+    inverseOnSurface: "#000000",
+    inversePrimary: "#A00040",
+  },
+  effects: {
+    metallic: {
+      enabled: false,
+      variant: MetallicVariant.TITANIUM,
+      gradient: {
+        base: "#878681",
+        highlight: "#BDBBB8",
+        shadow: "#4A4A48",
+        shimmer: "#D0CFCC",
+      },
+      intensity: 0,
+    },
+    shadows: {
+      enabled: false,
+      elevation: 0,
+      blur: 0,
+      color: "#00000000",
+    },
+  },
+  typography: {
+    fontFamily: "'Segoe UI', 'Helvetica Neue', sans-serif",
+    fontSize: {
+      small: 12,
+      medium: 16,
+      large: 22,
+      xlarge: 36,
+    },
+    fontWeight: {
+      light: 200,
+      regular: 300,
+      medium: 400,
+      bold: 600,
+    },
+    lineHeight: 1.3,
+    letterSpacing: 0,
+  },
+  adaptation: {
+    layout: {
+      density: "spacious",
+      cornerStyle: "sharp",
+      spacingScale: 1.25,
+      panelStyle: "flat",
+      navigationStyle: "pivot",
+      accessibility: {
+        landmarks: {
+          main: "main",
+          nav: "navigation",
+          header: "header",
+          footer: "footer",
+        },
+        naming: {
+          strategy: "native",
+          main: "Main Content",
+          nav: "Primary Navigation",
+          header: "Application Header",
+          footer: "Footer",
+        },
+        keyboard: {
+          order: "document",
+          focusPolicy: "native",
+          trapFocusWithinModals: true,
+        },
+        liveRegion: {
+          mode: "polite",
+          atomic: true,
+          relevant: "additions",
+        },
+      },
+    },
+    icons: {
+      family: "fluent",
+      style: "line",
+      sizeScale: 1,
+      strokeWidth: 1.6,
+      cornerStyle: "sharp",
+    },
+    componentOverrides: [
+      {
+        selector: ".tile-grid",
+        styles: {
+          gap: 8,
+          "grid-auto-rows": 92,
+        },
+      },
+      {
+        selector: ".tile",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".btn",
+        styles: {
+          "border-radius": 0,
+          "font-weight": 300,
+          "letter-spacing": "0.5px",
+        },
+      },
+      {
+        selector: ".display-heading",
+        styles: {
+          "font-weight": 200,
+          "letter-spacing": "-0.5px",
+          "text-transform": "lowercase",
+        },
+      },
+      {
+        selector: ".chip",
+        styles: {
+          "border-radius": 0,
+          "text-transform": "lowercase",
+          "font-weight": 300,
+        },
+      },
+    ],
+    desktopAdaptation: {
+      windowChrome: {
+        titleBarHeight: 26,
+        headerStyle: "standard",
+        cornerStyle: "sharp",
+        panelRadius: 0,
+        controlRadius: 0,
+        borderWidth: 1,
+        shadow: "0 14px 36px rgba(0,0,0,0.5)",
+      },
+      menuBar: {
+        height: 28,
+        fontSize: 11,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        dropdownRadius: 0,
+        dropdownShadow: "0 12px 28px rgba(0,0,0,0.4)",
+      },
+      taskbar: {
+        height: 40,
+        buttonRadius: 0,
+        dockAlignment: "left",
+        quickChatBorderRadius: 0,
+      },
+      cameraHud: {
+        panelRadius: 0,
+        buttonRadius: 0,
+        shadow: "0 8px 20px rgba(0,0,0,0.3)",
+      },
+      sweep: {
+        elbowWidth: 30,
+        titleCapRadius: "0px",
+        accentBand: "primary",
+        showElbowBar: true,
+      },
+    },
+  },
+};
+
 export const SharedPresetThemeIds = [...SHARED_PRESET_IDS];
 /**
  * All preset themes
@@ -2886,7 +3311,9 @@ export const PresetThemes = {
   ArtNouveau: ArtNouveauTheme,
   ArtDeco: ArtDecoTheme,
   LcarsTng: LcarsTngTheme,
+  LcarsBlue: LcarsBlueTheme,
   MetroCyan: MetroCyanTheme,
+  MetroMagenta: MetroMagentaTheme,
   StargateAtlantis: StargateAtlantisTheme,
   StargateSg1: StargateSg1Theme,
   LinkpointGold: LinkpointGoldTheme,

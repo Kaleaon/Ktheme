@@ -1,6 +1,6 @@
 # Ktheme Design System
 
-Ktheme is an **open-source theme engine and design API** for creating, managing, and applying rich application themes. The hallmark of the system is its **metallic effects** language (gold, silver, rose-gold, bronze, copper, platinum, titanium, chrome, cobalt) layered on top of a Material Design 3 color scheme — plus a curated catalog of **34 preset themes** spanning elegant metallic dark themes, an iconic library (LCARS, Frutiger Aero, Windows Phone Metro, Art Deco, Art Nouveau), and product-context themes (Solarpunk Civic, Calm Clinical, Neo-Noir Neon, Aurora Glass Night, Ink Terminal Modern).
+Ktheme is an **open-source theme engine and design API** for creating, managing, and applying rich application themes. The hallmark of the system is its **metallic effects** language (gold, silver, rose-gold, bronze, copper, platinum, titanium, chrome, cobalt) layered on top of a Material Design 3 color scheme — plus a curated catalog of **36 preset themes** spanning elegant metallic dark themes, an iconic library (LCARS, Frutiger Aero, Windows Phone Metro, Art Deco, Art Nouveau), and product-context themes (Solarpunk Civic, Calm Clinical, Neo-Noir Neon, Aurora Glass Night, Ink Terminal Modern).
 
 Ktheme is **not a single product UI** — it's a _theming substrate_ that other apps consume. Themes ship as portable JSON, get exported to CSS variables / Tailwind / Compose / SwiftUI / Flutter, and adapt apps' layout, icon, and component shape — not just their colors.
 
@@ -12,15 +12,15 @@ Ktheme is **not a single product UI** — it's a _theming substrate_ that other 
 
 - **Repository:** [Kaleaon/Ktheme](https://github.com/Kaleaon/Ktheme) — `main` branch
 <!-- GENERATED_PRESET_SUMMARY_START -->
-- 📱 **34 Preset Themes** - Generated from the shared preset registry (34 stable).
+- 📱 **36 Preset Themes** - Generated from the shared preset registry (36 stable).
 <!-- GENERATED_PRESET_SUMMARY_END -->
 - **Inspiration / sibling project:** [Kaleaon/CleverFerret](https://github.com/Kaleaon/CleverFerret) (the metallic theming language originated here)
 - **Engine entry:** `src/index.ts`, `src/core/ThemeEngine.ts`
-- **Preset catalog:** `src/themes/presets.ts`, `themes/examples/*.json` (34 JSON files)
+- **Preset catalog:** `src/themes/presets.ts`, `themes/examples/*.json` (36 JSON files)
 
 <!-- GENERATED_PRESET_LIST_START -->
 
-Ktheme includes **34 preset themes** defined in the shared catalog:
+Ktheme includes **36 preset themes** defined in the shared catalog:
 
 1. **Navy Gold** (navy-gold) — Category: cleverferret core; Status: stable
 2. **Emerald Silver** (emerald-silver) — Category: cleverferret core; Status: stable
@@ -47,15 +47,17 @@ Ktheme includes **34 preset themes** defined in the shared catalog:
 23. **Art Nouveau** (art-nouveau) — Category: official iconic; Status: stable
 24. **Art Deco** (art-deco) — Category: official iconic; Status: stable
 25. **LCARS — TNG** (lcars-tng) — Category: official iconic; Status: stable
-26. **Metro Cyan** (metro-cyan) — Category: official iconic; Status: stable
-27. **Stargate Atlantis** (stargate-atlantis) — Category: official iconic; Status: stable
-28. **Stargate SG-1** (stargate-sg1) — Category: official iconic; Status: stable
-29. **Linkpoint Gold** (linkpoint-gold) — Category: linkpoint core; Status: stable
-30. **Linkpoint Cobalt** (linkpoint-cobalt) — Category: linkpoint core; Status: stable
-31. **Material Design 3** (material-design) — Category: platform baseline; Status: stable
-32. **Material Design 3 Dark** (material-design-dark) — Category: platform baseline; Status: stable
-33. **Liquid Glass** (liquid-glass) — Category: platform baseline; Status: stable
-34. **Liquid Glass Dark** (liquid-glass-dark) — Category: platform baseline; Status: stable
+26. **LCARS Okuda Blue** (lcars-blue) — Category: official iconic; Status: stable
+27. **Metro Cyan** (metro-cyan) — Category: official iconic; Status: stable
+28. **Metro Magenta** (metro-magenta) — Category: official iconic; Status: stable
+29. **Stargate Atlantis** (stargate-atlantis) — Category: official iconic; Status: stable
+30. **Stargate SG-1** (stargate-sg1) — Category: official iconic; Status: stable
+31. **Linkpoint Gold** (linkpoint-gold) — Category: linkpoint core; Status: stable
+32. **Linkpoint Cobalt** (linkpoint-cobalt) — Category: linkpoint core; Status: stable
+33. **Material Design 3** (material-design) — Category: platform baseline; Status: stable
+34. **Material Design 3 Dark** (material-design-dark) — Category: platform baseline; Status: stable
+35. **Liquid Glass** (liquid-glass) — Category: platform baseline; Status: stable
+36. **Liquid Glass Dark** (liquid-glass-dark) — Category: platform baseline; Status: stable
 <!-- GENERATED_PRESET_LIST_END -->
 
 - **Effects:** `src/effects/metallic.ts`, `src/effects/advanced.ts`
@@ -66,7 +68,7 @@ Ktheme includes **34 preset themes** defined in the shared catalog:
 ## Index
 
 - `colors_and_type.css` — semantic CSS variables for the Ktheme MD3 token system, plus Theme Creator's app shell tokens, plus active-theme defaults.
-- `themes/examples/*.json` — full preset catalog (34 themes), copied verbatim from the repo.
+- `themes/examples/*.json` — full preset catalog (36 themes), copied verbatim from the repo.
 - `themes/examples/iconic-previews.html` — original iconic-themes preview gallery.
 - `assets/` — logos and brand marks for the design system.
 - `preview/` — registered cards visible in the Design System tab.
@@ -171,12 +173,12 @@ Ktheme has no committed logo asset in the repo. The README header uses an emoji 
 ## Preset Catalog
 
 <!-- GENERATED_PRESET_SUMMARY_START -->
-- 📱 **34 Preset Themes** - Generated from the shared preset registry (34 stable).
+- 📱 **36 Preset Themes** - Generated from the shared preset registry (36 stable).
 <!-- GENERATED_PRESET_SUMMARY_END -->
 
 <!-- GENERATED_PRESET_LIST_START -->
 
-Ktheme includes **34 preset themes** defined in the shared catalog:
+Ktheme includes **36 preset themes** defined in the shared catalog:
 
 1. **Navy Gold** (navy-gold) — Category: cleverferret core; Status: stable
 2. **Emerald Silver** (emerald-silver) — Category: cleverferret core; Status: stable
@@ -203,13 +205,15 @@ Ktheme includes **34 preset themes** defined in the shared catalog:
 23. **Art Nouveau** (art-nouveau) — Category: official iconic; Status: stable
 24. **Art Deco** (art-deco) — Category: official iconic; Status: stable
 25. **LCARS — TNG** (lcars-tng) — Category: official iconic; Status: stable
-26. **Metro Cyan** (metro-cyan) — Category: official iconic; Status: stable
-27. **Stargate Atlantis** (stargate-atlantis) — Category: official iconic; Status: stable
-28. **Stargate SG-1** (stargate-sg1) — Category: official iconic; Status: stable
-29. **Linkpoint Gold** (linkpoint-gold) — Category: linkpoint core; Status: stable
-30. **Linkpoint Cobalt** (linkpoint-cobalt) — Category: linkpoint core; Status: stable
-31. **Material Design 3** (material-design) — Category: platform baseline; Status: stable
-32. **Material Design 3 Dark** (material-design-dark) — Category: platform baseline; Status: stable
-33. **Liquid Glass** (liquid-glass) — Category: platform baseline; Status: stable
-34. **Liquid Glass Dark** (liquid-glass-dark) — Category: platform baseline; Status: stable
+26. **LCARS Okuda Blue** (lcars-blue) — Category: official iconic; Status: stable
+27. **Metro Cyan** (metro-cyan) — Category: official iconic; Status: stable
+28. **Metro Magenta** (metro-magenta) — Category: official iconic; Status: stable
+29. **Stargate Atlantis** (stargate-atlantis) — Category: official iconic; Status: stable
+30. **Stargate SG-1** (stargate-sg1) — Category: official iconic; Status: stable
+31. **Linkpoint Gold** (linkpoint-gold) — Category: linkpoint core; Status: stable
+32. **Linkpoint Cobalt** (linkpoint-cobalt) — Category: linkpoint core; Status: stable
+33. **Material Design 3** (material-design) — Category: platform baseline; Status: stable
+34. **Material Design 3 Dark** (material-design-dark) — Category: platform baseline; Status: stable
+35. **Liquid Glass** (liquid-glass) — Category: platform baseline; Status: stable
+36. **Liquid Glass Dark** (liquid-glass-dark) — Category: platform baseline; Status: stable
 <!-- GENERATED_PRESET_LIST_END -->

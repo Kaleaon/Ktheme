@@ -62,7 +62,7 @@ export const PALETTES = {
   },
   "lcars_blue": {
     "name": "LCARS Okuda Blue",
-    "note": "lcars, Okuda ice blue + pale purple + gold on dark aubergine",
+    "note": "lcars-blue, Okuda ice blue + pale purple + gold on dark aubergine (queue K18)",
     "light": false,
     "c": {
       "bg": "#0C0814",
@@ -72,7 +72,7 @@ export const PALETTES = {
       "ink2": "#C5B5E6",
       "pri": "#5599FF",
       "onpri": "#0C0814",
-      "priC": "#3366CC",
+      "priC": "#3164CA",
       "onpriC": "#F0E6FF",
       "sec": "#CC99FF",
       "onsec": "#0C0814",
@@ -182,7 +182,7 @@ export const PALETTES = {
   },
   "metro_magenta": {
     "name": "Metro Magenta",
-    "note": "windows-phone-metro, Windows Phone magenta on pitch black",
+    "note": "metro-magenta, Windows Phone magenta on pitch black (queue K18)",
     "light": false,
     "c": {
       "bg": "#000000",
@@ -1439,7 +1439,7 @@ export const PK = {
   ],
   "lcars_blue": [
     "LCARS Okuda Blue",
-    "0C0814 161024 281E3D F0E6FF C5B5E6 5599FF 0C0814 3366CC F0E6FF CC99FF FF9900 3D305C FF4444"
+    "0C0814 161024 281E3D F0E6FF C5B5E6 5599FF 0C0814 3164CA F0E6FF CC99FF FF9900 3D305C FF4444"
   ],
   "lcars_tng": [
     "LCARS — TNG",

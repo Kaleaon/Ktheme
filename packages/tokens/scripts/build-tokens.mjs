@@ -31,9 +31,13 @@ import { exportTypographyVars } from "../../../src/exporters/web/exportTypograph
 // sec2/tertiary (crimson/paper track ink2). warn is PALETTES-only, a warm
 // amber per theme (metro-zune keeps mango #F0A30A — the study's "amber
 // survives only as the semantic warning colour"); sky1/sky2/gnd/gnd2 are
-// PALETTES-only scene gradients with no canonical source. lcars_blue and
-// metro_magenta are mockup-only pending Joe (queue X1) and are NOT
-// canonicalised here. linkpoint-cobalt/gold gained entries in queue K10
+// PALETTES-only scene gradients with no canonical source. Queue K18
+// (2026-11-30, Joe's X1 ruling "mint them") minted lcars_blue and
+// metro_magenta as canonical themes (themes/examples/lcars-blue.json,
+// metro-magenta.json); the mockup-only note that stood here is gone, and
+// lcars_blue primaryContainer moved #3366CC -> #3164CA so its
+// onPrimaryContainer pair clears WCAG AA (4.46:1 -> 4.59:1 — the smallest
+// honest adjustment; the ink #F0E6FF is untouched).
 // (2026-11-28): warn is a vivid amber #F59E0B for both (distinct from
 // cobalt's sky-blue primary and gold's muted metallic-gold primary);
 // cobalt's scene gradient follows its metallic cobalt blues, gold's
@@ -165,7 +169,7 @@ const PALETTES = {
       ink2: "#C5B5E6",
       pri: "#5599FF",
       onpri: "#0C0814",
-      priC: "#3366CC",
+      priC: "#3164CA",
       onpriC: "#F0E6FF",
       sec: "#CC99FF",
       onsec: "#0C0814",
@@ -182,7 +186,7 @@ const PALETTES = {
       gnd: "#181228",
       gnd2: "#0C0814",
     },
-    "lcars, Okuda ice blue + pale purple + gold on dark aubergine",
+    "lcars-blue, Okuda ice blue + pale purple + gold on dark aubergine (queue K18)",
   ),
   lcars_tng: mkPal(
     "LCARS — TNG",
@@ -298,7 +302,7 @@ const PALETTES = {
       gnd: "#1a050d",
       gnd2: "#000000",
     },
-    "windows-phone-metro, Windows Phone magenta on pitch black",
+    "metro-magenta, Windows Phone magenta on pitch black (queue K18)",
   ),
   metro_cyan: mkPal(
     "Metro Cyan",

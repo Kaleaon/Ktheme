@@ -163,8 +163,20 @@ export const SHARED_PRESET_REGISTRY = [
     status: "stable",
   },
   {
+    id: "lcars-blue",
+    name: "LCARS Okuda Blue",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
     id: "metro-cyan",
     name: "Metro Cyan",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
+    id: "metro-magenta",
+    name: "Metro Magenta",
     category: "official-iconic",
     status: "stable",
   },

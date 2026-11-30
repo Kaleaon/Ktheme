@@ -158,6 +158,11 @@ describe("preset themes coverage", () => {
     "updatedAt": "2026-03-30T00:00:00.000Z",
   },
   {
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "id": "lcars-blue",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+  },
+  {
     "createdAt": "2026-04-27T00:00:00.000Z",
     "id": "lcars-tng",
     "updatedAt": "2026-11-28T00:00:00.000Z",
@@ -196,6 +201,11 @@ describe("preset themes coverage", () => {
     "createdAt": "2026-04-27T00:00:00.000Z",
     "id": "metro-cyan",
     "updatedAt": "2026-11-28T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "id": "metro-magenta",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
   },
   {
     "createdAt": "2026-03-30T00:00:00.000Z",
@@ -280,11 +290,12 @@ describe("preset themes coverage", () => {
     }
   });
 
-  it("keeps the 8 K13-generated presets verbatim against their canonical JSON (K16)", () => {
-    // The 8 presets generated from themes/examples/*.json at K13 must carry
-    // the JSON verbatim. K16 closed the type gap that forced the M3 fixed
-    // roles + surfaceTint and the Liquid Glass block to be dropped, so a
-    // preset that silently omits them fails here instead of drifting.
+  it("keeps the 10 generated presets verbatim against their canonical JSON (K16, K18)", () => {
+    // The 8 presets generated from themes/examples/*.json at K13 plus the 2
+    // minted at K18 must carry the JSON verbatim. K16 closed the type gap
+    // that forced the M3 fixed roles + surfaceTint and the Liquid Glass
+    // block to be dropped, so a preset that silently omits them fails here
+    // instead of drifting.
     const generatedIds = [
       "lcars-tng",
       "metro-cyan",
@@ -294,6 +305,8 @@ describe("preset themes coverage", () => {
       "material-design-dark",
       "liquid-glass",
       "liquid-glass-dark",
+      "lcars-blue",
+      "metro-magenta",
     ];
     const examplesDir = path.resolve(__dirname, "../../themes/examples");
     for (const id of generatedIds) {

@@ -11,6 +11,7 @@ firestorm.json
 forest-copper.json
 frutiger-aero.json
 ink-terminal-modern.json
+lcars-blue.json
 lcars-tng.json
 lcars.json
 linkpoint-cobalt.json
@@ -21,6 +22,7 @@ liquid-glass.json
 material-design-dark.json
 material-design.json
 metro-cyan.json
+metro-magenta.json
 metro-zune.json
 midnight-amber.json
 navy-gold.json

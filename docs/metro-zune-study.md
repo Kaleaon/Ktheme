@@ -203,8 +203,8 @@ Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
   The Metro preview panels lost their rounded tinted cards and navy
   field — audit finding #7 closed.
 - `DESIGN_LANGUAGE.md` §3.1 updated: Zune minting is settled and
-  recorded; `lcars_blue` and `metro_magenta` remain mockup-only and
-  open for Joe.
+  recorded; `lcars_blue` and `metro_magenta` are now canonical themes
+  (minted at queue K18, 2026-11-30, on Joe's X1 ruling).
 
 ## Open items
 
