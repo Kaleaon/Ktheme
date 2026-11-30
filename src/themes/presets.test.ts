@@ -1,4 +1,6 @@
 import { ThemeEngine } from "../core/ThemeEngine";
+import * as fs from "fs";
+import * as path from "path";
 import {
   AuroraGlassNightTheme,
   CalmClinicalTheme,
@@ -155,6 +157,11 @@ describe("preset themes coverage", () => {
     "updatedAt": "2026-03-30T00:00:00.000Z",
   },
   {
+    "createdAt": "2026-04-27T00:00:00.000Z",
+    "id": "lcars-tng",
+    "updatedAt": "2026-11-28T00:00:00.000Z",
+  },
+  {
     "createdAt": "2026-03-30T00:00:00.000Z",
     "id": "linkpoint-cobalt",
     "updatedAt": "2026-03-30T00:00:00.000Z",
@@ -163,6 +170,31 @@ describe("preset themes coverage", () => {
     "createdAt": "2026-03-30T00:00:00.000Z",
     "id": "linkpoint-gold",
     "updatedAt": "2026-03-30T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "id": "liquid-glass",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "id": "liquid-glass-dark",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "id": "material-design",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-11-29T00:00:00.000Z",
+    "id": "material-design-dark",
+    "updatedAt": "2026-11-29T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-04-27T00:00:00.000Z",
+    "id": "metro-cyan",
+    "updatedAt": "2026-11-28T00:00:00.000Z",
   },
   {
     "createdAt": "2026-03-30T00:00:00.000Z",
@@ -220,6 +252,16 @@ describe("preset themes coverage", () => {
     "updatedAt": "2026-03-30T00:00:00.000Z",
   },
   {
+    "createdAt": "2026-04-27T00:00:00.000Z",
+    "id": "stargate-atlantis",
+    "updatedAt": "2026-11-25T00:00:00.000Z",
+  },
+  {
+    "createdAt": "2026-04-27T00:00:00.000Z",
+    "id": "stargate-sg1",
+    "updatedAt": "2026-11-25T00:00:00.000Z",
+  },
+  {
     "createdAt": "2026-03-30T00:00:00.000Z",
     "id": "windows-phone-metro",
     "updatedAt": "2026-03-30T00:00:00.000Z",
@@ -234,6 +276,33 @@ describe("preset themes coverage", () => {
       const result = engine.validateTheme(theme);
       expect(result.valid).toBe(true);
       expect(result.errors).toEqual([]);
+    }
+  });
+
+  it("covers every canonical theme file in the engine preset registry (K13)", () => {
+    // Every themes/examples/*.json is a canonical theme; the shared registry
+    // (and the README catalog it generates) must list all of them, or the
+    // docs silently drop themes the system actually ships.
+    const examplesDir = path.resolve(__dirname, "../../themes/examples");
+    const engineIds = new Set(
+      Object.values(PresetThemes).map((theme) => theme.metadata.id),
+    );
+    const engine = new ThemeEngine();
+    const files = fs
+      .readdirSync(examplesDir)
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const theme = JSON.parse(
+        fs.readFileSync(path.join(examplesDir, file), "utf8"),
+      ) as { metadata: { id: string; name: string } };
+      expect(engineIds.has(theme.metadata.id)).toBe(true);
+      const preset = Object.values(PresetThemes).find(
+        (t) => t.metadata.id === theme.metadata.id,
+      );
+      expect(preset).toBeDefined();
+      expect(engine.validateTheme(preset!).valid).toBe(true);
     }
   });
 });

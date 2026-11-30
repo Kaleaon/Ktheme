@@ -5,7 +5,8 @@
 export type SharedPresetCategory =
   | "cleverferret-core"
   | "official-iconic"
-  | "linkpoint-core";
+  | "linkpoint-core"
+  | "platform-baseline";
 export type SharedPresetStatus = "stable";
 
 export interface SharedPresetRegistryEntry {
@@ -156,6 +157,30 @@ export const SHARED_PRESET_REGISTRY = [
     status: "stable",
   },
   {
+    id: "lcars-tng",
+    name: "LCARS — TNG",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
+    id: "metro-cyan",
+    name: "Metro Cyan",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
+    id: "stargate-atlantis",
+    name: "Stargate Atlantis",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
+    id: "stargate-sg1",
+    name: "Stargate SG-1",
+    category: "official-iconic",
+    status: "stable",
+  },
+  {
     id: "linkpoint-gold",
     name: "Linkpoint Gold",
     category: "linkpoint-core",
@@ -165,6 +190,30 @@ export const SHARED_PRESET_REGISTRY = [
     id: "linkpoint-cobalt",
     name: "Linkpoint Cobalt",
     category: "linkpoint-core",
+    status: "stable",
+  },
+  {
+    id: "material-design",
+    name: "Material Design 3",
+    category: "platform-baseline",
+    status: "stable",
+  },
+  {
+    id: "material-design-dark",
+    name: "Material Design 3 Dark",
+    category: "platform-baseline",
+    status: "stable",
+  },
+  {
+    id: "liquid-glass",
+    name: "Liquid Glass",
+    category: "platform-baseline",
+    status: "stable",
+  },
+  {
+    id: "liquid-glass-dark",
+    name: "Liquid Glass Dark",
+    category: "platform-baseline",
     status: "stable",
   },
 ] as const satisfies readonly SharedPresetRegistryEntry[];
