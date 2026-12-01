@@ -56,7 +56,7 @@ not part of this draft.
 - **Per-layout font stacks.** Unchanged by this draft: the seven `typography.body` stacks in the
   contract are the shared stacks (Segoe-first for tiles, Roboto for compose, JetBrains Mono for
   terminal, Antonio + Nunito Sans for sweep, Nunito Sans for glass, Jost for rules, Source Serif 4
-  + Jost for press).
+  - Jost for press).
 
 ### Type scale — what is NOT settled
 
@@ -119,7 +119,7 @@ Titles and readouts sit in black space, labels align inside filled segments, and
 in a cap or a black gap. Reserve playback and feedback rows so they never cover content.
 
 Panel grammar (from the TNG panels source study, `docs/lcars-tng-panels-study.md`): the elliptical
-sweep above is the *console frame*; panels inside the content area use 90° elbows, not ellipses.
+sweep above is the _console frame_; panels inside the content area use 90° elbows, not ellipses.
 Panel titles sit left-aligned in a filled top bar, uppercase, followed by a numeric code
 (`frame.titleStyle`); centered labels belong to rail segments only. Horizontal bars end in pill
 caps, tall vertical bars in trapezoid caps (`frame.verticalEnd`). The central subject sits on the

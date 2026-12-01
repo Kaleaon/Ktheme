@@ -76,7 +76,7 @@ From the HIG Materials page (read 2026-11-29):
 - Liquid Glass is a **dynamic material** with no inherent colour: "by
   default, Liquid Glass has no inherent color, and instead takes on
   colors from the content directly behind it" (Color page). A static
-  theme file can only pin the *content-layer* colours and the accent
+  theme file can only pin the _content-layer_ colours and the accent
   roles; the glass itself is rendered, not coloured.
 - **Two variants:** `regular` (default — blurs and adjusts luminosity
   to keep text legible; what most system components use) and `clear`

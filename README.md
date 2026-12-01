@@ -174,6 +174,7 @@ Ktheme has no committed logo asset in the repo. The README header uses an emoji 
 ## Preset Catalog
 
 <!-- GENERATED_PRESET_SUMMARY_START -->
+
 - 📱 **37 Preset Themes** - Generated from the shared preset registry (37 stable).
 <!-- GENERATED_PRESET_SUMMARY_END -->
 

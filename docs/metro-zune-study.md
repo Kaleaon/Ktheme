@@ -19,7 +19,7 @@ marked **proposed**.
 Zune (2006–2009) is not flat tiles. It is a typographic, content-first
 interface: a black (or white) field, one accent at a time, imagery/art
 as the only colour beyond the accent, and oversized light-weight
-lowercase type that *is* the navigation. Microsoft's stated principles
+lowercase type that _is_ the navigation. Microsoft's stated principles
 for the language: clean/light/open/fast ("fierce reduction"),
 alive in motion, celebrate typography, content not chrome,
 authentically digital (no gloss, shadows, or skeuomorphism).
@@ -51,7 +51,7 @@ The two patterns are different and must not be conflated:
 
 - **Panorama** has ONE huge app title for the whole app (it identifies
   the app, not the section), smaller section titles under it, and
-  parallax: Microsoft's rule is that the title moves *slower* than the
+  parallax: Microsoft's rule is that the title moves _slower_ than the
   content and slower than the background art. Panorama is a
   magazine-style hub for exploring, portrait only, never nested with
   Pivot.
@@ -173,20 +173,20 @@ Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
 
 ## Audit of Metro/Tiles against the study (2026-11-28)
 
-| # | Finding | Severity |
-|---|---------|----------|
-| 1 | Tiles body font was "Open Sans" — Zune/Metro type is Segoe light | High |
-| 2 | `windows-phone-metro` had shadows enabled (elevation 3) — Zune has no shadows | High |
-| 3 | `metro-cyan` field was navy `#001A33` — fields are black or white | Medium |
-| 4 | No contract for oversized cropped display type, edge bleed, or the sliding header | High |
-| 5 | Tile-grid gap inconsistent (14 in metro-cyan vs 2px list gap in design-repo tiles.js — different surfaces, but the theme value was the outlier) | Low |
-| 6 | `metro_zune` existed only as a mockup palette sharing id `windows-phone-metro`, with THREE accent-family colours (orange + amber + bright orange) — violates the one-accent rule | High |
-| 7 | Mockup `metro` sample in Ktheme previews boxes content in rounded tinted cards — chrome Zune forbids | Medium (renderer debt, as with LCARS) |
+| #   | Finding                                                                                                                                                                          | Severity                              |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 1   | Tiles body font was "Open Sans" — Zune/Metro type is Segoe light                                                                                                                 | High                                  |
+| 2   | `windows-phone-metro` had shadows enabled (elevation 3) — Zune has no shadows                                                                                                    | High                                  |
+| 3   | `metro-cyan` field was navy `#001A33` — fields are black or white                                                                                                                | Medium                                |
+| 4   | No contract for oversized cropped display type, edge bleed, or the sliding header                                                                                                | High                                  |
+| 5   | Tile-grid gap inconsistent (14 in metro-cyan vs 2px list gap in design-repo tiles.js — different surfaces, but the theme value was the outlier)                                  | Low                                   |
+| 6   | `metro_zune` existed only as a mockup palette sharing id `windows-phone-metro`, with THREE accent-family colours (orange + amber + bright orange) — violates the one-accent rule | High                                  |
+| 7   | Mockup `metro` sample in Ktheme previews boxes content in rounded tinted cards — chrome Zune forbids                                                                             | Medium (renderer debt, as with LCARS) |
 
 ## Corrections applied 2026-11-28
 
 - `layouts.v1.json` tiles: body font is now `"'Segoe UI', 'Open Sans',
-  sans-serif"`; new `pivot` contract object (pattern, labels,
+sans-serif"`; new `pivot` contract object (pattern, labels,
   colour-only selected state, peek, 1:1 drag, no parallax, proposed
   settle, tap-to-jump, cyclical wrap, max 5 sections, forbidden
   controls) plus three acceptance items (lowercase label-controls,

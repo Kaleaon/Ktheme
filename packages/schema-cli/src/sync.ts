@@ -1,5 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
+import { isDeepStrictEqual } from "util";
 import { migrateTheme, SCHEMA_VERSION } from "../../../src/core/migrations";
 import { ThemeEngine } from "../../../src/core/ThemeEngine";
 
@@ -153,8 +154,7 @@ export function syncSchemas(options?: SyncOptions): SyncResult {
       const initialVersion = (json.schemaVersion as number) ?? 0;
       const migrated = migrateTheme(json, initialVersion, SCHEMA_VERSION);
       const needsMigration =
-        initialVersion !== SCHEMA_VERSION ||
-        JSON.stringify(json) !== JSON.stringify(migrated);
+        initialVersion !== SCHEMA_VERSION || !isDeepStrictEqual(json, migrated);
 
       if (needsMigration) {
         migratedCount += 1;

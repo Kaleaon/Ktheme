@@ -134,7 +134,7 @@ export const DEFAULT_THEMES: Record<string, KthemeTokens> = {
     surfaceVariant: "#3D1F5C",
     background: "#000000",
     onBackground: "#F3E9FF",
-    outline: "#795A89",
+    outline: "#A08AB8",
     error: "#FF0000",
     warning: "#FFC46B",
     success: "#FF9900",

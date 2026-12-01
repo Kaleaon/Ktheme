@@ -1,7 +1,15 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "units", "scope", "common", "typeScale", "motion", "layouts"],
+  "required": [
+    "version",
+    "units",
+    "scope",
+    "common",
+    "typeScale",
+    "motion",
+    "layouts"
+  ],
   "properties": {
     "version": {
       "const": 1
@@ -888,7 +896,16 @@
             "pivot": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["pattern", "labels", "selectedState", "drag", "tap", "swipe", "wrap", "maxSections"],
+              "required": [
+                "pattern",
+                "labels",
+                "selectedState",
+                "drag",
+                "tap",
+                "swipe",
+                "wrap",
+                "maxSections"
+              ],
               "properties": {
                 "pattern": { "type": "string", "minLength": 1 },
                 "appTitle": { "type": "string", "minLength": 1 },

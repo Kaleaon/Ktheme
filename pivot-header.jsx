@@ -95,25 +95,55 @@ const PIVOT_MAX_SECTIONS = 5; // tiles.pivot.maxSections
 // peeking instead of the row collapsing into a tab bar.
 const PIVOT_SIZES = {
   full: {
-    padTop: 26, padBottom: 22, padLeft: 24,
-    appTitle: 20, appTitleGap: 12,
-    header: 44, headerGap: 30, headerPadBottom: 6,
-    lede: 20, ledeGap: 16, row: 21, rowGap: 8, meta: 20,
-    dragThreshold: 60, stepNav: true,
+    padTop: 26,
+    padBottom: 22,
+    padLeft: 24,
+    appTitle: 20,
+    appTitleGap: 12,
+    header: 44,
+    headerGap: 30,
+    headerPadBottom: 6,
+    lede: 20,
+    ledeGap: 16,
+    row: 21,
+    rowGap: 8,
+    meta: 20,
+    dragThreshold: 60,
+    stepNav: true,
   },
   compact: {
-    padTop: 12, padBottom: 10, padLeft: 12,
-    appTitle: 10, appTitleGap: 6,
-    header: 30, headerGap: 20, headerPadBottom: 4,
-    lede: 11, ledeGap: 8, row: 13, rowGap: 4, meta: 11,
-    dragThreshold: 40, stepNav: false,
+    padTop: 12,
+    padBottom: 10,
+    padLeft: 12,
+    appTitle: 10,
+    appTitleGap: 6,
+    header: 30,
+    headerGap: 20,
+    headerPadBottom: 4,
+    lede: 11,
+    ledeGap: 8,
+    row: 13,
+    rowGap: 4,
+    meta: 11,
+    dragThreshold: 40,
+    stepNav: false,
   },
   mini: {
-    padTop: 8, padBottom: 8, padLeft: 6,
-    appTitle: 7, appTitleGap: 4,
-    header: 13, headerGap: 9, headerPadBottom: 2,
-    lede: 8, ledeGap: 6, row: 8, rowGap: 3, meta: 7,
-    dragThreshold: 24, stepNav: false,
+    padTop: 8,
+    padBottom: 8,
+    padLeft: 6,
+    appTitle: 7,
+    appTitleGap: 4,
+    header: 13,
+    headerGap: 9,
+    headerPadBottom: 2,
+    lede: 8,
+    ledeGap: 6,
+    row: 8,
+    rowGap: 3,
+    meta: 7,
+    dragThreshold: 24,
+    stepNav: false,
   },
 };
 
@@ -152,7 +182,9 @@ function PivotHeader({
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const measure = React.useCallback(() => {
-    offsetsRef.current = labelRefs.current.map((el) => (el ? el.offsetLeft : 0));
+    offsetsRef.current = labelRefs.current.map((el) =>
+      el ? el.offsetLeft : 0,
+    );
   }, []);
 
   React.useLayoutEffect(() => {
@@ -170,7 +202,7 @@ function PivotHeader({
     () => () => {
       if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
     },
-    []
+    [],
   );
 
   const headerX = -(offsetsRef.current[pos] || 0);
@@ -202,10 +234,7 @@ function PivotHeader({
     setSettling(true);
     setDragDx(0);
     markSelected(target);
-    settleTimerRef.current = window.setTimeout(
-      normalise,
-      PIVOT_SETTLE_MS + 20
-    );
+    settleTimerRef.current = window.setTimeout(normalise, PIVOT_SETTLE_MS + 20);
   };
 
   const step = (dir) => settleTo(posRef.current + dir); // adjacent only, wraps
@@ -263,7 +292,7 @@ function PivotHeader({
   // Three copies of the label row (prev / current / next set) so the
   // cyclical wrap animates instead of jumping — same technique as the sample.
   const copies = [0, 1, 2];
-  const fontStack = "\"Segoe UI\", \"Segoe WP\", -apple-system, Arial, sans-serif";
+  const fontStack = '"Segoe UI", "Segoe WP", -apple-system, Arial, sans-serif';
 
   return (
     <div
@@ -358,7 +387,7 @@ function PivotHeader({
                   {sec.id}
                 </button>
               );
-            })
+            }),
           )}
         </div>
         <div
@@ -425,12 +454,19 @@ function PivotHeader({
                   </ul>
                 </section>
               );
-            })
+            }),
           )}
         </div>
       </div>
       {s.stepNav && (
-        <div style={{ display: "flex", gap: 34, marginTop: 20, paddingRight: s.padLeft }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 34,
+            marginTop: 20,
+            paddingRight: s.padLeft,
+          }}
+        >
           <button
             type="button"
             onClick={() => step(-1)}
