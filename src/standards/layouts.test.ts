@@ -1,4 +1,6 @@
 import Ajv2020 from "ajv/dist/2020";
+import fs from "fs";
+import path from "path";
 import schema from "./layouts.schema.json";
 import materialDesign from "../../themes/examples/material-design.json";
 import liquidGlass from "../../themes/examples/liquid-glass.json";
@@ -139,5 +141,38 @@ describe("Universal layout standards v1", () => {
     expect(motion.tokens.reflow).toContain("PROPOSED");
     expect(motion.tokens.reducedMotion).toContain("respect-system");
     expect(motion.rules.length).toBeGreaterThan(0);
+  });
+  it("pins the K21 renderer adoption: pivot settle literals follow motion.tokens.settle", () => {
+    const { motion } = LAYOUT_STANDARDS;
+    const settleMs = Number(motion.tokens.settle.match(/(\d+)\s*ms/)![1]);
+    const settleEase = motion.tokens.settle.match(/cubic-bezier\([^)]+\)/)![0];
+    // pivot-header.jsx: the React component wires the token — same value,
+    // not a re-time — and cites it as the source.
+    const pivot = fs.readFileSync(
+      path.join(__dirname, "../../pivot-header.jsx"),
+      "utf8",
+    );
+    expect(Number(pivot.match(/PIVOT_SETTLE_MS\s*=\s*(\d+)/)![1])).toBe(
+      settleMs,
+    );
+    expect(pivot.match(/PIVOT_SETTLE_EASE\s*=\s*"([^"]+)"/)![1]).toBe(
+      settleEase,
+    );
+    expect(pivot).toContain("motion.tokens.settle");
+    // themes/examples/iconic-previews.html: the vanilla port keeps the same
+    // transition and the same settle + 20 ms normalise slack.
+    const vanilla = fs.readFileSync(
+      path.join(__dirname, "../../themes/examples/iconic-previews.html"),
+      "utf8",
+    );
+    const anim = vanilla.match(
+      /\.pv-anim\s*\{\s*transition:\s*transform\s*(\d+)ms\s*(cubic-bezier\([^)]+\))/,
+    )!;
+    expect(Number(anim[1])).toBe(settleMs);
+    expect(anim[2]).toBe(settleEase);
+    expect(
+      Number(vanilla.match(/setTimeout\(normalise,\s*(\d+)\)/)![1]),
+    ).toBe(settleMs + 20);
+    expect(vanilla).toContain("motion.tokens.settle");
   });
 });

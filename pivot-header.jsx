@@ -11,7 +11,10 @@
 //   - header row and content translate as one strip, 1:1, no parallax
 //   - tap jumps directly to the tapped section; drag / arrow keys step one
 //   - cyclical wrap (last wraps to first); settle 280 ms ease-out
-//     cubic-bezier(0.1, 0.9, 0.2, 1); no bounce, no fade, no size animation
+//     cubic-bezier(0.1, 0.9, 0.2, 1) — motion.tokens.settle in
+//     src/standards/layouts.v1.json (K21: this file's literals are pinned
+//     to the contract by test, not re-timed); no bounce, no fade,
+//     no size animation
 //   - at most 5 sections; no horizontal-pan controls inside a section
 //
 // Loaded by Ktheme.html before preview-surface.jsx / ds-docs.jsx, which both
@@ -74,6 +77,9 @@ const PIVOT_SECTIONS = [
   },
 ];
 
+// Settle is motion.tokens.settle in src/standards/layouts.v1.json —
+// 280 ms ease-out, ~200 ms on a fast flick. Keep these literals equal
+// to the contract; src/standards/layouts.test.ts pins them (K21).
 const PIVOT_SETTLE_MS = 280;
 const PIVOT_SETTLE_EASE = "cubic-bezier(0.1, 0.9, 0.2, 1)";
 const PIVOT_MAX_SECTIONS = 5; // tiles.pivot.maxSections

@@ -64,22 +64,36 @@ not part of this draft.
   20-unit floor. That is not a contradiction the draft resolves by fiat: the small rung is a
   theme-scale rung for body and display text from each theme's published source, and it does not
   satisfy the metadata floor. A renderer must not render metadata or labels from the small rung.
-  Whether any renderer currently does is an adoption-follow-up audit.
-- **Preview hardcodes.** `preview-surface.jsx` hardcodes 10–13 px label sizes — below the floor at
-  1:1 scale. Whether the preview's scale exempts them is adoption-follow-up scope; the draft does
-  not claim the previews comply.
-- **LCARS three-tier display scale.** The downstream spec's §4.3 records the sweep precedent
-  (Antonio 24–36 px titles, telemetry strip, micro status codes). It is a sweep-layout precedent,
-  not a shared rung, and its micro codes carry no published size there — whether they clear the
-  floor is adoption-follow-up scope.
+  K21 audit (`~/workspace/ktheme-improvement/k21-audit.py`): no renderer reads the small rung —
+  only the exporters emit it as a token — so this holds in code, not just in the rule.
+
+### Type scale — settled by the K21 adoption audit (2026-11-30)
+
+- **Preview hardcodes: scale does NOT exempt them.** `preview-surface.jsx` renders at 1:1 device
+  width (375 px mobile / 768 px tablet / 100% desktop), so its hardcoded 10–13 px labels sit
+  below the floor as pre-floor sample content — a documented showcase gap, not layout typography.
+  Re-laying the four sample surfaces out at ≥ 20 px metadata is queued as K22.
+- **Scaled miniatures are exempt.** Pivot `compact`/`mini` sizes and the `ds-docs.jsx` slot samples
+  render type proportional to a shrunken surface (mini header 13 px in a 110 px slot is the 44 px
+  full header scaled down); they are thumbnails, not readable surfaces.
+- **LCARS micro codes: no size minted.** The downstream spec's §4.3 records the sweep precedent
+  (Antonio 24–36 px titles, telemetry strip, micro status codes) and publishes no size for the
+  micro codes, so none is minted. They are display/readout text in the sweep grammar, not
+  metadata, and the floor does not govern them; the ≥ 85% opacity rule stands.
+- **Full-size pivot chrome below the floor.** The `full` size's app title (13), lede (17) and meta
+  (16) come from the `zune-pivot` reference sample, not a theme rung; the size is the default but
+  is used by no shipped surface (preview uses `compact`, docs use `mini`). Re-laying it out would
+  change the reference geometry — K22 scope, a design call.
 
 ### Motion — what is settled
 
 - **Settle: 280 ms ease-out `cubic-bezier(0.1, 0.9, 0.2, 1)`, ~200 ms on a fast flick.** The one
   settled token. It was proposed as 250–300 ms in `tiles.pivot.settle` (the WP7 Guide v2.0
   publishes no settle duration or easing — built-in transitions are system-reserved, p. 64) and the
-  renderer already implements exactly 280 ms (`pivot-header.jsx`, `PIVOT_SETTLE_MS`). No bounce or
-  fade on settle.
+  renderer already implements exactly 280 ms (`pivot-header.jsx`, `PIVOT_SETTLE_MS`). K21 wired it:
+  both the React component and the vanilla port in `themes/examples/iconic-previews.html` cite
+  `motion.tokens.settle`, and `src/standards/layouts.test.ts` pins their literals to the contract.
+  No bounce or fade on settle.
 - **Profiles: `STANDARD` / `EXPRESSIVE`.** The two motion profiles named per layout variation in
   the downstream `layout-variations.json`.
 - **Reduced motion: respect-system.** The system reduced-motion setting disables or shortens motion
@@ -89,7 +103,11 @@ not part of this draft.
 
 - **Press: 80–150 ms ease.** The range observed in code — `styles.css` 0.15 s card/button and
   0.1 s button transform, `preview-surface.jsx` 0.08 s transform — not a value any source publishes.
-- **Reflow: 200 ms.** From `preview-surface.jsx` width/margin/padding 0.2 s. Likewise proposed.
+  K21 audit verified every cited value exists in the code (`design-canvas.jsx` adds 0.12 s hover /
+  0.15 s card; its 0.18 s slot transition is a drag settle, not a press). Still proposed: the
+  range spans several elements, so no single settled value is minted here — settling it is K23.
+- **Reflow: 200 ms.** From `preview-surface.jsx` width/margin/padding 0.2 s. Likewise proposed;
+  settling it is K23.
 - **Screen transitions: do not mint.** Built-in screen transitions are system-reserved (WP7 Guide
   v2.0, p. 64); the standard defines no screen-transition duration token.
 
