@@ -55,8 +55,8 @@ not part of this draft.
   contract restates the floor as `typeScale.floor` and the suite pins every layout at or above it.
 - **Per-layout font stacks.** Unchanged by this draft: the seven `typography.body` stacks in the
   contract are the shared stacks (Segoe-first for tiles, Roboto for compose, JetBrains Mono for
-  terminal, Antonio + Nunito Sans for sweep, Nunito Sans for glass, Jost for rules, Source Serif 4
-  - Jost for press).
+  terminal, Antonio + Nunito Sans for sweep, Nunito Sans for glass, Jost for rules, Source Serif 4 +
+  Jost for press).
 
 ### Type scale — what is NOT settled
 
@@ -64,22 +64,42 @@ not part of this draft.
   20-unit floor. That is not a contradiction the draft resolves by fiat: the small rung is a
   theme-scale rung for body and display text from each theme's published source, and it does not
   satisfy the metadata floor. A renderer must not render metadata or labels from the small rung.
-  Whether any renderer currently does is an adoption-follow-up audit.
-- **Preview hardcodes.** `preview-surface.jsx` hardcodes 10–13 px label sizes — below the floor at
-  1:1 scale. Whether the preview's scale exempts them is adoption-follow-up scope; the draft does
-  not claim the previews comply.
-- **LCARS three-tier display scale.** The downstream spec's §4.3 records the sweep precedent
-  (Antonio 24–36 px titles, telemetry strip, micro status codes). It is a sweep-layout precedent,
-  not a shared rung, and its micro codes carry no published size there — whether they clear the
-  floor is adoption-follow-up scope.
+  K21 audit (`~/workspace/ktheme-improvement/k21-audit.py`): no renderer reads the small rung —
+  only the exporters emit it as a token — so this holds in code, not just in the rule.
+
+### Type scale — settled by the K21 adoption audit (2026-11-30)
+
+- **Preview hardcodes: scale does NOT exempt them — settled by the K22 re-layout (2026-11-30).** `preview-surface.jsx` renders at 1:1 device width (375 px mobile / 768 px tablet / 100% desktop), so its labels sit below the floor only if they are body/display text. The four sample surfaces and the `iconic-previews.html` vanilla port chrome were re-laid out at ≥ 20 px metadata (eyebrows, section titles, table headers, KPI labels, nav lists, mail times, button/chip/pill labels, panel headlines); body/display text (table cells, mail from/subject, input text, panel body copy) stays at its theme rung, LCARS micro codes stay 9 px display text, scaled miniatures stay exempt. Audit: `~/workspace/ktheme-improvement/k22-audit.py`, 0 failures.
+- **Scaled miniatures are exempt.** Pivot `compact`/`mini` sizes and the `ds-docs.jsx` slot samples
+  render type proportional to a shrunken surface (mini header 13 px in a 110 px slot is the 44 px
+  full header scaled down); they are thumbnails, not readable surfaces.
+- **LCARS micro codes: no size minted.** The downstream spec's §4.3 records the sweep precedent
+  (Antonio 24–36 px titles, telemetry strip, micro status codes) and publishes no size for the
+  micro codes, so none is minted. They are display/readout text in the sweep grammar, not
+  metadata, and the floor does not govern them; the ≥ 85% opacity rule stands.
+- **Full-size pivot chrome: settled at the floor by K22 (2026-11-30).** The `full` size's app title, lede and meta now render at 20 px in `pivot-header.jsx` and the `iconic-previews.html` vanilla port (step nav likewise; header row 44 px and row text 21 px already cleared the floor). The `zune-pivot.html` sample keeps the original 13/17/16 values as the historical Zune record — the renderer diverges from the sample by design, recorded in the contract's `typeScale.rules`.
 
 ### Motion — what is settled
 
 - **Settle: 280 ms ease-out `cubic-bezier(0.1, 0.9, 0.2, 1)`, ~200 ms on a fast flick.** The one
   settled token. It was proposed as 250–300 ms in `tiles.pivot.settle` (the WP7 Guide v2.0
   publishes no settle duration or easing — built-in transitions are system-reserved, p. 64) and the
-  renderer already implements exactly 280 ms (`pivot-header.jsx`, `PIVOT_SETTLE_MS`). No bounce or
-  fade on settle.
+  renderer already implements exactly 280 ms (`pivot-header.jsx`, `PIVOT_SETTLE_MS`). K21 wired it:
+  both the React component and the vanilla port in `themes/examples/iconic-previews.html` cite
+  `motion.tokens.settle`, and `src/standards/layouts.test.ts` pins their literals to the contract.
+  No bounce or fade on settle.
+- **Press: 80–150 ms ease — settled by K23 (2026-11-30) as a range, not a single value.** The
+  range is the token: the four durations in code (80 ms `preview-surface.jsx` button transform,
+  100 ms `styles.css` button transform, 120 ms `design-canvas.jsx` hover, 150 ms card/button)
+  are all legitimate per-control feedback, no single value is the consensus, and no published
+  source gives one — so every duration in the range is in-token. Wired the K21 way: `styles.css`
+  (plus its byte-identical twin `colors_and_type.css`), `preview-surface.jsx` and
+  `design-canvas.jsx` cite `motion.tokens.press` at their transitions, and
+  `src/standards/layouts.test.ts` pins every press duration inside the range. The 0.18 s
+  `design-canvas.jsx` slot transition is a drag settle, not a press.
+- **Reflow: 200 ms ease — settled by K23 (2026-11-30) as a single value.** The one observed
+  reflow duration (`preview-surface.jsx` width/margin/padding 0.2 s), wired with a
+  `motion.tokens.reflow` citation and pinned by the same test.
 - **Profiles: `STANDARD` / `EXPRESSIVE`.** The two motion profiles named per layout variation in
   the downstream `layout-variations.json`.
 - **Reduced motion: respect-system.** The system reduced-motion setting disables or shortens motion
@@ -87,9 +107,6 @@ not part of this draft.
 
 ### Motion — what is proposed, not settled
 
-- **Press: 80–150 ms ease.** The range observed in code — `styles.css` 0.15 s card/button and
-  0.1 s button transform, `preview-surface.jsx` 0.08 s transform — not a value any source publishes.
-- **Reflow: 200 ms.** From `preview-surface.jsx` width/margin/padding 0.2 s. Likewise proposed.
 - **Screen transitions: do not mint.** Built-in screen transitions are system-reserved (WP7 Guide
   v2.0, p. 64); the standard defines no screen-transition duration token.
 

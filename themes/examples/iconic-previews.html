@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KTheme Iconic Theme Preview</title>
     <style>
+      /* K22: border-box, as in the zune-pivot reference sample and
+         Ktheme.html — the pivot panels are flex-basis 100% with a
+         padding-right, so content-box makes each panel wider than the
+         viewport and the content strip drifts a padLeft per panel. */
+      * {
+        box-sizing: border-box;
+      }
       :root {
         color-scheme: dark;
       }
@@ -30,7 +37,7 @@
       }
       .panel h2 {
         margin: 0;
-        font-size: 1rem;
+        font-size: 1.25rem;
         letter-spacing: 0.04em;
         padding: 12px 14px;
         text-transform: uppercase;
@@ -94,6 +101,7 @@
         /* Square rail segment, per the open-field sample: rail segments
            carry no radius; only free bar ends get pill caps (.sweep). */
         color: #2b1224;
+        font-size: 20px;
         font-weight: 700;
         padding: 14px;
         letter-spacing: 0.16em;
@@ -108,11 +116,22 @@
            border. Readouts sit directly on black, as in the sample. */
         background: #000000;
         padding: 14px;
+        /* K22: the content column must hold its 1fr track — without
+           min-width: 0 the grid item's min-content (the paragraph's
+           unbreakable "hologram/electric-blue") forces the column wider
+           than the track, and the 20 px content title overflows the panel
+           edge instead of wrapping. */
+        min-width: 0;
       }
       .lcars .content p {
         text-transform: uppercase;
         letter-spacing: 0.07em;
         font-size: 0.82rem;
+      }
+      /* K22: the content title names the panel's data, so it renders at
+         the 20-unit floor; the paragraph under it is body copy and stays. */
+      .lcars .content strong {
+        font-size: 20px;
       }
       .lcars.picard {
         background: #071325;
@@ -154,12 +173,16 @@
         background: #00aeef;
         color: #00151f;
       }
+      /* K22: the pivot chrome here (app title, lede, rows, meta, step nav)
+         renders at the 20-unit typeScale floor; the header labels (32 px)
+         already clear it. The zune-pivot reference sample keeps the
+         original 13/17/16 chrome values as the historical record. */
       .metro .pv-apptitle {
-        font-size: 12px;
+        font-size: 20px;
         letter-spacing: 0.32em;
         text-transform: uppercase;
         color: #ffffff;
-        margin: 0 0 8px;
+        margin: 0 0 12px;
         font-weight: 400;
       }
       .metro .pv-viewport {
@@ -211,8 +234,8 @@
       }
       .metro .pv-panel .lede {
         color: rgba(255, 255, 255, 0.62);
-        font-size: 14px;
-        margin: 2px 0 10px;
+        font-size: 20px;
+        margin: 2px 0 14px;
         line-height: 1.35;
       }
       .metro .pv-panel ul {
@@ -224,13 +247,13 @@
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        font-size: 16px;
-        padding: 5px 0;
+        font-size: 20px;
+        padding: 6px 0;
         text-transform: lowercase;
       }
       .metro .pv-panel li .meta {
         color: rgba(255, 255, 255, 0.62);
-        font-size: 13px;
+        font-size: 20px;
         padding-left: 16px;
         white-space: nowrap;
       }
@@ -250,7 +273,7 @@
         margin: 0;
         cursor: pointer;
         font: inherit;
-        font-size: 14px;
+        font-size: 20px;
         font-weight: 300;
         text-transform: lowercase;
         color: rgba(255, 255, 255, 0.62);
@@ -263,6 +286,8 @@
         outline: 1px solid rgba(255, 255, 255, 0.62);
         outline-offset: 2px;
       }
+      /* motion.tokens.settle (K21): 280 ms ease-out, pinned to the
+         contract by test in src/standards/layouts.test.ts. */
       .metro .pv-anim {
         transition: transform 280ms cubic-bezier(0.1, 0.9, 0.2, 1);
       }
@@ -283,6 +308,11 @@
           0 8px 24px #68b7e433,
           inset 0 0 0 1px #ffffffaa;
       }
+      /* K22: the glass title names the panel's data, so it renders at
+         the 20-unit floor; the paragraph under it is body copy and stays. */
+      .aero .glass strong {
+        font-size: 20px;
+      }
       .aero .pill-row {
         display: flex;
         gap: 8px;
@@ -291,8 +321,8 @@
       }
       .aero .pill {
         border-radius: 999px;
-        padding: 6px 10px;
-        font-size: 0.76rem;
+        padding: 8px 14px;
+        font-size: 20px;
         font-weight: 700;
         background: #b9dbff;
         color: #0d2c4f;
@@ -321,7 +351,7 @@
       .roadmap-card strong {
         display: block;
         margin-bottom: 6px;
-        font-size: 0.82rem;
+        font-size: 1.25rem;
       }
       .roadmap-card span {
         font-size: 0.74rem;
@@ -620,6 +650,7 @@
           pos = target;
           apply(0, true);
           markSelected();
+          // settle + 20 ms slack, same as pivot-header.jsx (motion.tokens.settle).
           window.setTimeout(normalise, 300);
         }
         function step(dir) {

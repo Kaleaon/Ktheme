@@ -5,20 +5,29 @@
 // docs/metro-zune-study.md, "Pivot, not Panorama"):
 //   - peer section labels, lowercase Segoe Light, the label itself is the control
 //   - small static uppercase app title above the row; it never slides
+//     (K22: full size renders the chrome at the 20-unit floor — appTitle,
+//     lede, meta and step nav are 20 px — while the reference sample keeps
+//     the original 13/17/16 values as the historical Zune record)
 //   - colour-only selection: selected full foreground, unselected ~52% grey;
 //     same size and weight, no underline, pill or bold
 //   - the next label always peeks at the right edge; never all labels at once
 //   - header row and content translate as one strip, 1:1, no parallax
 //   - tap jumps directly to the tapped section; drag / arrow keys step one
 //   - cyclical wrap (last wraps to first); settle 280 ms ease-out
-//     cubic-bezier(0.1, 0.9, 0.2, 1); no bounce, no fade, no size animation
+//     cubic-bezier(0.1, 0.9, 0.2, 1) — motion.tokens.settle in
+//     src/standards/layouts.v1.json (K21: this file's literals are pinned
+//     to the contract by test, not re-timed); no bounce, no fade,
+//     no size animation
 //   - at most 5 sections; no horizontal-pan controls inside a section
 //
 // Loaded by Ktheme.html before preview-surface.jsx / ds-docs.jsx, which both
 // consume it off window. Window-exports: PivotHeader, PIVOT_SECTIONS.
 //
-// Sizes: "full" matches the sample (phone-width surface); "compact" fits the
-// Iconic row's Metro panel; "mini" fits the 110px design-system docs slot.
+// Sizes: "full" is the phone-width surface; its chrome renders at the
+// 20-unit typeScale floor (K22), so appTitle/lede/meta/stepNav run 20 px
+// where the reference sample keeps 13/17/16 — the label row (44 px) and row
+// text (21 px) already clear the floor. "compact" fits the Iconic row's
+// Metro panel; "mini" fits the 110px design-system docs slot.
 // All three keep the strip wider than the viewport so the peek holds.
 
 const PIVOT_SECTIONS = [
@@ -74,6 +83,9 @@ const PIVOT_SECTIONS = [
   },
 ];
 
+// Settle is motion.tokens.settle in src/standards/layouts.v1.json —
+// 280 ms ease-out, ~200 ms on a fast flick. Keep these literals equal
+// to the contract; src/standards/layouts.test.ts pins them (K21).
 const PIVOT_SETTLE_MS = 280;
 const PIVOT_SETTLE_EASE = "cubic-bezier(0.1, 0.9, 0.2, 1)";
 const PIVOT_MAX_SECTIONS = 5; // tiles.pivot.maxSections
@@ -83,19 +95,19 @@ const PIVOT_MAX_SECTIONS = 5; // tiles.pivot.maxSections
 // peeking instead of the row collapsing into a tab bar.
 const PIVOT_SIZES = {
   full: {
-    padTop: 22,
-    padBottom: 18,
+    padTop: 26,
+    padBottom: 22,
     padLeft: 24,
-    appTitle: 13,
-    appTitleGap: 10,
+    appTitle: 20,
+    appTitleGap: 12,
     header: 44,
     headerGap: 30,
     headerPadBottom: 6,
-    lede: 17,
-    ledeGap: 14,
+    lede: 20,
+    ledeGap: 16,
     row: 21,
-    rowGap: 7,
-    meta: 16,
+    rowGap: 8,
+    meta: 20,
     dragThreshold: 60,
     stepNav: true,
   },
@@ -466,7 +478,7 @@ function PivotHeader({
               cursor: "pointer",
               font: "inherit",
               fontFamily: fontStack,
-              fontSize: 16,
+              fontSize: 20,
               fontWeight: 300,
               textTransform: "lowercase",
               color: grey2,
@@ -486,7 +498,7 @@ function PivotHeader({
               cursor: "pointer",
               font: "inherit",
               fontFamily: fontStack,
-              fontSize: 16,
+              fontSize: 20,
               fontWeight: 300,
               textTransform: "lowercase",
               color: grey2,
