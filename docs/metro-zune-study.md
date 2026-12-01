@@ -224,6 +224,13 @@ Extracted from the 101-page PDF (`k6-wp7-guide.txt` in
   no longer holds it. The pivot renderer's default accent
   (`pivot-header.jsx`), the `zune-pivot.html` sample, and the Metro
   sample in `iconic-previews.html` all follow the new accent.
+- **Full-size pivot chrome at the 20-unit floor (K22, 2026-11-30):**
+  `pivot-header.jsx` full size renders appTitle/lede/meta/stepNav at 20 px
+  (header row 44 px, row text 21 px already clear it); the
+  `iconic-previews.html` vanilla port follows. The `zune-pivot.html`
+  sample keeps the original 13/17/16 values as the historical Zune
+  record — the renderer diverges from the sample by design, recorded in
+  the contract's `typeScale.rules`.
 - `DESIGN_LANGUAGE.md` §3.1 updated: Zune minting is settled and
   recorded; `lcars_blue` and `metro_magenta` are now canonical themes
   (minted at queue K18, 2026-11-30, on Joe's X1 ruling); `metro-zune`

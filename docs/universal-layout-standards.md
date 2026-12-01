@@ -69,10 +69,7 @@ not part of this draft.
 
 ### Type scale — settled by the K21 adoption audit (2026-11-30)
 
-- **Preview hardcodes: scale does NOT exempt them.** `preview-surface.jsx` renders at 1:1 device
-  width (375 px mobile / 768 px tablet / 100% desktop), so its hardcoded 10–13 px labels sit
-  below the floor as pre-floor sample content — a documented showcase gap, not layout typography.
-  Re-laying the four sample surfaces out at ≥ 20 px metadata is queued as K22.
+- **Preview hardcodes: scale does NOT exempt them — settled by the K22 re-layout (2026-11-30).** `preview-surface.jsx` renders at 1:1 device width (375 px mobile / 768 px tablet / 100% desktop), so its labels sit below the floor only if they are body/display text. The four sample surfaces and the `iconic-previews.html` vanilla port chrome were re-laid out at ≥ 20 px metadata (eyebrows, section titles, table headers, KPI labels, nav lists, mail times, button/chip/pill labels, panel headlines); body/display text (table cells, mail from/subject, input text, panel body copy) stays at its theme rung, LCARS micro codes stay 9 px display text, scaled miniatures stay exempt. Audit: `~/workspace/ktheme-improvement/k22-audit.py`, 0 failures.
 - **Scaled miniatures are exempt.** Pivot `compact`/`mini` sizes and the `ds-docs.jsx` slot samples
   render type proportional to a shrunken surface (mini header 13 px in a 110 px slot is the 44 px
   full header scaled down); they are thumbnails, not readable surfaces.
@@ -80,10 +77,7 @@ not part of this draft.
   (Antonio 24–36 px titles, telemetry strip, micro status codes) and publishes no size for the
   micro codes, so none is minted. They are display/readout text in the sweep grammar, not
   metadata, and the floor does not govern them; the ≥ 85% opacity rule stands.
-- **Full-size pivot chrome below the floor.** The `full` size's app title (13), lede (17) and meta
-  (16) come from the `zune-pivot` reference sample, not a theme rung; the size is the default but
-  is used by no shipped surface (preview uses `compact`, docs use `mini`). Re-laying it out would
-  change the reference geometry — K22 scope, a design call.
+- **Full-size pivot chrome: settled at the floor by K22 (2026-11-30).** The `full` size's app title, lede and meta now render at 20 px in `pivot-header.jsx` and the `iconic-previews.html` vanilla port (step nav likewise; header row 44 px and row text 21 px already cleared the floor). The `zune-pivot.html` sample keeps the original 13/17/16 values as the historical Zune record — the renderer diverges from the sample by design, recorded in the contract's `typeScale.rules`.
 
 ### Motion — what is settled
 
