@@ -65,8 +65,9 @@ export interface MotionStandard {
    * (layout-variations.json). */
   profiles: ["STANDARD", "EXPRESSIVE"];
   /** Named duration tokens. `settle` is settled (280 ms, implemented
-   * in pivot-header.jsx); `press` and `reflow` are proposed ranges
-   * observed in code — see docs/universal-layout-standards.md. */
+   * in pivot-header.jsx); `press` is settled as a range (80-150 ms ease,
+   * K23 — the range is the token) and `reflow` as a single 200 ms ease
+   * value (K23) — see docs/universal-layout-standards.md. */
   tokens: {
     settle: string;
     press: string;

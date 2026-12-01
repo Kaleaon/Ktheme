@@ -2,6 +2,10 @@
 // Renders one of: components-sampler / mini-dashboard / iconic-row / archetype.
 // Consumes CSS vars from the parent .ng / .lcars / .metro / .aero scope.
 //
+// K22 (2026-11-30): sample metadata/label text renders at >= the 20-unit
+// typeScale floor; body/display text (table cells, mail from/subject, input
+// text) and the LCARS micro codes stay at their rung sizes.
+//
 // Exports to window: PreviewSurface, ThemedSurface (which sets the right vars).
 
 const ICONS = {
@@ -99,13 +103,14 @@ const ICONS = {
 function PvButton({ label, kind = "filled", metallic = false, mb }) {
   const base = {
     fontFamily: "var(--kt-font-ui)",
-    fontSize: 13,
+    fontSize: 20,
     fontWeight: 600,
-    padding: "8px 14px",
+    padding: "12px 20px",
     borderRadius: "var(--pv-radius, 8px)",
     border: "none",
     cursor: "pointer",
     letterSpacing: 0.1,
+    // motion.tokens.press (K23): 80 ms press feedback, inside the settled 80–150 ms ease range.
     transition: "transform .08s",
   };
   if (metallic) {
@@ -182,11 +187,11 @@ function PvChip({ label, on }) {
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 4,
+        gap: 6,
         fontFamily: "var(--kt-font-ui)",
-        fontSize: 11,
+        fontSize: 20,
         fontWeight: 500,
-        padding: "4px 10px",
+        padding: "8px 16px",
         borderRadius: 999,
         background: on ? "var(--pv-primary-c)" : "transparent",
         color: on ? "var(--pv-on-primary-c)" : "var(--pv-on-surf-v)",
@@ -264,7 +269,7 @@ function SamplerSurface({ density = "standard", layoutMode = "grid" }) {
           <div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 20,
                 letterSpacing: 1.4,
                 textTransform: "uppercase",
                 color: "var(--pv-on-surf-v)",
@@ -297,7 +302,7 @@ function SamplerSurface({ density = "standard", layoutMode = "grid" }) {
           <PvCard>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 20,
                 color: "var(--pv-on-surf-v)",
                 marginBottom: 8,
               }}
@@ -318,7 +323,7 @@ function SamplerSurface({ density = "standard", layoutMode = "grid" }) {
           <PvCard>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 20,
                 color: "var(--pv-on-surf-v)",
                 marginBottom: 8,
               }}
@@ -333,7 +338,7 @@ function SamplerSurface({ density = "standard", layoutMode = "grid" }) {
             </div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 20,
                 color: "var(--pv-on-surf-v)",
                 marginTop: 14,
                 marginBottom: 6,
@@ -367,10 +372,10 @@ function SamplerSurface({ density = "standard", layoutMode = "grid" }) {
                 marginBottom: 10,
               }}
             >
-              <div style={{ fontSize: 11, color: "var(--pv-on-surf-v)" }}>
+              <div style={{ fontSize: 20, color: "var(--pv-on-surf-v)" }}>
                 DATA TABLE
               </div>
-              <div style={{ fontSize: 11, color: "var(--pv-primary)" }}>
+              <div style={{ fontSize: 20, color: "var(--pv-primary)" }}>
                 View all →
               </div>
             </div>
@@ -386,9 +391,9 @@ function SamplerSurface({ density = "standard", layoutMode = "grid" }) {
                 <div
                   key={h}
                   style={{
-                    padding: "6px 8px",
+                    padding: "10px 8px",
                     color: "var(--pv-on-surf-v)",
-                    fontSize: 10,
+                    fontSize: 20,
                     textTransform: "uppercase",
                     letterSpacing: 0.8,
                     borderBottom: "1px solid var(--pv-outline-v)",
@@ -451,7 +456,7 @@ function DashboardSurface({ density = "standard", layoutMode = "grid" }) {
         <div>
           <div
             style={{
-              fontSize: 11,
+              fontSize: 20,
               letterSpacing: 1.4,
               textTransform: "uppercase",
               color: "var(--pv-on-surf-v)",
@@ -485,7 +490,7 @@ function DashboardSurface({ density = "standard", layoutMode = "grid" }) {
           <PvCard key={k.l}>
             <div
               style={{
-                fontSize: 10,
+                fontSize: 20,
                 textTransform: "uppercase",
                 letterSpacing: 1,
                 color: "var(--pv-on-surf-v)",
@@ -505,7 +510,7 @@ function DashboardSurface({ density = "standard", layoutMode = "grid" }) {
             </div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 20,
                 marginTop: 2,
                 color: "var(--pv-tertiary, #79D87E)",
               }}
@@ -523,7 +528,7 @@ function DashboardSurface({ density = "standard", layoutMode = "grid" }) {
             marginBottom: 10,
           }}
         >
-          <div style={{ fontSize: 12, fontWeight: 600 }}>Engagement · 30d</div>
+          <div style={{ fontSize: 20, fontWeight: 600 }}>Engagement · 30d</div>
           <div style={{ display: "flex", gap: 4 }}>
             <PvChip label="Day" />
             <PvChip label="Week" on />
@@ -569,7 +574,7 @@ function IconicSurface() {
     <div style={{ padding: 16, fontFamily: "var(--kt-font-ui)" }}>
       <div
         style={{
-          fontSize: 11,
+          fontSize: 20,
           letterSpacing: 1.4,
           textTransform: "uppercase",
           color: "var(--pv-on-surf-v)",
@@ -697,8 +702,8 @@ function IconicSurface() {
             >
               RADAR · 1020
             </div>
-            <div style={{ fontSize: 18, fontWeight: 700 }}>12 NEARBY</div>
-            <div style={{ fontSize: 10, color: "rgba(243,233,255,.6)" }}>
+            <div style={{ fontSize: 20, fontWeight: 700 }}>12 NEARBY</div>
+            <div style={{ fontSize: 20, color: "rgba(243,233,255,.6)" }}>
               LINK · CONNECTED
             </div>
           </div>
@@ -744,7 +749,7 @@ function IconicSurface() {
           <div style={{ position: "relative", padding: 6 }}>
             <div
               style={{
-                fontSize: 10,
+                fontSize: 20,
                 letterSpacing: 1.2,
                 textTransform: "uppercase",
                 color: "var(--aero-sky)",
@@ -753,15 +758,15 @@ function IconicSurface() {
             >
               Aqua
             </div>
-            <div style={{ fontSize: 18, fontWeight: 600 }}>Today is sunny</div>
+            <div style={{ fontSize: 20, fontWeight: 600 }}>Today is sunny</div>
             <div style={{ display: "flex", gap: 4, marginTop: 8 }}>
               <span
                 style={{
-                  padding: "3px 10px",
+                  padding: "6px 14px",
                   borderRadius: 999,
                   background: "linear-gradient(180deg,#9be6ff,#39B6F0)",
                   color: "#022A40",
-                  fontSize: 10,
+                  fontSize: 20,
                   fontWeight: 600,
                   boxShadow: "inset 0 1px 0 rgba(255,255,255,.7)",
                 }}
@@ -770,11 +775,11 @@ function IconicSurface() {
               </span>
               <span
                 style={{
-                  padding: "3px 10px",
+                  padding: "6px 14px",
                   borderRadius: 999,
                   background: "rgba(255,255,255,.6)",
                   color: "#173A52",
-                  fontSize: 10,
+                  fontSize: 20,
                   fontWeight: 600,
                   boxShadow:
                     "inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(110,147,171,.4)",
@@ -826,8 +831,8 @@ function MailSurface() {
             marginTop: 14,
             display: "flex",
             flexDirection: "column",
-            gap: 2,
-            fontSize: 12,
+            gap: 6,
+            fontSize: 20,
           }}
         >
           {["Inbox · 12", "Starred", "Sent", "Drafts", "Archive"].map(
@@ -859,7 +864,7 @@ function MailSurface() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ fontWeight: 700, fontSize: 14 }}>Inbox</div>
+          <div style={{ fontWeight: 700, fontSize: 20 }}>Inbox</div>
           <div
             style={{
               display: "flex",
@@ -895,7 +900,7 @@ function MailSurface() {
             </div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 20,
                 color: m.on ? "var(--pv-on-primary-c)" : "var(--pv-on-surf-v)",
               }}
             >
@@ -1066,6 +1071,7 @@ function ThemedSurface({
         margin: breakpoint === "desktop" ? "0" : "0 auto",
         overflow: "auto",
         borderRadius: 10,
+        // motion.tokens.reflow (K23): 200 ms reflow, the settled value.
         transition: "width 0.2s, margin 0.2s, padding 0.2s",
         ...style,
       }}
