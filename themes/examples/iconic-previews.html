@@ -117,10 +117,13 @@
         background: #000000;
         padding: 14px;
         /* K22: the content column must hold its 1fr track — without
-           min-width: 0 the grid item's min-content (the paragraph's
-           unbreakable "hologram/electric-blue") forces the column wider
+           min-width: 0 the grid item's min-content forces the column wider
            than the track, and the 20 px content title overflows the panel
-           edge instead of wrapping. */
+           edge instead of wrapping. (K24: the paragraph's old
+           "hologram/electric-blue" was the same failure mode — it clipped
+           47 px past the panel edge at the 1280 px three-column layout —
+           and was reworded out rather than shrinking the 196 px rail,
+           which the page rules keep fixed.) */
         min-width: 0;
       }
       .lcars .content p {
@@ -431,7 +434,7 @@
             <div class="sweep"></div>
             <strong>Local chat · 2010</strong>
             <p class="lcars-font">
-              Same LCARS format with shaded hologram/electric-blue presentation.
+              Same LCARS format, shaded in electric blue.
             </p>
           </div>
         </div>
