@@ -5,13 +5,7 @@
     "description": "Canonical TNG LCARS palette (Okuda orange, peach, lilac, periwinkle, mauve) on a pure black field, strict pill geometry; titles left-aligned with numeric code",
     "author": "Linkpoint",
     "version": "1.0.0",
-    "tags": [
-      "dark",
-      "sci-fi",
-      "lcars",
-      "console",
-      "tng"
-    ],
+    "tags": ["dark", "sci-fi", "lcars", "console", "tng"],
     "createdAt": "2026-04-27T00:00:00.000Z",
     "updatedAt": "2026-11-28T00:00:00.000Z"
   },

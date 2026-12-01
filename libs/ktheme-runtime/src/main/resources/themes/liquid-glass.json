@@ -6,14 +6,7 @@
     "description": "Apple Liquid Glass light scheme — HIG system colours (June 2025 values) with the accessible variants for AA-safe on* pairs; glass lives only in the functional layer (tab bars, toolbars, controls) over the content layer. Pairs with liquid-glass-dark.json and the modern_glass layout.",
     "id": "liquid-glass",
     "name": "Liquid Glass",
-    "tags": [
-      "apple",
-      "liquid-glass",
-      "ios-26",
-      "glass",
-      "light",
-      "sf-pro"
-    ],
+    "tags": ["apple", "liquid-glass", "ios-26", "glass", "light", "sf-pro"],
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "version": "1.0.0"
   },

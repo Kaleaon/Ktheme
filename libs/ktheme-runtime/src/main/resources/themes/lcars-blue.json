@@ -5,13 +5,7 @@
     "description": "LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry",
     "author": "Linkpoint",
     "version": "1.0.0",
-    "tags": [
-      "dark",
-      "sci-fi",
-      "lcars",
-      "console",
-      "blue"
-    ],
+    "tags": ["dark", "sci-fi", "lcars", "console", "blue"],
     "createdAt": "2026-11-30T00:00:00.000Z",
     "updatedAt": "2026-11-30T00:00:00.000Z"
   },

@@ -6,16 +6,16 @@
     "description": "Cool modern slate gray with vibrant cyan metallic accents",
     "author": "Ktheme",
     "version": "1.0.0",
-    "tags": [
-      "metallic",
-      "modern",
-      "dark"
-    ],
+    "tags": ["metallic", "modern", "dark"],
     "createdAt": "2026-02-15T20:42:39.611Z",
     "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
+    "error": "#CF6679",
+    "onError": "#1F1F1F",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "primary": "#00D9FF",
     "onPrimary": "#1A1F24",
     "primaryContainer": "#00A8CC",
@@ -28,10 +28,6 @@
     "onTertiary": "#1A1F24",
     "tertiaryContainer": "#547D8F",
     "onTertiaryContainer": "#020608",
-    "error": "#CF6679",
-    "onError": "#1F1F1F",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "background": "#1A1F24",
     "onBackground": "#E8F0F5",
     "surface": "#232930",

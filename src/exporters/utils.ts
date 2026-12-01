@@ -148,9 +148,7 @@ export function normalizeColorTokens(theme: Theme): NormalizedColorTokens {
   const onTertiaryFixedVariant = cs?.onTertiaryFixedVariant
     ? toHexColor(cs.onTertiaryFixedVariant)
     : undefined;
-  const surfaceTint = cs?.surfaceTint
-    ? toHexColor(cs.surfaceTint)
-    : undefined;
+  const surfaceTint = cs?.surfaceTint ? toHexColor(cs.surfaceTint) : undefined;
 
   const semantic = normalizeSemanticRoles(theme);
 

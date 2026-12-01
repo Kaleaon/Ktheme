@@ -5,14 +5,7 @@
     "description": "Full Zune design: black field, Segoe light lowercase pivot headers, one orange accent, no chrome — typography is the interface",
     "author": "Linkpoint",
     "version": "1.0.0",
-    "tags": [
-      "metro",
-      "zune",
-      "dark",
-      "flat",
-      "pivot",
-      "modern"
-    ],
+    "tags": ["metro", "zune", "dark", "flat", "pivot", "modern"],
     "createdAt": "2026-11-28T00:00:00.000Z",
     "updatedAt": "2026-11-30T00:00:00.000Z"
   },

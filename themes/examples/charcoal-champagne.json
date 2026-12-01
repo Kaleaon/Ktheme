@@ -6,16 +6,16 @@
     "description": "Sophisticated charcoal gray with warm champagne accents",
     "author": "Ktheme",
     "version": "1.0.0",
-    "tags": [
-      "metallic",
-      "sophisticated",
-      "dark"
-    ],
+    "tags": ["metallic", "sophisticated", "dark"],
     "createdAt": "2026-02-15T20:42:39.611Z",
     "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
+    "error": "#CF6679",
+    "onError": "#1F1F1F",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "primary": "#F7E7CE",
     "onPrimary": "#1F1F1F",
     "primaryContainer": "#C5B8A5",
@@ -28,10 +28,6 @@
     "onTertiary": "#1F1F1F",
     "tertiaryContainer": "#A89C86",
     "onTertiaryContainer": "#4B2D00",
-    "error": "#CF6679",
-    "onError": "#1F1F1F",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "background": "#1F1F1F",
     "onBackground": "#F5F5F5",
     "surface": "#2A2A2A",

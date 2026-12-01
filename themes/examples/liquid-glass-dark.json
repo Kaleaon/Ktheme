@@ -6,14 +6,7 @@
     "description": "Apple Liquid Glass dark scheme — HIG system colours (June 2025 values); default dark accents with black on* ink (the M3-dark pattern) so every on*/base pair clears WCAG AA. Glass lives only in the functional layer over the content layer. Pairs with liquid-glass.json and the modern_glass layout.",
     "id": "liquid-glass-dark",
     "name": "Liquid Glass Dark",
-    "tags": [
-      "apple",
-      "liquid-glass",
-      "ios-26",
-      "glass",
-      "dark",
-      "sf-pro"
-    ],
+    "tags": ["apple", "liquid-glass", "ios-26", "glass", "dark", "sf-pro"],
     "updatedAt": "2026-11-29T00:00:00.000Z",
     "version": "1.0.0"
   },

@@ -6,10 +6,10 @@ no local assets) — open it in a browser. A notes section at the bottom
 of each page, outside the sample itself, maps what it demonstrates back
 to the contract.
 
-| Sample | Layout | Governing contract | Study |
-|--------|--------|--------------------|-------|
-| [lcars-open-field.html](lcars-open-field.html) | Sweep Console (LCARS) — a Linkpoint Radar screen | `layouts.sweep.frame` in `src/standards/layouts.v1.json` | [../lcars-tng-panels-study.md](../lcars-tng-panels-study.md) |
-| [zune-pivot.html](zune-pivot.html) | Tiles (Metro/Zune) — working Pivot header over Linkpoint's main sections | `layouts.tiles.pivot` in `src/standards/layouts.v1.json` | [../metro-zune-study.md](../metro-zune-study.md) |
+| Sample                                         | Layout                                                                   | Governing contract                                       | Study                                                        |
+| ---------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------ |
+| [lcars-open-field.html](lcars-open-field.html) | Sweep Console (LCARS) — a Linkpoint Radar screen                         | `layouts.sweep.frame` in `src/standards/layouts.v1.json` | [../lcars-tng-panels-study.md](../lcars-tng-panels-study.md) |
+| [zune-pivot.html](zune-pivot.html)             | Tiles (Metro/Zune) — working Pivot header over Linkpoint's main sections | `layouts.tiles.pivot` in `src/standards/layouts.v1.json` | [../metro-zune-study.md](../metro-zune-study.md)             |
 
 ## lcars-open-field.html
 

@@ -97,7 +97,11 @@
           "description": "Apple Liquid Glass material parameters (docs/liquid-glass.md; HIG, June 9, 2025). Only the Liquid Glass pair carries this block.",
           "properties": {
             "variant": { "type": "string", "enum": ["regular", "clear"] },
-            "clearDimmingOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "clearDimmingOpacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
             "layer": { "type": "string", "enum": ["functional", "content"] },
             "specularEdge": { "type": "boolean" },
             "concentricRadii": { "type": "boolean" }

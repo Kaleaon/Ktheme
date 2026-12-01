@@ -173,7 +173,7 @@ export const RoyalBronzeTheme: Theme = {
     surfaceVariant: "#3D1F5C",
     onSurfaceVariant: "#D0B3E6",
 
-    outline: "#7C5B8B",
+    outline: "#9B8AB8",
     outlineVariant: "#4D2F5C",
 
     scrim: "#000000",
@@ -241,7 +241,7 @@ export const MidnightAmberTheme: Theme = {
     surfaceVariant: "#253447",
     onSurfaceVariant: "#B8C5D6",
 
-    outline: "#606D7A",
+    outline: "#7F8E9D",
     outlineVariant: "#3D4854",
 
     scrim: "#000000",
@@ -365,7 +365,7 @@ export const RoyalSilverTheme: Theme = {
     surfaceVariant: "#3D2F5C",
     onSurfaceVariant: "#C8BFE6",
 
-    outline: "#74658E",
+    outline: "#9B8AB8",
     outlineVariant: "#4D3F66",
 
     scrim: "#000000",
@@ -945,7 +945,7 @@ export const NeoNoirNeonTheme: Theme = {
     inverseOnSurface: "#090A10",
     inversePrimary: "#6D2DA3",
     onErrorContainer: "#FFDADA",
-},
+  },
   effects: {
     ...ObsidianCrimsonTheme.effects,
     shimmer: {
@@ -1057,7 +1057,7 @@ export const InkTerminalModernTheme: Theme = {
     inverseOnSurface: "#0A1112",
     inversePrimary: "#2BAA5F",
     error: "#CF6679",
-},
+  },
   typography: {
     ...PaperInkTheme.typography!,
     fontFamily:
@@ -1124,7 +1124,7 @@ export const AuroraGlassNightTheme: Theme = {
     inverseOnSurface: "#0A1224",
     inversePrimary: "#2D8CA8",
     onError: "#1F1F1F",
-},
+  },
   effects: {
     ...SlateCyanTheme.effects,
     metallic: {
@@ -1185,7 +1185,7 @@ export const WindowsPhoneMetroTheme: Theme = {
     onTertiaryContainer: "#020608",
     onError: "#1F1F1F",
     surfaceVariant: "#1F1F1F",
-},
+  },
   effects: {
     ...SlateCyanTheme.effects,
     metallic: {
@@ -1235,8 +1235,8 @@ export const LCARSTheme: Theme = {
     onBackground: "#F3E9FF",
     surface: "#1C132A",
     onSurface: "#F3E9FF",
-    outline: "#795A89",
-},
+    outline: "#9B8AB8",
+  },
   effects: {
     ...RoyalBronzeTheme.effects,
     metallic: {
@@ -1430,16 +1430,11 @@ export const LcarsTngTheme: Theme = {
   metadata: {
     id: "lcars-tng",
     name: "LCARS \u2014 TNG",
-    description: "Canonical TNG LCARS palette (Okuda orange, peach, lilac, periwinkle, mauve) on a pure black field, strict pill geometry; titles left-aligned with numeric code",
+    description:
+      "Canonical TNG LCARS palette (Okuda orange, peach, lilac, periwinkle, mauve) on a pure black field, strict pill geometry; titles left-aligned with numeric code",
     author: "Linkpoint",
     version: "1.0.0",
-    tags: [
-      "dark",
-      "sci-fi",
-      "lcars",
-      "console",
-      "tng",
-    ],
+    tags: ["dark", "sci-fi", "lcars", "console", "tng"],
     createdAt: "2026-04-27T00:00:00.000Z",
     updatedAt: "2026-11-28T00:00:00.000Z",
   },
@@ -1642,17 +1637,11 @@ export const MetroCyanTheme: Theme = {
   metadata: {
     id: "metro-cyan",
     name: "Metro Cyan",
-    description: "High-contrast Windows Phone Metro variant on a pure black field with vivid cyan tile accent",
+    description:
+      "High-contrast Windows Phone Metro variant on a pure black field with vivid cyan tile accent",
     author: "Linkpoint",
     version: "1.0.0",
-    tags: [
-      "dark",
-      "metro",
-      "windows-phone",
-      "flat",
-      "tile",
-      "modern",
-    ],
+    tags: ["dark", "metro", "windows-phone", "flat", "tile", "modern"],
     createdAt: "2026-04-27T00:00:00.000Z",
     updatedAt: "2026-11-28T00:00:00.000Z",
   },
@@ -1855,7 +1844,8 @@ export const StargateAtlantisTheme: Theme = {
   metadata: {
     id: "stargate-atlantis",
     name: "Stargate Atlantis",
-    description: "Atlantean blue glass and bronze with Art Deco geometry and Frank Lloyd Wright prairie banding",
+    description:
+      "Atlantean blue glass and bronze with Art Deco geometry and Frank Lloyd Wright prairie banding",
     author: "Linkpoint",
     version: "1.0.0",
     tags: [
@@ -2034,7 +2024,8 @@ export const StargateAtlantisTheme: Theme = {
           "border-radius": 0,
           border: "1px solid #C4A062",
           "border-top-width": 2,
-          "box-shadow": "inset 0 1px 0 rgba(232,215,163,0.25), 0 4px 0 rgba(0,0,0,0.4)",
+          "box-shadow":
+            "inset 0 1px 0 rgba(232,215,163,0.25), 0 4px 0 rgba(0,0,0,0.4)",
         },
       },
       {
@@ -2058,7 +2049,8 @@ export const StargateAtlantisTheme: Theme = {
       {
         selector: ".prairie-band",
         styles: {
-          background: "repeating-linear-gradient(180deg, transparent 0 42%, rgba(196,160,98,0.06) 42% 43%, transparent 43% 56%, rgba(196,160,98,0.04) 56% 57%, transparent 57% 100%)",
+          background:
+            "repeating-linear-gradient(180deg, transparent 0 42%, rgba(196,160,98,0.06) 42% 43%, transparent 43% 56%, rgba(196,160,98,0.04) 56% 57%, transparent 57% 100%)",
         },
       },
     ],
@@ -2114,16 +2106,11 @@ export const StargateSg1Theme: Theme = {
   metadata: {
     id: "stargate-sg1",
     name: "Stargate SG-1",
-    description: "Iris-bronze and event-horizon teal \u2014 warm gate-room console feel with restrained neon accents",
+    description:
+      "Iris-bronze and event-horizon teal \u2014 warm gate-room console feel with restrained neon accents",
     author: "Linkpoint",
     version: "1.0.0",
-    tags: [
-      "dark",
-      "sci-fi",
-      "stargate",
-      "console",
-      "metallic",
-    ],
+    tags: ["dark", "sci-fi", "stargate", "console", "metallic"],
     createdAt: "2026-04-27T00:00:00.000Z",
     updatedAt: "2026-11-25T00:00:00.000Z",
   },
@@ -2263,16 +2250,11 @@ export const LcarsBlueTheme: Theme = {
   metadata: {
     id: "lcars-blue",
     name: "LCARS Okuda Blue",
-    description: "LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry",
+    description:
+      "LCARS variant in Okuda ice blue with pale purple and gold on a dark aubergine field, strict pill geometry",
     author: "Linkpoint",
     version: "1.0.0",
-    tags: [
-      "dark",
-      "sci-fi",
-      "lcars",
-      "console",
-      "blue",
-    ],
+    tags: ["dark", "sci-fi", "lcars", "console", "blue"],
     createdAt: "2026-11-30T00:00:00.000Z",
     updatedAt: "2026-11-30T00:00:00.000Z",
   },
@@ -2475,17 +2457,11 @@ export const MetroMagentaTheme: Theme = {
   metadata: {
     id: "metro-magenta",
     name: "Metro Magenta",
-    description: "High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent",
+    description:
+      "High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent",
     author: "Linkpoint",
     version: "1.0.0",
-    tags: [
-      "dark",
-      "metro",
-      "windows-phone",
-      "flat",
-      "tile",
-      "magenta",
-    ],
+    tags: ["dark", "metro", "windows-phone", "flat", "tile", "magenta"],
     createdAt: "2026-11-30T00:00:00.000Z",
     updatedAt: "2026-11-30T00:00:00.000Z",
   },
@@ -2688,17 +2664,11 @@ export const MetroZuneTheme: Theme = {
   metadata: {
     id: "metro-zune",
     name: "Metro Zune",
-    description: "Full Zune design: black field, Segoe light lowercase pivot headers, one orange accent, no chrome \u2014 typography is the interface",
+    description:
+      "Full Zune design: black field, Segoe light lowercase pivot headers, one orange accent, no chrome \u2014 typography is the interface",
     author: "Linkpoint",
     version: "1.0.0",
-    tags: [
-      "metro",
-      "zune",
-      "dark",
-      "flat",
-      "pivot",
-      "modern",
-    ],
+    tags: ["metro", "zune", "dark", "flat", "pivot", "modern"],
     createdAt: "2026-11-28T00:00:00.000Z",
     updatedAt: "2026-11-30T00:00:00.000Z",
   },
@@ -3047,7 +3017,8 @@ export const MaterialDesignTheme: Theme = {
   metadata: {
     author: "Google (Material Design 3 baseline) / Ktheme",
     createdAt: "2026-11-29T00:00:00.000Z",
-    description: "Material Design 3 baseline light scheme \u2014 Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.",
+    description:
+      "Material Design 3 baseline light scheme \u2014 Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.",
     id: "material-design",
     name: "Material Design 3",
     tags: [
@@ -3157,7 +3128,8 @@ export const MaterialDesignDarkTheme: Theme = {
   metadata: {
     author: "Google (Material Design 3 baseline) / Ktheme",
     createdAt: "2026-11-29T00:00:00.000Z",
-    description: "Material Design 3 baseline dark scheme \u2014 Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.",
+    description:
+      "Material Design 3 baseline dark scheme \u2014 Google design tokens v0.192 (seed #6750A4), m3.material.io. Dynamic-color roles with the tonal surface-container ladder; pairs with the compose layout.",
     id: "material-design-dark",
     name: "Material Design 3 Dark",
     tags: [
@@ -3267,17 +3239,11 @@ export const LiquidGlassTheme: Theme = {
   metadata: {
     author: "Apple (Liquid Glass, iOS 26) / Ktheme",
     createdAt: "2026-11-29T00:00:00.000Z",
-    description: "Apple Liquid Glass light scheme \u2014 HIG system colours (June 2025 values) with the accessible variants for AA-safe on* pairs; glass lives only in the functional layer (tab bars, toolbars, controls) over the content layer. Pairs with liquid-glass-dark.json and the modern_glass layout.",
+    description:
+      "Apple Liquid Glass light scheme \u2014 HIG system colours (June 2025 values) with the accessible variants for AA-safe on* pairs; glass lives only in the functional layer (tab bars, toolbars, controls) over the content layer. Pairs with liquid-glass-dark.json and the modern_glass layout.",
     id: "liquid-glass",
     name: "Liquid Glass",
-    tags: [
-      "apple",
-      "liquid-glass",
-      "ios-26",
-      "glass",
-      "light",
-      "sf-pro",
-    ],
+    tags: ["apple", "liquid-glass", "ios-26", "glass", "light", "sf-pro"],
     updatedAt: "2026-11-29T00:00:00.000Z",
     version: "1.0.0",
   },
@@ -3391,17 +3357,11 @@ export const LiquidGlassDarkTheme: Theme = {
   metadata: {
     author: "Apple (Liquid Glass, iOS 26) / Ktheme",
     createdAt: "2026-11-29T00:00:00.000Z",
-    description: "Apple Liquid Glass dark scheme \u2014 HIG system colours (June 2025 values); default dark accents with black on* ink (the M3-dark pattern) so every on*/base pair clears WCAG AA. Glass lives only in the functional layer over the content layer. Pairs with liquid-glass.json and the modern_glass layout.",
+    description:
+      "Apple Liquid Glass dark scheme \u2014 HIG system colours (June 2025 values); default dark accents with black on* ink (the M3-dark pattern) so every on*/base pair clears WCAG AA. Glass lives only in the functional layer over the content layer. Pairs with liquid-glass.json and the modern_glass layout.",
     id: "liquid-glass-dark",
     name: "Liquid Glass Dark",
-    tags: [
-      "apple",
-      "liquid-glass",
-      "ios-26",
-      "glass",
-      "dark",
-      "sf-pro",
-    ],
+    tags: ["apple", "liquid-glass", "ios-26", "glass", "dark", "sf-pro"],
     updatedAt: "2026-11-29T00:00:00.000Z",
     version: "1.0.0",
   },

@@ -10,7 +10,11 @@ import {
   swiftUIRenderer,
   tailwindRenderer,
 } from "./renderers";
-import { MaterialDesignDarkTheme, MaterialDesignTheme, NavyGoldTheme } from "../themes/presets";
+import {
+  MaterialDesignDarkTheme,
+  MaterialDesignTheme,
+  NavyGoldTheme,
+} from "../themes/presets";
 import { toAndroidCompose } from "./toAndroidCompose";
 import { toBlenderPropertyGroup } from "./toBlenderPropertyGroup";
 import { toCssVars } from "./toCssVars";
@@ -622,9 +626,7 @@ describe("exporter parity & IR pipeline", () => {
         expect(light.kotlin).toContain(
           `${role} = Color(0xFF${value.slice(1)})`,
         );
-        expect(dark.kotlin).toContain(
-          `${role} = Color(0xFF${value.slice(1)})`,
-        );
+        expect(dark.kotlin).toContain(`${role} = Color(0xFF${value.slice(1)})`);
       }
 
       expect(light.colorScheme.surfaceTint).toBe("#6750A4");
@@ -635,9 +637,7 @@ describe("exporter parity & IR pipeline", () => {
       expect(light.kotlin).toContain(
         "val KthemeColorScheme = lightColorScheme(",
       );
-      expect(dark.kotlin).toContain(
-        "val KthemeColorScheme = darkColorScheme(",
-      );
+      expect(dark.kotlin).toContain("val KthemeColorScheme = darkColorScheme(");
 
       // A non-M3 theme emits none of them — the undefined-skip guard.
       const fixture = toAndroidCompose(fixtureTheme);

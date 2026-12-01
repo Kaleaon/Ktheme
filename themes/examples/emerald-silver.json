@@ -6,16 +6,16 @@
     "description": "Rich emerald green with elegant silver metallic accents",
     "author": "Ktheme",
     "version": "1.0.0",
-    "tags": [
-      "metallic",
-      "nature",
-      "dark"
-    ],
+    "tags": ["metallic", "nature", "dark"],
     "createdAt": "2026-02-15T20:42:39.610Z",
     "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
+    "error": "#D98494",
+    "onError": "#1F1F1F",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "primary": "#C0C0C0",
     "onPrimary": "#0D3B2E",
     "primaryContainer": "#505050",
@@ -28,10 +28,6 @@
     "onTertiary": "#373737",
     "tertiaryContainer": "#5D7A5A",
     "onTertiaryContainer": "#F6FBF6",
-    "error": "#D98494",
-    "onError": "#1F1F1F",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "background": "#0D3B2E",
     "onBackground": "#E8F5E8",
     "surface": "#1A5544",

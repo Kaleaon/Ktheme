@@ -6,16 +6,16 @@
     "description": "Industrial slate gray with gunmetal metallic accents",
     "author": "Ktheme",
     "version": "1.0.0",
-    "tags": [
-      "metallic",
-      "industrial",
-      "dark"
-    ],
+    "tags": ["metallic", "industrial", "dark"],
     "createdAt": "2026-02-15T20:42:39.611Z",
     "updatedAt": "2026-11-25T00:00:00.000Z"
   },
   "darkMode": true,
   "colorScheme": {
+    "error": "#CF677A",
+    "onError": "#1F1F1F",
+    "errorContainer": "#93000A",
+    "onErrorContainer": "#FFDAD6",
     "primary": "#8F9CA8",
     "onPrimary": "#1A2029",
     "primaryContainer": "#6F7D87",
@@ -28,10 +28,6 @@
     "onTertiary": "#1A2029",
     "tertiaryContainer": "#7A8590",
     "onTertiaryContainer": "#121C25",
-    "error": "#CF677A",
-    "onError": "#1F1F1F",
-    "errorContainer": "#93000A",
-    "onErrorContainer": "#FFDAD6",
     "background": "#1A2029",
     "onBackground": "#E6ECF2",
     "surface": "#232C38",
