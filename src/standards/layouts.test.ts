@@ -130,15 +130,19 @@ describe("Universal layout standards v1", () => {
     ).toBe(true);
     expect(typeScale.rules.length).toBeGreaterThan(0);
   });
-  it("pins the K19 motion standard: profiles, settled settle, proposed rest", () => {
+  it("pins the K19 motion standard: profiles, settled settle/press/reflow (K23)", () => {
     const { motion } = LAYOUT_STANDARDS;
     expect(motion.profiles).toEqual(["STANDARD", "EXPRESSIVE"]);
-    // Settle is the one settled token: 280 ms, implemented in
+    // Settle is the one single-value settled token: 280 ms, implemented in
     // pivot-header.jsx, inside the proposed 250-300 ms range.
     expect(motion.tokens.settle).toContain("280 ms");
     expect(motion.tokens.settle).toContain("cubic-bezier(0.1, 0.9, 0.2, 1)");
-    expect(motion.tokens.press).toContain("PROPOSED");
-    expect(motion.tokens.reflow).toContain("PROPOSED");
+    // K23 settled the other two: press as a range (the range is the token —
+    // no single value is the consensus) and reflow as a single 200 ms value.
+    expect(motion.tokens.press).toContain("SETTLED");
+    expect(motion.tokens.press).toContain("80-150 ms");
+    expect(motion.tokens.reflow).toContain("SETTLED");
+    expect(motion.tokens.reflow).toContain("200 ms");
     expect(motion.tokens.reducedMotion).toContain("respect-system");
     expect(motion.rules.length).toBeGreaterThan(0);
   });
@@ -174,5 +178,59 @@ describe("Universal layout standards v1", () => {
       Number(vanilla.match(/setTimeout\(normalise,\s*(\d+)\)/)![1]),
     ).toBe(settleMs + 20);
     expect(vanilla).toContain("motion.tokens.settle");
+  });
+  it("pins the K23 renderer adoption: press durations stay in the settled range, reflow is 200 ms", () => {
+    const { motion } = LAYOUT_STANDARDS;
+    const pressRange = motion.tokens.press.match(/(\d+)-(\d+)\s*ms/)!;
+    const pressLo = Number(pressRange[1]);
+    const pressHi = Number(pressRange[2]);
+    const reflowMs = Number(motion.tokens.reflow.match(/(\d+)\s*ms/)![1]);
+    expect(reflowMs).toBe(200);
+    // Every transition duration in the wired renderers is either a press
+    // duration inside the settled range or the settled reflow value —
+    // except design-canvas.jsx's 0.18 s slot transition, which is a drag
+    // settle, not a press (labelled in the file).
+    const durRe = /((?:0?\.\d+|\d+(?:\.\d+)?))\s*(ms|s)\b/g;
+    const toMs = (v: string, unit: string) =>
+      parseFloat(v) * (unit === "s" ? 1000 : 1);
+    for (const rel of [
+      "../../styles.css",
+      "../../colors_and_type.css",
+      "../../preview-surface.jsx",
+      "../../design-canvas.jsx",
+    ]) {
+      const text = fs.readFileSync(path.join(__dirname, rel), "utf8");
+      expect(text).toContain("motion.tokens.press");
+      const checkMs = (ms: number) => {
+        if (rel.endsWith("design-canvas.jsx") && ms === 180) return;
+        expect(ms === reflowMs || (ms >= pressLo && ms <= pressHi)).toBe(
+          true,
+        );
+      };
+      for (const line of text.split("\n")) {
+        if (!line.includes("transition")) continue;
+        for (const dm of line.matchAll(durRe)) {
+          checkMs(toMs(dm[1], dm[2]));
+        }
+      }
+      // CSS wraps transition durations onto continuation lines, so scan
+      // the transition blocks too (single-line pass above misses them).
+      if (rel.endsWith(".css")) {
+        for (const bm of text.matchAll(/transition\s*:([^;]+);/gs)) {
+          for (const dm of bm[1].matchAll(durRe)) {
+            checkMs(toMs(dm[1], dm[2]));
+          }
+        }
+      }
+    }
+    // preview-surface.jsx carries the one reflow transition and cites it.
+    const preview = fs.readFileSync(
+      path.join(__dirname, "../../preview-surface.jsx"),
+      "utf8",
+    );
+    expect(preview).toContain("motion.tokens.reflow");
+    expect(preview).toContain(
+      'transition: "width 0.2s, margin 0.2s, padding 0.2s"',
+    );
   });
 });

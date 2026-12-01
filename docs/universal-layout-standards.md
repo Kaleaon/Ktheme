@@ -88,6 +88,18 @@ not part of this draft.
   both the React component and the vanilla port in `themes/examples/iconic-previews.html` cite
   `motion.tokens.settle`, and `src/standards/layouts.test.ts` pins their literals to the contract.
   No bounce or fade on settle.
+- **Press: 80–150 ms ease — settled by K23 (2026-11-30) as a range, not a single value.** The
+  range is the token: the four durations in code (80 ms `preview-surface.jsx` button transform,
+  100 ms `styles.css` button transform, 120 ms `design-canvas.jsx` hover, 150 ms card/button)
+  are all legitimate per-control feedback, no single value is the consensus, and no published
+  source gives one — so every duration in the range is in-token. Wired the K21 way: `styles.css`
+  (plus its byte-identical twin `colors_and_type.css`), `preview-surface.jsx` and
+  `design-canvas.jsx` cite `motion.tokens.press` at their transitions, and
+  `src/standards/layouts.test.ts` pins every press duration inside the range. The 0.18 s
+  `design-canvas.jsx` slot transition is a drag settle, not a press.
+- **Reflow: 200 ms ease — settled by K23 (2026-11-30) as a single value.** The one observed
+  reflow duration (`preview-surface.jsx` width/margin/padding 0.2 s), wired with a
+  `motion.tokens.reflow` citation and pinned by the same test.
 - **Profiles: `STANDARD` / `EXPRESSIVE`.** The two motion profiles named per layout variation in
   the downstream `layout-variations.json`.
 - **Reduced motion: respect-system.** The system reduced-motion setting disables or shortens motion
@@ -95,13 +107,6 @@ not part of this draft.
 
 ### Motion — what is proposed, not settled
 
-- **Press: 80–150 ms ease.** The range observed in code — `styles.css` 0.15 s card/button and
-  0.1 s button transform, `preview-surface.jsx` 0.08 s transform — not a value any source publishes.
-  K21 audit verified every cited value exists in the code (`design-canvas.jsx` adds 0.12 s hover /
-  0.15 s card; its 0.18 s slot transition is a drag settle, not a press). Still proposed: the
-  range spans several elements, so no single settled value is minted here — settling it is K23.
-- **Reflow: 200 ms.** From `preview-surface.jsx` width/margin/padding 0.2 s. Likewise proposed;
-  settling it is K23.
 - **Screen transitions: do not mint.** Built-in screen transitions are system-reserved (WP7 Guide
   v2.0, p. 64); the standard defines no screen-transition duration token.
 

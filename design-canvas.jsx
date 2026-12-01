@@ -32,6 +32,7 @@ if (typeof document !== "undefined" && !document.getElementById("dc-styles")) {
   s.textContent = [
     ".dc-editable{cursor:text;outline:none;white-space:nowrap;border-radius:3px;padding:0 2px;margin:0 -2px}",
     ".dc-editable:focus{background:#fff;box-shadow:0 0 0 1.5px #c96442}",
+    "/* motion.tokens.press (K23): .12s/.15s hover + card feedback below, inside the settled 80-150 ms ease range; the .18s slot transition is a drag settle, not a press */",
     "[data-dc-slot]{transition:transform .18s cubic-bezier(.2,.7,.3,1)}",
     "[data-dc-slot].dc-dragging{transition:none;z-index:10;pointer-events:none}",
     "[data-dc-slot].dc-dragging .dc-card{box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 2px #c96442;transform:scale(1.02)}",
@@ -771,6 +772,7 @@ function DCFocusOverlay({ entry, sectionMeta, sectionOrder }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        // motion.tokens.press (K23): 150 ms press feedback, inside the settled 80–150 ms ease range.
         transition: "background .15s",
       }}
       onMouseEnter={(e) =>
@@ -938,6 +940,7 @@ function DCFocusOverlay({ entry, sectionMeta, sectionOrder }) {
             fontSize: 20,
             cursor: "pointer",
             lineHeight: 1,
+            // motion.tokens.press (K23): 120 ms press feedback, inside the settled 80–150 ms ease range.
             transition: "background .12s",
           }}
         >

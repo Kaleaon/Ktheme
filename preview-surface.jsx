@@ -110,6 +110,7 @@ function PvButton({ label, kind = "filled", metallic = false, mb }) {
     border: "none",
     cursor: "pointer",
     letterSpacing: 0.1,
+    // motion.tokens.press (K23): 80 ms press feedback, inside the settled 80–150 ms ease range.
     transition: "transform .08s",
   };
   if (metallic) {
@@ -1072,6 +1073,7 @@ function ThemedSurface({
         margin: breakpoint === "desktop" ? "0" : "0 auto",
         overflow: "auto",
         borderRadius: 10,
+        // motion.tokens.reflow (K23): 200 ms reflow, the settled value.
         transition: "width 0.2s, margin 0.2s, padding 0.2s",
         ...style,
       }}
