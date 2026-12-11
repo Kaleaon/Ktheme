@@ -178,7 +178,7 @@ export function syncSchemas(options?: SyncOptions): SyncResult {
             `[ERR] ${filePath}: Schema drift detected (current: v${initialVersion}, expected: v${SCHEMA_VERSION}). Run 'ktheme-schema sync --apply' to migrate.`,
           );
         }
-      } else {
+      } else if (needsMigration) {
         const formatted = JSON.stringify(migrated, null, 2) + "\n";
         fs.writeFileSync(filePath, formatted, "utf8");
       }

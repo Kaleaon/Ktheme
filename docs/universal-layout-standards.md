@@ -55,8 +55,8 @@ not part of this draft.
   contract restates the floor as `typeScale.floor` and the suite pins every layout at or above it.
 - **Per-layout font stacks.** Unchanged by this draft: the seven `typography.body` stacks in the
   contract are the shared stacks (Segoe-first for tiles, Roboto for compose, JetBrains Mono for
-  terminal, Antonio + Nunito Sans for sweep, Nunito Sans for glass, Jost for rules, Source Serif 4
-  - Jost for press).
+  terminal, Antonio + Nunito Sans for sweep, Nunito Sans for glass, Jost for rules, Source Serif 4 +
+  Jost for press).
 
 ### Type scale — what is NOT settled
 
