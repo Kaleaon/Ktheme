@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useTheme } from "../../state/ThemeContext.tsx";
 import type { KTheme } from "../../types/theme.ts";
 
@@ -125,9 +126,14 @@ export function ThemePreview() {
   const overlay = effects.overlays;
   const noise = effects.noise;
   const animations = effects.animations;
+  const previewVars = useMemo(
+    () => getCSSVars(theme),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [theme.colorScheme, theme.effects, theme.typography],
+  );
 
   return (
-    <div className="preview-wrapper" style={getCSSVars(theme)}>
+    <div className="preview-wrapper" style={previewVars}>
       <div
         className={`preview-frame ${
           animations?.enabled ? "effects-animated" : ""

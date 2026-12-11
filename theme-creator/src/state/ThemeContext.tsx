@@ -4,10 +4,12 @@ import {
   useContext,
   useReducer,
   useEffect,
+  useMemo,
   type ReactNode,
 } from "react";
-import type { KTheme, ThemePack } from "../types/theme.ts";
-import { createDefaultTheme } from "../utils/theme-defaults.ts";
+import { batchSetCssVariables } from "../../../packages/react/src/batchStyleMutation";
+import type { KTheme, ThemePack } from "../types/theme";
+import { createDefaultTheme } from "../utils/theme-defaults";
 
 interface ThemeState {
   currentTheme: KTheme;
@@ -179,98 +181,74 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (typeof document === "undefined") return;
     const c = state.currentTheme.colorScheme;
     if (!c) return;
-    const root = document.documentElement;
 
-    root.style.setProperty("--ktheme-primary", c.primary);
-    root.style.setProperty("--ktheme-on-primary", c.onPrimary);
-    root.style.setProperty("--ktheme-primary-container", c.primaryContainer);
-    root.style.setProperty(
-      "--ktheme-on-primary-container",
-      c.onPrimaryContainer,
-    );
-    root.style.setProperty("--ktheme-secondary", c.secondary);
-    root.style.setProperty("--ktheme-on-secondary", c.onSecondary);
-    root.style.setProperty(
-      "--ktheme-secondary-container",
-      c.secondaryContainer,
-    );
-    root.style.setProperty(
-      "--ktheme-on-secondary-container",
-      c.onSecondaryContainer,
-    );
-    root.style.setProperty("--ktheme-tertiary", c.tertiary);
-    root.style.setProperty("--ktheme-on-tertiary", c.onTertiary);
-    root.style.setProperty("--ktheme-background", c.background);
-    root.style.setProperty("--ktheme-on-background", c.onBackground);
-    root.style.setProperty("--ktheme-surface", c.surface);
-    root.style.setProperty("--ktheme-on-surface", c.onSurface);
-    root.style.setProperty("--ktheme-surface-variant", c.surfaceVariant);
-    root.style.setProperty("--ktheme-on-surface-variant", c.onSurfaceVariant);
-    root.style.setProperty("--ktheme-outline", c.outline);
-    root.style.setProperty("--ktheme-error", c.error);
-    root.style.setProperty("--ktheme-on-error", c.onError);
+    batchSetCssVariables(document.documentElement, {
+      "--ktheme-primary": c.primary,
+      "--ktheme-on-primary": c.onPrimary,
+      "--ktheme-primary-container": c.primaryContainer,
+      "--ktheme-on-primary-container": c.onPrimaryContainer,
+      "--ktheme-secondary": c.secondary,
+      "--ktheme-on-secondary": c.onSecondary,
+      "--ktheme-secondary-container": c.secondaryContainer,
+      "--ktheme-on-secondary-container": c.onSecondaryContainer,
+      "--ktheme-tertiary": c.tertiary,
+      "--ktheme-on-tertiary": c.onTertiary,
+      "--ktheme-background": c.background,
+      "--ktheme-on-background": c.onBackground,
+      "--ktheme-surface": c.surface,
+      "--ktheme-on-surface": c.onSurface,
+      "--ktheme-surface-variant": c.surfaceVariant,
+      "--ktheme-on-surface-variant": c.onSurfaceVariant,
+      "--ktheme-outline": c.outline,
+      "--ktheme-error": c.error,
+      "--ktheme-on-error": c.onError,
 
-    root.style.setProperty("--md-sys-color-primary", c.primary);
-    root.style.setProperty("--md-sys-color-on-primary", c.onPrimary);
-    root.style.setProperty(
-      "--md-sys-color-primary-container",
-      c.primaryContainer,
-    );
-    root.style.setProperty(
-      "--md-sys-color-on-primary-container",
-      c.onPrimaryContainer,
-    );
-    root.style.setProperty("--md-sys-color-secondary", c.secondary);
-    root.style.setProperty("--md-sys-color-on-secondary", c.onSecondary);
-    root.style.setProperty(
-      "--md-sys-color-secondary-container",
-      c.secondaryContainer,
-    );
-    root.style.setProperty(
-      "--md-sys-color-on-secondary-container",
-      c.onSecondaryContainer,
-    );
-    root.style.setProperty("--md-sys-color-tertiary", c.tertiary);
-    root.style.setProperty("--md-sys-color-on-tertiary", c.onTertiary);
-    root.style.setProperty("--md-sys-color-background", c.background);
-    root.style.setProperty("--md-sys-color-on-background", c.onBackground);
-    root.style.setProperty("--md-sys-color-surface", c.surface);
-    root.style.setProperty("--md-sys-color-on-surface", c.onSurface);
-    root.style.setProperty("--md-sys-color-surface-variant", c.surfaceVariant);
-    root.style.setProperty(
-      "--md-sys-color-on-surface-variant",
-      c.onSurfaceVariant,
-    );
-    root.style.setProperty("--md-sys-color-outline", c.outline);
-    root.style.setProperty("--md-sys-color-error", c.error);
-    root.style.setProperty("--md-sys-color-on-error", c.onError);
+      "--md-sys-color-primary": c.primary,
+      "--md-sys-color-on-primary": c.onPrimary,
+      "--md-sys-color-primary-container": c.primaryContainer,
+      "--md-sys-color-on-primary-container": c.onPrimaryContainer,
+      "--md-sys-color-secondary": c.secondary,
+      "--md-sys-color-on-secondary": c.onSecondary,
+      "--md-sys-color-secondary-container": c.secondaryContainer,
+      "--md-sys-color-on-secondary-container": c.onSecondaryContainer,
+      "--md-sys-color-tertiary": c.tertiary,
+      "--md-sys-color-on-tertiary": c.onTertiary,
+      "--md-sys-color-background": c.background,
+      "--md-sys-color-on-background": c.onBackground,
+      "--md-sys-color-surface": c.surface,
+      "--md-sys-color-on-surface": c.onSurface,
+      "--md-sys-color-surface-variant": c.surfaceVariant,
+      "--md-sys-color-on-surface-variant": c.onSurfaceVariant,
+      "--md-sys-color-outline": c.outline,
+      "--md-sys-color-error": c.error,
+      "--md-sys-color-on-error": c.onError,
 
-    root.style.setProperty("--c-primary", c.primary);
-    root.style.setProperty("--c-on-primary", c.onPrimary);
-    root.style.setProperty("--c-primary-container", c.primaryContainer);
-    root.style.setProperty("--c-on-primary-container", c.onPrimaryContainer);
-    root.style.setProperty("--c-secondary", c.secondary);
-    root.style.setProperty("--c-on-secondary", c.onSecondary);
-    root.style.setProperty("--c-secondary-container", c.secondaryContainer);
-    root.style.setProperty(
-      "--c-on-secondary-container",
-      c.onSecondaryContainer,
-    );
-    root.style.setProperty("--c-tertiary", c.tertiary);
-    root.style.setProperty("--c-on-tertiary", c.onTertiary);
-    root.style.setProperty("--c-background", c.background);
-    root.style.setProperty("--c-on-background", c.onBackground);
-    root.style.setProperty("--c-surface", c.surface);
-    root.style.setProperty("--c-on-surface", c.onSurface);
-    root.style.setProperty("--c-surface-variant", c.surfaceVariant);
-    root.style.setProperty("--c-on-surface-variant", c.onSurfaceVariant);
-    root.style.setProperty("--c-outline", c.outline);
-    root.style.setProperty("--c-error", c.error);
-    root.style.setProperty("--c-on-error", c.onError);
-  }, [state.currentTheme]);
+      "--c-primary": c.primary,
+      "--c-on-primary": c.onPrimary,
+      "--c-primary-container": c.primaryContainer,
+      "--c-on-primary-container": c.onPrimaryContainer,
+      "--c-secondary": c.secondary,
+      "--c-on-secondary": c.onSecondary,
+      "--c-secondary-container": c.secondaryContainer,
+      "--c-on-secondary-container": c.onSecondaryContainer,
+      "--c-tertiary": c.tertiary,
+      "--c-on-tertiary": c.onTertiary,
+      "--c-background": c.background,
+      "--c-on-background": c.onBackground,
+      "--c-surface": c.surface,
+      "--c-on-surface": c.onSurface,
+      "--c-surface-variant": c.surfaceVariant,
+      "--c-on-surface-variant": c.onSurfaceVariant,
+      "--c-outline": c.outline,
+      "--c-error": c.error,
+      "--c-on-error": c.onError,
+    });
+  }, [state.currentTheme.colorScheme]);
+
+  const contextValue = useMemo(() => ({ state, dispatch }), [state]);
 
   return (
-    <ThemeContext.Provider value={{ state, dispatch }}>
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );
