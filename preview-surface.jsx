@@ -702,9 +702,7 @@ function IconicSurface() {
             >
               RADAR · 1020
             </div>
-            <div style={{ fontSize: 20, fontWeight: 700 }}>
-              12 NEARBY
-            </div>
+            <div style={{ fontSize: 20, fontWeight: 700 }}>12 NEARBY</div>
             <div style={{ fontSize: 20, color: "rgba(243,233,255,.6)" }}>
               LINK · CONNECTED
             </div>

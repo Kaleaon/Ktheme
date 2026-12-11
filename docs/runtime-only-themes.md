@@ -21,17 +21,17 @@ into the runtime directory. Their values are owned by the app, not by
 Ktheme — fix drift or contrast in the app, not here. They pass the
 theme schema and their on\*/base pairs today, so they stay shippable.
 
-| Theme | Owner | Notes |
-| --- | --- | --- |
-| `cleverferret-gold` | Linkpoint app | Elegant gold on dark; author CleverFerret. Also listed in the linkpoint-agy design-system package. |
-| `firestorm` | Linkpoint app | Firestorm third-party viewer look, fire orange on near-black. |
+| Theme               | Owner         | Notes                                                                                                                                                                                                                                                          |
+| ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cleverferret-gold` | Linkpoint app | Elegant gold on dark; author CleverFerret. Also listed in the linkpoint-agy design-system package.                                                                                                                                                             |
+| `firestorm`         | Linkpoint app | Firestorm third-party viewer look, fire orange on near-black.                                                                                                                                                                                                  |
 | `linkpoint-default` | Linkpoint app | The default Linkpoint blue theme. Tertiary sits **2.48:1 on surface** — below the K7 3:1 advisory line for status-as-text, the worst of the 11 advisory pairs. That is the app's call to fix; there is nowhere to fix it at the root while it is app-specific. |
-| `sl-classic` | Linkpoint app | Classic Linden Lab viewer look, Linden blue on deep slate. |
+| `sl-classic`        | Linkpoint app | Classic Linden Lab viewer look, Linden blue on deep slate.                                                                                                                                                                                                     |
 
 ## Decided, no longer held
 
-| Theme | Decided by | Notes |
-| --- | --- | --- |
+| Theme        | Decided by                          | Notes                                                                                                                                                                                                                                               |
+| ------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `metro-zune` | DECISION X3, queue K20 (2026-11-30) | Joe ruled "align to published value": accent `#D83B01` → `#F09609` (WP7 Guide p. 62), onPrimary `#FFFFFF` → `#000000`, primaryContainer/inversePrimary `#9F6306`, and the theme promoted to canonical. Nothing is held pending a decision here now. |
 
 ## Rules for future runtime-only themes

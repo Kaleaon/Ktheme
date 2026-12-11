@@ -94,12 +94,7 @@ describe("Universal layout standards v1", () => {
     const { typeScale } = LAYOUT_STANDARDS;
     // Rung names are the ones every typography-carrying canonical theme
     // already uses in its typography.fontSize / fontWeight blocks.
-    expect(typeScale.sizeRungs).toEqual([
-      "small",
-      "medium",
-      "large",
-      "xlarge",
-    ]);
+    expect(typeScale.sizeRungs).toEqual(["small", "medium", "large", "xlarge"]);
     expect(typeScale.weightRungs).toEqual([
       "light",
       "regular",
@@ -174,9 +169,9 @@ describe("Universal layout standards v1", () => {
     )!;
     expect(Number(anim[1])).toBe(settleMs);
     expect(anim[2]).toBe(settleEase);
-    expect(
-      Number(vanilla.match(/setTimeout\(normalise,\s*(\d+)\)/)![1]),
-    ).toBe(settleMs + 20);
+    expect(Number(vanilla.match(/setTimeout\(normalise,\s*(\d+)\)/)![1])).toBe(
+      settleMs + 20,
+    );
     expect(vanilla).toContain("motion.tokens.settle");
   });
   it("pins the K23 renderer adoption: press durations stay in the settled range, reflow is 200 ms", () => {
@@ -203,9 +198,7 @@ describe("Universal layout standards v1", () => {
       expect(text).toContain("motion.tokens.press");
       const checkMs = (ms: number) => {
         if (rel.endsWith("design-canvas.jsx") && ms === 180) return;
-        expect(ms === reflowMs || (ms >= pressLo && ms <= pressHi)).toBe(
-          true,
-        );
+        expect(ms === reflowMs || (ms >= pressLo && ms <= pressHi)).toBe(true);
       };
       for (const line of text.split("\n")) {
         if (!line.includes("transition")) continue;

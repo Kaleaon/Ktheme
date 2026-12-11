@@ -136,7 +136,19 @@ function replaceSection(content, startMarker, endMarker, generated) {
     throw new Error(`Missing marker section: ${startMarker} ... ${endMarker}`);
   }
 
-  return content.replace(pattern, `$1${generated}$3`);
+  return content.replace(
+    pattern,
+    (_match, open, _body, close, offset, fullText) => {
+      const precededByBlankLine =
+        offset === 0 ||
+        fullText.slice(Math.max(0, offset - 2), offset) === "\n\n";
+      const normalized =
+        precededByBlankLine && !generated.startsWith("\n")
+          ? `\n${generated}`
+          : generated;
+      return `${open}${normalized}${close}`;
+    },
+  );
 }
 
 function generateReadmeContent() {

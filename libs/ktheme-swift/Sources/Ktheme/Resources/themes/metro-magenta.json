@@ -5,14 +5,7 @@
     "description": "High-contrast Windows Phone Metro variant on a pure black field with vivid magenta tile accent",
     "author": "Linkpoint",
     "version": "1.0.0",
-    "tags": [
-      "dark",
-      "metro",
-      "windows-phone",
-      "flat",
-      "tile",
-      "magenta"
-    ],
+    "tags": ["dark", "metro", "windows-phone", "flat", "tile", "magenta"],
     "createdAt": "2026-11-30T00:00:00.000Z",
     "updatedAt": "2026-11-30T00:00:00.000Z"
   },
