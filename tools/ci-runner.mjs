@@ -356,21 +356,13 @@ function comparePNGBuffers(bufA, bufB, colorThreshold = 15) {
 // Helper to resolve Playwright browser launch
 async function getPlaywrightBrowser() {
   const playwright = await import("playwright");
-  const possiblePaths = [
-    process.env.CHROMIUM_PATH,
-    "/bin/google-chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium-browser",
-    "/usr/bin/chromium",
-  ].filter(Boolean);
-
-  let executablePath = possiblePaths.find((p) => fs.existsSync(p));
-
   const launchOpts = {
     headless: true,
     args: [
       "--no-sandbox",
       "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
       "--font-render-hinting=none",
       "--force-color-profile=srgb",
     ],
@@ -386,18 +378,43 @@ async function getPlaywrightBrowser() {
   try {
     return await playwright.chromium.launch(launchOpts);
   } catch (err) {
+    const msPlaywrightDir = path.join(
+      process.env.HOME || "/root",
+      ".cache/ms-playwright",
+    );
+    const cachedHeadlessShells = [];
+    if (fs.existsSync(msPlaywrightDir)) {
+      try {
+        for (const entry of fs
+          .readdirSync(msPlaywrightDir)
+          .filter((d) => d.startsWith("chromium_headless_shell-"))
+          .sort()
+          .reverse()) {
+          cachedHeadlessShells.push(
+            path.join(
+              msPlaywrightDir,
+              entry,
+              "chrome-headless-shell-linux64/chrome-headless-shell",
+            ),
+            path.join(msPlaywrightDir, entry, "chrome-linux/headless_shell"),
+          );
+        }
+      } catch (_) {}
+    }
+
     const possiblePaths = [
+      ...cachedHeadlessShells,
       "/bin/google-chrome",
       "/usr/bin/google-chrome",
       "/usr/bin/chromium-browser",
       "/usr/bin/chromium",
     ].filter(Boolean);
 
-    let executablePath = possiblePaths.find((p) => fs.existsSync(p));
-    if (executablePath) {
+    const fallbackExec = possiblePaths.find((p) => fs.existsSync(p));
+    if (fallbackExec) {
       return await playwright.chromium.launch({
         ...launchOpts,
-        executablePath,
+        executablePath: fallbackExec,
       });
     }
     throw err;
@@ -1141,16 +1158,18 @@ async function taskVisualSuite() {
   let targetUrl;
 
   const docsIndex = path.join(cwd, "docs/index.html");
-  const sweepSample = path.join(cwd, "docs/samples/lcars-open-field.html");
+  const lcarsSample = path.join(cwd, "docs/samples/lcars-open-field.html");
   const kthemeHtml = path.join(cwd, "Ktheme.html");
   const rootIndex = path.join(cwd, "index.html");
+  let waitSelector = "#root > *";
 
   if (fs.existsSync(docsIndex)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/docs/index.html`;
-  } else if (fs.existsSync(sweepSample)) {
+  } else if (fs.existsSync(lcarsSample)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/docs/samples/lcars-open-field.html`;
+    waitSelector = "body > *";
   } else if (fs.existsSync(kthemeHtml)) {
     server = await startServerHarness(cwd, customPort);
     targetUrl = `${server.url}/Ktheme.html`;
@@ -1171,30 +1190,56 @@ async function taskVisualSuite() {
   ];
 
   let browser;
+  let context;
   let allMatched = true;
 
   try {
     browser = await getPlaywrightBrowser();
+    context = await browser.newContext();
 
     for (const vp of viewports) {
       log(
         `Capturing visual snapshots for viewport: ${vp.name} (${vp.width}x${vp.height})`,
         "info",
       );
-      const page = await browser.newPage({
-        viewport: { width: vp.width, height: vp.height },
-      });
-      await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) =>
-        r.abort(),
-      );
+      const page = await context.newPage();
+      await page.setViewportSize({ width: vp.width, height: vp.height });
       await page
-        .goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 })
+        .goto(targetUrl, { waitUntil: "networkidle", timeout: 15000 })
+        .catch(() =>
+          page
+            .goto(targetUrl, { waitUntil: "load", timeout: 15000 })
+            .catch(() =>
+              page
+                .goto(targetUrl, {
+                  waitUntil: "domcontentloaded",
+                  timeout: 15000,
+                })
+                .catch(() => {}),
+            ),
+        );
+      await page
+        .waitForSelector(waitSelector, { timeout: 20000 })
         .catch(() => {});
-      if (!targetUrl.endsWith("/docs/samples/lcars-open-field.html")) {
-        await page
-          .waitForSelector("#root > *", { timeout: 20000 })
-          .catch(() => {});
-      }
+      await page
+        .evaluate(async () => {
+          if (document.fonts) {
+            const specs = new Set(
+              [...document.fonts].map(
+                (f) =>
+                  `${f.weight || "400"} 16px "${f.family.replace(
+                    /^['"]|['"]$/g,
+                    "",
+                  )}"`,
+              ),
+            );
+            await Promise.allSettled(
+              [...specs].map((spec) => document.fonts.load(spec, "RADAR 1020")),
+            );
+            await document.fonts.ready;
+          }
+        })
+        .catch(() => {});
       await page.waitForTimeout(500);
 
       // Attempt interactive panel triggers if available
@@ -1259,6 +1304,7 @@ async function taskVisualSuite() {
     log(`Visual suite error: ${err.message}`, "error");
     return false;
   } finally {
+    if (context) await context.close();
     if (browser) await browser.close();
     if (server) await server.close();
   }

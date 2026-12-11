@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual } from "util";
 import { migrateTheme, SCHEMA_VERSION } from "../../../src/core/migrations";
 import { ThemeEngine } from "../../../src/core/ThemeEngine";
 
@@ -85,7 +85,7 @@ function isLikelyTheme(json: Record<string, unknown>): boolean {
     !Array.isArray(json.metadata) &&
     Boolean(
       (json.metadata as Record<string, unknown>).id ||
-        (json.metadata as Record<string, unknown>).name,
+      (json.metadata as Record<string, unknown>).name,
     )
   ) {
     return true;

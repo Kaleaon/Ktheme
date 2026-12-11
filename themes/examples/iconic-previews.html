@@ -24,7 +24,22 @@
       }
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        /* K25: the floor was 300px, so the grid went 3-wide as soon as
+           the viewport allowed 3 x 300 px panels — but the LCARS rail is
+           a fixed 196 px, so at a 984 px viewport the text column was
+           34 px and body copy clipped past the panel edge ("connected"
+           +27 px, "electric" +8 px; TNG clipped below ~1065 px, Picard
+           below ~1010 px). The floor is now 340 px: fixed chrome is
+           266 px (196 rail + 10 gap + 32 body padding + 28 content
+           padding), so a 340 px panel leaves the 91 px longest word
+           inside the panel edge with margin; 3 columns now start at a
+           1056 px grid (1104 px viewport) instead of 936 px (984 px).
+           355 px or more would kill the 3-column layout outright —
+           3 x 355 + 2 x 18 = 1101 exceeds the 1100 px max-width. The
+           min(340px, 100%) keeps the single column from overflowing a
+           narrower-than-340 px grid (phones); the 196 px rail itself is
+           untouched, per the page rule. */
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
         gap: 18px;
         max-width: 1100px;
         margin: 0 auto;
@@ -117,10 +132,13 @@
         background: #000000;
         padding: 14px;
         /* K22: the content column must hold its 1fr track — without
-           min-width: 0 the grid item's min-content (the paragraph's
-           unbreakable "hologram/electric-blue") forces the column wider
+           min-width: 0 the grid item's min-content forces the column wider
            than the track, and the 20 px content title overflows the panel
-           edge instead of wrapping. */
+           edge instead of wrapping. (K24: the paragraph's old
+           "hologram/electric-blue" was the same failure mode — it clipped
+           47 px past the panel edge at the 1280 px three-column layout —
+           and was reworded out rather than shrinking the 196 px rail,
+           which the page rules keep fixed.) */
         min-width: 0;
       }
       .lcars .content p {
@@ -437,7 +455,7 @@
             <div class="sweep"></div>
             <strong>Local chat · 2010</strong>
             <p class="lcars-font">
-              Same LCARS format with shaded hologram/electric-blue presentation.
+              Same LCARS format, shaded in electric blue.
             </p>
           </div>
         </div>
