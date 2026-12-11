@@ -85,7 +85,7 @@ function isLikelyTheme(json: Record<string, unknown>): boolean {
     !Array.isArray(json.metadata) &&
     Boolean(
       (json.metadata as Record<string, unknown>).id ||
-      (json.metadata as Record<string, unknown>).name,
+        (json.metadata as Record<string, unknown>).name,
     )
   ) {
     return true;
