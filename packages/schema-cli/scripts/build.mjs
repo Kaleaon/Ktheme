@@ -37,6 +37,7 @@ const dtsContent = `export interface SyncOptions {
   targets?: string[];
   check?: boolean;
   apply?: boolean;
+  minProcessed?: number;
 }
 
 export interface SyncResult {

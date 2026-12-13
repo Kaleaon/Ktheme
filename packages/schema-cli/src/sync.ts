@@ -8,6 +8,7 @@ export interface SyncOptions {
   targets?: string[];
   check?: boolean;
   apply?: boolean;
+  minProcessed?: number;
 }
 
 export interface SyncResult {
@@ -186,6 +187,14 @@ export function syncSchemas(options?: SyncOptions): SyncResult {
       console.error(`[ERR] Failed to process ${filePath}:`, err);
       errorCount += 1;
     }
+  }
+
+  const minProcessed = options?.minProcessed ?? 0;
+  if (processed < minProcessed) {
+    errorCount += 1;
+    console.error(
+      `[ERR] Processed ${processed} theme file(s), which is below the required minimum of ${minProcessed}. Ensure theme JSON files exist in the target path(s): ${targetDirs.join(", ")}`,
+    );
   }
 
   console.log(
