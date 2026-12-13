@@ -246,6 +246,68 @@ test("CLI: sync --apply migrates theme to schemaVersion 2", () => {
   }
 });
 
+test("CLI: sync --check --min-processed 1 fails on empty directory", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ktheme-empty-"));
+  try {
+    assert.throws(
+      () => {
+        execFileSync(
+          process.execPath,
+          [cliPath, "sync", "--check", "--min-processed", "1", tmpDir],
+          { encoding: "utf-8", stdio: "pipe" },
+        );
+      },
+      (err) => {
+        assert.equal(err.status, 1);
+        assert.match(
+          err.stderr || err.stdout,
+          /below the required minimum of 1/,
+        );
+        return true;
+      },
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("CLI: sync --check defaults min-processed to 1 when CI=true", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ktheme-ci-empty-"));
+  try {
+    assert.throws(
+      () => {
+        execFileSync(process.execPath, [cliPath, "sync", "--check", tmpDir], {
+          encoding: "utf-8",
+          stdio: "pipe",
+          env: { ...process.env, CI: "true" },
+        });
+      },
+      (err) => {
+        assert.equal(err.status, 1);
+        assert.match(
+          err.stderr || err.stdout,
+          /below the required minimum of 1/,
+        );
+        return true;
+      },
+    );
+
+    // Explicit --min-processed=0 overrides CI default
+    const output = execFileSync(
+      process.execPath,
+      [cliPath, "sync", "--check", "--min-processed=0", tmpDir],
+      {
+        encoding: "utf-8",
+        env: { ...process.env, CI: "true" },
+      },
+    );
+    assert.match(output, /Processed: 0/);
+    assert.match(output, /Errors: 0/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test("Package exports: exposes programmatic API", async () => {
   const schemaPkg = await import(indexPath);
   assert.equal(typeof schemaPkg.syncSchemas, "function");
