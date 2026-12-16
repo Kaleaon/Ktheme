@@ -322,6 +322,7 @@ function PivotHeader({
       </p>
       <div
         ref={viewportRef}
+        className="pv-viewport"
         tabIndex={0}
         role="region"
         aria-label={`${appTitle} sections. Use left and right arrow keys to move one section.`}
@@ -330,7 +331,7 @@ function PivotHeader({
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        style={{ overflow: "hidden", outline: "none" }}
+        style={{ overflow: "hidden" }}
       >
         <div
           role="tablist"

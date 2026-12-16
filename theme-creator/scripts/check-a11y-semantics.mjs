@@ -181,6 +181,23 @@ const checks = [
       },
     ],
   },
+  {
+    file: "src/index.css",
+    rules: [
+      {
+        regex: /input\[type="range"\]:focus-visible/,
+        message: 'index.css is missing input[type="range"]:focus-visible ring rule.',
+      },
+      {
+        regex: /\.catalog-item-card:focus-visible/,
+        message: "index.css is missing .catalog-item-card:focus-visible ring rule.",
+      },
+      {
+        regex: /^(?!.*outline:\s*none\b)/s,
+        message: "index.css must not suppress focus outlines with outline: none.",
+      },
+    ],
+  },
 ];
 
 const failures = [];

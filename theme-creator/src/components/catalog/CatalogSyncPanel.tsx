@@ -132,7 +132,7 @@ export function CatalogSyncPanel() {
         >
           <div
             className="catalog-list"
-            style={{ maxHeight: "420px", overflowY: "auto" }}
+            style={{ maxHeight: "420px", overflowY: "auto", padding: "4px" }}
           >
             {filteredComponents.map((item) => (
               <div
