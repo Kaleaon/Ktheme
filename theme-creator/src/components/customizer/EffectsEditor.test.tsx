@@ -154,4 +154,25 @@ describe("EffectsEditor Range Slider ARIA Accessibility Tests", () => {
       }),
     });
   });
+
+  it("renders reducedMotionPolicy selector and dispatches UPDATE_EFFECTS on change", () => {
+    const { getByLabelText } = render(<EffectsEditor />);
+    const select = getByLabelText("Reduced motion policy") as HTMLSelectElement;
+
+    expect(select).toHaveValue("reduce");
+    expect(Array.from(select.options).map((o) => o.value)).toEqual([
+      "none",
+      "reduce",
+      "disable",
+    ]);
+
+    fireEvent.change(select, { target: { value: "disable" } });
+
+    expect(mockDispatch).toHaveBeenCalledWith({
+      type: "UPDATE_EFFECTS",
+      payload: expect.objectContaining({
+        animations: expect.objectContaining({ reducedMotionPolicy: "disable" }),
+      }),
+    });
+  });
 });

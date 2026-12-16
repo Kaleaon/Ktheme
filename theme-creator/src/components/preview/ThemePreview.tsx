@@ -1,8 +1,18 @@
-import { useMemo } from "react";
-import { useTheme } from "../../state/ThemeContext.tsx";
-import type { KTheme } from "../../types/theme.ts";
+import { useEffect, useMemo, useState } from "react";
+import { useTheme } from "../../state/ThemeContext";
+import type { KTheme } from "../../types/theme";
 
-function getCSSVars(theme: KTheme): React.CSSProperties {
+function getPrefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getCSSVars(
+  theme: KTheme,
+  prefersReducedMotion: boolean,
+): React.CSSProperties {
   const c = theme.colorScheme;
   const effects = theme.effects || {};
   const typo = theme.typography;
@@ -107,9 +117,15 @@ function getCSSVars(theme: KTheme): React.CSSProperties {
     vars["--preview-background"] =
       `linear-gradient(${gradients.angle}deg, ${stops})`;
   } else vars["--preview-background"] = c.background;
+  const effectiveTransitionDuration =
+    prefersReducedMotion && transitions?.enabled
+      ? Math.max(80, Math.round(transitions.duration * 0.4))
+      : transitions?.duration ?? 0;
   vars["--preview-transition"] = transitions?.enabled
     ? transitions.properties
-        .map((property) => `${property} ${transitions.duration}ms ease`)
+        .map(
+          (property) => `${property} ${effectiveTransitionDuration}ms ease`,
+        )
         .join(", ")
     : "none";
 
@@ -126,28 +142,71 @@ export function ThemePreview() {
   const overlay = effects.overlays;
   const noise = effects.noise;
   const animations = effects.animations;
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(
+    getPrefersReducedMotion,
+  );
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return;
+    }
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mql.matches);
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", handleChange);
+      return () => mql.removeEventListener("change", handleChange);
+    }
+    if (typeof mql.addListener === "function") {
+      mql.addListener(handleChange);
+      return () => mql.removeListener(handleChange);
+    }
+  }, []);
+
+  const reducedMotionPolicy = animations?.reducedMotionPolicy ?? "reduce";
+  const effectiveAnimationsEnabled =
+    Boolean(animations?.enabled) &&
+    !(prefersReducedMotion && reducedMotionPolicy === "disable");
+  const effectiveAnimationDuration =
+    effectiveAnimationsEnabled && animations
+      ? prefersReducedMotion && reducedMotionPolicy === "reduce"
+        ? Math.max(80, Math.round(animations.duration * 0.35))
+        : animations.duration
+      : undefined;
+  const effectiveShimmerEnabled =
+    Boolean(shimmer?.enabled) && !prefersReducedMotion;
+
   const previewVars = useMemo(
-    () => getCSSVars(theme),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [theme.colorScheme, theme.effects, theme.typography],
+    () => getCSSVars(theme, prefersReducedMotion),
+    [theme, prefersReducedMotion],
   );
 
   return (
     <div className="preview-wrapper" style={previewVars}>
       <div
         className={`preview-frame ${
-          animations?.enabled ? "effects-animated" : ""
+          effectiveAnimationsEnabled ? "effects-animated" : ""
         }`}
+        data-reduced-motion={prefersReducedMotion ? "true" : "false"}
+        data-reduced-motion-policy={reducedMotionPolicy}
         style={{
           background: "var(--preview-background)",
           color: "var(--c-on-background)",
           fontFamily: "var(--font-family, system-ui)",
           backdropFilter: blur?.enabled ? `blur(${blur.radius}px)` : undefined,
           transition: "var(--preview-transition)",
-          animationDuration: animations?.enabled
-            ? `${animations.duration}ms`
+          animationDuration:
+            effectiveAnimationDuration !== undefined
+              ? `${effectiveAnimationDuration}ms`
+              : undefined,
+          animationTimingFunction: effectiveAnimationsEnabled
+            ? animations?.easing
             : undefined,
-          animationTimingFunction: animations?.easing,
         }}
       >
         {overlay?.enabled && (
@@ -305,13 +364,15 @@ export function ThemePreview() {
             {metallic?.enabled && (
               <div
                 className={`pv-metallic ${
-                  shimmer?.enabled ? "pv-shimmer" : ""
+                  effectiveShimmerEnabled ? "pv-shimmer" : ""
                 }`}
                 style={{
                   background: "var(--metallic-gradient)",
-                  backgroundSize: shimmer?.enabled ? "200% 100%" : undefined,
-                  animationDuration: shimmer?.enabled
-                    ? `${shimmer.speed}s`
+                  backgroundSize: effectiveShimmerEnabled
+                    ? "200% 100%"
+                    : undefined,
+                  animationDuration: effectiveShimmerEnabled
+                    ? `${shimmer?.speed}s`
                     : undefined,
                   color: metallic.gradient.shadow,
                   boxShadow: "var(--shadow)",
