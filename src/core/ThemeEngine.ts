@@ -258,6 +258,7 @@ export class ThemeEngine {
         "adaptation",
         "accessibility",
         "layouts",
+        "motion",
       ],
       "",
     );
@@ -519,7 +520,11 @@ export class ThemeEngine {
     }
 
     if (theme.tokens) {
-      checkAllowedKeys(theme.tokens, ["density", "corners"], "tokens");
+      checkAllowedKeys(
+        theme.tokens,
+        ["density", "corners", "spatial", "elevation", "zIndex", "motion"],
+        "tokens",
+      );
       if (theme.tokens.density) {
         checkAllowedKeys(
           theme.tokens.density,
@@ -1216,6 +1221,130 @@ export class ThemeEngine {
           "tokens.corners",
         );
       }
+    }
+
+    const validateMotionGroup = (
+      motionObj: unknown,
+      basePath: string,
+    ): void => {
+      if (
+        !motionObj ||
+        typeof motionObj !== "object" ||
+        Array.isArray(motionObj)
+      ) {
+        addError(
+          `Motion token group at ${basePath} must be an object`,
+          "invalid-token",
+          basePath,
+        );
+        return;
+      }
+      const group = motionObj as Record<string, unknown>;
+      const validateDurationToken = (
+        token: unknown,
+        tokenPath: string,
+      ): void => {
+        if (!token || typeof token !== "object" || Array.isArray(token)) {
+          addError(
+            `Duration token at ${tokenPath} must be an object`,
+            "invalid-token",
+            tokenPath,
+          );
+          return;
+        }
+        const t = token as Record<string, unknown>;
+        if (t.$type !== "duration") {
+          addError(
+            `Duration token at ${tokenPath} must have $type "duration"`,
+            "invalid-token",
+            `${tokenPath}.$type`,
+          );
+        }
+        if (
+          typeof t.$value !== "string" ||
+          !/^\d+(\.\d+)?(ms|s)$/.test(t.$value)
+        ) {
+          addError(
+            `Duration token at ${tokenPath} must have a valid $value string in ms or s (e.g. "200ms", "0.2s")`,
+            "invalid-token",
+            `${tokenPath}.$value`,
+          );
+        }
+      };
+
+      const validateEasingToken = (token: unknown, tokenPath: string): void => {
+        if (!token || typeof token !== "object" || Array.isArray(token)) {
+          addError(
+            `Easing token at ${tokenPath} must be an object`,
+            "invalid-token",
+            tokenPath,
+          );
+          return;
+        }
+        const t = token as Record<string, unknown>;
+        if (t.$type !== "cubicBezier") {
+          addError(
+            `Easing token at ${tokenPath} must have $type "cubicBezier"`,
+            "invalid-token",
+            `${tokenPath}.$type`,
+          );
+        }
+        const val = t.$value;
+        if (
+          !Array.isArray(val) ||
+          val.length !== 4 ||
+          !val.every((n) => typeof n === "number" && Number.isFinite(n)) ||
+          val[0] < 0 ||
+          val[0] > 1 ||
+          val[2] < 0 ||
+          val[2] > 1
+        ) {
+          addError(
+            `Easing token at ${tokenPath} must have a $value array of 4 finite numbers [x1, y1, x2, y2] with x1 and x2 in [0, 1]`,
+            "invalid-token",
+            `${tokenPath}.$value`,
+          );
+        }
+      };
+
+      if (group.duration !== undefined) {
+        validateDurationToken(group.duration, `${basePath}.duration`);
+      }
+      if (group.easing !== undefined) {
+        validateEasingToken(group.easing, `${basePath}.easing`);
+      }
+      if (group.reducedMotion !== undefined) {
+        if (
+          !group.reducedMotion ||
+          typeof group.reducedMotion !== "object" ||
+          Array.isArray(group.reducedMotion)
+        ) {
+          addError(
+            `Reduced motion group at ${basePath}.reducedMotion must be an object`,
+            "invalid-token",
+            `${basePath}.reducedMotion`,
+          );
+        } else {
+          const rm = group.reducedMotion as Record<string, unknown>;
+          if (rm.duration !== undefined) {
+            validateDurationToken(
+              rm.duration,
+              `${basePath}.reducedMotion.duration`,
+            );
+          }
+          if (rm.easing !== undefined) {
+            validateEasingToken(rm.easing, `${basePath}.reducedMotion.easing`);
+          }
+        }
+      }
+    };
+
+    if (theme.motion !== undefined) {
+      validateMotionGroup(theme.motion, "motion");
+    }
+    const tokensRecord = theme.tokens as Record<string, unknown> | undefined;
+    if (tokensRecord?.motion !== undefined) {
+      validateMotionGroup(tokensRecord.motion, "tokens.motion");
     }
 
     if (theme.accessibility) {

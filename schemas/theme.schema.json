@@ -168,9 +168,13 @@
           "additionalProperties": true
         },
         "elevation": { "$ref": "#/properties/elevation" },
-        "zIndex": { "$ref": "#/properties/zIndex" }
+        "zIndex": { "$ref": "#/properties/zIndex" },
+        "motion": { "$ref": "#/$defs/dtcgMotionTokenGroup" }
       },
       "additionalProperties": true
+    },
+    "motion": {
+      "$ref": "#/$defs/dtcgMotionTokenGroup"
     },
     "spatial": {
       "type": "object",
@@ -241,6 +245,69 @@
     },
     "accessibility": {
       "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "dtcgDurationToken": {
+      "type": "object",
+      "description": "W3C DTCG duration token ($type: duration) with numeric value in ms or s",
+      "required": ["$type", "$value"],
+      "properties": {
+        "$type": { "const": "duration" },
+        "$value": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(ms|s)$"
+        },
+        "$description": { "type": "string" },
+        "$extensions": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "dtcgCubicBezierToken": {
+      "type": "object",
+      "description": "W3C DTCG cubicBezier easing token ($type: cubicBezier) with [x1, y1, x2, y2] coordinates",
+      "required": ["$type", "$value"],
+      "properties": {
+        "$type": { "const": "cubicBezier" },
+        "$value": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number" },
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number" }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "$description": { "type": "string" },
+        "$extensions": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "dtcgMotionTokenGroup": {
+      "type": "object",
+      "description": "W3C DTCG motion token group defining duration, cubicBezier easing, and reducedMotion overrides",
+      "properties": {
+        "$type": { "type": "string" },
+        "$description": { "type": "string" },
+        "$extensions": { "type": "object" },
+        "duration": { "$ref": "#/$defs/dtcgDurationToken" },
+        "easing": { "$ref": "#/$defs/dtcgCubicBezierToken" },
+        "reducedMotion": {
+          "type": "object",
+          "description": "WCAG 2.3.3 reduced-motion token overrides",
+          "properties": {
+            "$type": { "type": "string" },
+            "$description": { "type": "string" },
+            "duration": { "$ref": "#/$defs/dtcgDurationToken" },
+            "easing": { "$ref": "#/$defs/dtcgCubicBezierToken" }
+          },
+          "additionalProperties": true
+        }
+      },
       "additionalProperties": true
     }
   },
