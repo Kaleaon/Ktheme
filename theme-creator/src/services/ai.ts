@@ -46,12 +46,6 @@ export interface AISession {
 
 export type AIProvider = "claude" | "gemini";
 
-export type ThemeExtractionStatus =
-  | "NO_JSON_BLOCK"
-  | "INVALID_JSON"
-  | "INVALID_SCHEMA"
-  | "SUCCESS";
-
 export interface ThemeExtractionNoJsonResult {
   status: "NO_JSON_BLOCK";
 }
@@ -314,10 +308,6 @@ function validateThemeSchemaDetailed(theme: unknown): {
   }
 
   return { valid: true };
-}
-
-export function validateThemeSchema(theme: unknown): theme is KTheme {
-  return validateThemeSchemaDetailed(theme).valid;
 }
 
 export function extractThemeResult(text: string): ThemeExtractionResult {
