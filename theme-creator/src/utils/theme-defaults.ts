@@ -4,6 +4,7 @@ import type {
   VisualEffects,
   Typography,
 } from "../types/theme.ts";
+import { cloneTheme } from "../../../src/utils/clone";
 
 export const DEFAULT_COLOR_SCHEME: ColorScheme = {
   primary: "#6750A4",
@@ -134,9 +135,9 @@ export function createDefaultTheme(): KTheme {
       updatedAt: now,
     },
     darkMode: true,
-    colorScheme: JSON.parse(JSON.stringify(DEFAULT_COLOR_SCHEME)),
-    effects: JSON.parse(JSON.stringify(DEFAULT_EFFECTS)),
-    typography: JSON.parse(JSON.stringify(DEFAULT_TYPOGRAPHY)),
+    colorScheme: cloneTheme(DEFAULT_COLOR_SCHEME),
+    effects: cloneTheme(DEFAULT_EFFECTS),
+    typography: cloneTheme(DEFAULT_TYPOGRAPHY),
   };
 }
 
