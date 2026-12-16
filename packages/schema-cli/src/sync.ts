@@ -193,7 +193,9 @@ export function syncSchemas(options?: SyncOptions): SyncResult {
   if (processed < minProcessed) {
     errorCount += 1;
     console.error(
-      `[ERR] Processed ${processed} theme file(s), which is below the required minimum of ${minProcessed}. Ensure theme JSON files exist in the target path(s): ${targetDirs.join(", ")}`,
+      `[ERR] Processed ${processed} theme file(s), which is below the required minimum of ${minProcessed}. Ensure theme JSON files exist in the target path(s): ${targetDirs.join(
+        ", ",
+      )}`,
     );
   }
 
