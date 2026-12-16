@@ -6,31 +6,94 @@ export interface BlenderPropertyGroupExport {
   propertyNames: string[];
 }
 
+const DEFAULT_RGBA_TUPLE: [number, number, number, number] = [
+  0.5, 0.5, 0.5, 1.0,
+];
+const MAX_RGBA_CACHE_SIZE = 4096;
+const RGBA_TUPLE_CACHE = new Map<string, [number, number, number, number]>();
+
+const COLOR_PROPERTY_TITLES: Readonly<Record<string, string>> = {
+  primary: "Primary",
+  on_primary: "On Primary",
+  primary_container: "Primary Container",
+  on_primary_container: "On Primary Container",
+  secondary: "Secondary",
+  on_secondary: "On Secondary",
+  secondary_container: "Secondary Container",
+  on_secondary_container: "On Secondary Container",
+  tertiary: "Tertiary",
+  on_tertiary: "On Tertiary",
+  tertiary_container: "Tertiary Container",
+  on_tertiary_container: "On Tertiary Container",
+  error: "Error",
+  on_error: "On Error",
+  error_container: "Error Container",
+  on_error_container: "On Error Container",
+  background: "Background",
+  on_background: "On Background",
+  surface: "Surface",
+  on_surface: "On Surface",
+  surface_variant: "Surface Variant",
+  on_surface_variant: "On Surface Variant",
+  outline: "Outline",
+  outline_variant: "Outline Variant",
+  scrim: "Scrim",
+  inverse_surface: "Inverse Surface",
+  inverse_on_surface: "Inverse On Surface",
+  inverse_primary: "Inverse Primary",
+  semantic_success: "Semantic Success",
+  semantic_warning: "Semantic Warning",
+  semantic_info: "Semantic Info",
+  semantic_critical: "Semantic Critical",
+};
+
+function formatColorPropertyTitle(key: string): string {
+  if (Object.prototype.hasOwnProperty.call(COLOR_PROPERTY_TITLES, key)) {
+    return COLOR_PROPERTY_TITLES[key];
+  }
+  return key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 function hexToRgbaTuple(hex: string): [number, number, number, number] {
-  const cleanHex = hex.replace("#", "");
-  if (cleanHex.length === 6) {
+  const cached = RGBA_TUPLE_CACHE.get(hex);
+  if (cached !== undefined) {
+    return cached;
+  }
+
+  const cleanHex = hex.startsWith("#") ? hex.slice(1) : hex;
+  let tuple: [number, number, number, number] | null = null;
+
+  if (cleanHex.length === 6 && /^[0-9a-fA-F]{6}$/.test(cleanHex)) {
     const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
     const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
     const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
-    return [
+    tuple = [
       Math.round(r * 10000) / 10000,
       Math.round(g * 10000) / 10000,
       Math.round(b * 10000) / 10000,
       1.0,
     ];
-  } else if (cleanHex.length === 8) {
+  } else if (cleanHex.length === 8 && /^[0-9a-fA-F]{8}$/.test(cleanHex)) {
     const r = parseInt(cleanHex.substring(0, 2), 16) / 255;
     const g = parseInt(cleanHex.substring(2, 4), 16) / 255;
     const b = parseInt(cleanHex.substring(4, 6), 16) / 255;
     const a = parseInt(cleanHex.substring(6, 8), 16) / 255;
-    return [
+    tuple = [
       Math.round(r * 10000) / 10000,
       Math.round(g * 10000) / 10000,
       Math.round(b * 10000) / 10000,
       Math.round(a * 10000) / 10000,
     ];
   }
-  return [0.5, 0.5, 0.5, 1.0];
+
+  if (tuple === null) {
+    return DEFAULT_RGBA_TUPLE;
+  }
+
+  if (RGBA_TUPLE_CACHE.size < MAX_RGBA_CACHE_SIZE) {
+    RGBA_TUPLE_CACHE.set(hex, tuple);
+  }
+  return tuple;
 }
 
 function formatTuple(tuple: [number, number, number, number]): string {
@@ -89,9 +152,7 @@ export function toBlenderPropertyGroup(
   const colorPropLines = Object.entries(colors)
     .map(([key, hex]) => {
       const tuple = hexToRgbaTuple(hex);
-      const name = key
-        .replace(/_/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase());
+      const name = formatColorPropertyTitle(key);
       return `    ${key}: bpy.props.FloatVectorProperty(name="${name}", subtype='COLOR', size=4, min=0.0, max=1.0, default=${formatTuple(
         tuple,
       )}, update=on_ktheme_update)`;
