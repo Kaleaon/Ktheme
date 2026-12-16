@@ -3,6 +3,8 @@ import "@testing-library/jest-dom";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { PresetsPanel } from "./PresetsPanel";
 import { useTheme } from "../../state/ThemeContext";
+import { PRESET_THEMES } from "../../utils/preset-themes";
+import type { KTheme } from "../../types/theme";
 
 jest.mock("../../state/ThemeContext", () => ({
   useTheme: jest.fn(),
@@ -200,5 +202,98 @@ describe("PresetsPanel Theme Deletion Dialog", () => {
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.activeElement).toBe(deleteCardBtn);
+  });
+});
+
+describe("PresetsPanel Theme Loading Reference Isolation", () => {
+  let mockDispatch: jest.Mock;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockDispatch = jest.fn();
+    (useTheme as jest.Mock).mockReturnValue({
+      state: {
+        savedThemes: [mockSavedTheme],
+      },
+      dispatch: mockDispatch,
+    });
+  });
+
+  it("dispatches a deep clone of a built-in preset without mutating the source preset", () => {
+    render(<PresetsPanel />);
+
+    const sourcePreset = PRESET_THEMES[0];
+    const presetCard = screen.getByRole("article", {
+      name: `${sourcePreset.metadata.name} preset`,
+    });
+    const loadBtn = within(presetCard).getByRole("button", { name: /Load/i });
+    fireEvent.click(loadBtn);
+
+    expect(mockDispatch).toHaveBeenCalledTimes(1);
+    const action = mockDispatch.mock.calls[0][0] as {
+      type: string;
+      payload: KTheme;
+    };
+    expect(action.type).toBe("SET_THEME");
+
+    const loadedTheme = action.payload;
+    expect(loadedTheme).toEqual(sourcePreset);
+    expect(loadedTheme).not.toBe(sourcePreset);
+    expect(loadedTheme.metadata).not.toBe(sourcePreset.metadata);
+    expect(loadedTheme.metadata.tags).not.toBe(sourcePreset.metadata.tags);
+    expect(loadedTheme.colorScheme).not.toBe(sourcePreset.colorScheme);
+    if (sourcePreset.effects) {
+      expect(loadedTheme.effects).not.toBe(sourcePreset.effects);
+    }
+
+    const originalName = sourcePreset.metadata.name;
+    const originalPrimary = sourcePreset.colorScheme.primary;
+    const originalTagCount = sourcePreset.metadata.tags.length;
+
+    loadedTheme.metadata.name = "Mutated Built-in Preset";
+    loadedTheme.metadata.tags.push("mutated-tag");
+    loadedTheme.colorScheme.primary = "#010203";
+
+    expect(sourcePreset.metadata.name).toBe(originalName);
+    expect(sourcePreset.metadata.tags).toHaveLength(originalTagCount);
+    expect(sourcePreset.colorScheme.primary).toBe(originalPrimary);
+  });
+
+  it("dispatches a deep clone of a saved theme without mutating the saved theme entry", () => {
+    render(<PresetsPanel />);
+
+    fireEvent.click(screen.getByRole("tab", { name: /Saved/i }));
+
+    const savedCard = screen.getByRole("article", {
+      name: `${mockSavedTheme.metadata.name} preset`,
+    });
+    const loadBtn = within(savedCard).getByRole("button", { name: /Load/i });
+    fireEvent.click(loadBtn);
+
+    expect(mockDispatch).toHaveBeenCalledTimes(1);
+    const action = mockDispatch.mock.calls[0][0] as {
+      type: string;
+      payload: KTheme;
+    };
+    expect(action.type).toBe("SET_THEME");
+
+    const loadedTheme = action.payload;
+    expect(loadedTheme).toEqual(mockSavedTheme);
+    expect(loadedTheme).not.toBe(mockSavedTheme);
+    expect(loadedTheme.metadata).not.toBe(mockSavedTheme.metadata);
+    expect(loadedTheme.metadata.tags).not.toBe(mockSavedTheme.metadata.tags);
+    expect(loadedTheme.colorScheme).not.toBe(mockSavedTheme.colorScheme);
+
+    const originalName = mockSavedTheme.metadata.name;
+    const originalPrimary = mockSavedTheme.colorScheme.primary;
+    const originalTagCount = mockSavedTheme.metadata.tags.length;
+
+    loadedTheme.metadata.name = "Mutated Saved Theme";
+    loadedTheme.metadata.tags.push("mutated-tag");
+    loadedTheme.colorScheme.primary = "#ABCDEF";
+
+    expect(mockSavedTheme.metadata.name).toBe(originalName);
+    expect(mockSavedTheme.metadata.tags).toHaveLength(originalTagCount);
+    expect(mockSavedTheme.colorScheme.primary).toBe(originalPrimary);
   });
 });

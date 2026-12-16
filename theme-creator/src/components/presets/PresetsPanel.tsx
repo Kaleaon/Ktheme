@@ -3,6 +3,7 @@ import { Download, Trash2 } from "lucide-react";
 import { useTheme } from "../../state/ThemeContext";
 import { PRESET_THEMES } from "../../utils/preset-themes";
 import type { KTheme } from "../../types/theme";
+import { cloneTheme } from "../../../../src/utils/clone";
 
 type SubTab = "built-in" | "saved";
 
@@ -19,7 +20,7 @@ export function PresetsPanel() {
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   function loadTheme(theme: KTheme) {
-    dispatch({ type: "SET_THEME", payload: JSON.parse(JSON.stringify(theme)) });
+    dispatch({ type: "SET_THEME", payload: cloneTheme(theme) });
     setStatusMessage(`${theme.metadata.name} loaded.`);
   }
 
