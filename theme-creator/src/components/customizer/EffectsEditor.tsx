@@ -27,6 +27,7 @@ export function EffectsEditor() {
   const overlayBlendModeId = useId();
   const focusRingColorId = useId();
   const animationsEasingId = useId();
+  const animationsReducedMotionPolicyId = useId();
   const transitionsPropertiesId = useId();
 
   function updateEffects(patch: Partial<VisualEffects>) {
@@ -565,6 +566,30 @@ export function EffectsEditor() {
                 <option key={value}>{value}</option>
               ),
             )}
+          </select>
+        </label>
+        <label className="form-field" htmlFor={animationsReducedMotionPolicyId}>
+          <span className="field-label">Reduced motion policy</span>
+          <select
+            id={animationsReducedMotionPolicyId}
+            value={animations.reducedMotionPolicy ?? "reduce"}
+            onChange={(e) =>
+              updateEffects({
+                animations: {
+                  ...animations,
+                  reducedMotionPolicy: e.target
+                    .value as NonNullable<
+                    typeof animations.reducedMotionPolicy
+                  >,
+                },
+              })
+            }
+          >
+            {(["none", "reduce", "disable"] as const).map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
           </select>
         </label>
       </EffectToggle>

@@ -1557,3 +1557,14 @@ input[type="range"]::-webkit-slider-thumb {
   line-height: 1.5;
   margin: -4px 0 6px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-shimmer,
+  .spin,
+  .effects-animated,
+  .modal-overlay,
+  .modal-dialog {
+    animation: none !important;
+    transition: none !important;
+  }
+}
