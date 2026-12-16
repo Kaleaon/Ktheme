@@ -50,6 +50,11 @@ export interface SyncResult {
 export declare function syncSchemas(options?: SyncOptions): SyncResult;
 export { ThemeEngine } from '../../src/core/ThemeEngine';
 export { migrateTheme, SCHEMA_VERSION } from '../../src/core/migrations';
+export {
+  MotionASTTransformer,
+  STANDARD_EASING_COORDINATES,
+  motionASTTransformer,
+} from '../../src/core/MotionASTTransformer';
 `;
 fs.writeFileSync(path.resolve(distDir, "index.d.ts"), dtsContent, "utf-8");
 console.log("✓ @kaleaon/ktheme-schema-cli build completed successfully.");

@@ -308,10 +308,130 @@ test("CLI: sync --check defaults min-processed to 1 when CI=true", () => {
   }
 });
 
+test("CLI: sync --check passes on schema v2 theme with valid DTCG motion tokens", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ktheme-motion-"));
+  try {
+    const motionTheme = {
+      schemaVersion: 2,
+      metadata: {
+        id: "motion-theme",
+        name: "Motion Theme",
+        description: "Theme with DTCG motion tokens",
+        author: "Tester",
+        version: "1.0.0",
+        tags: ["dark"],
+      },
+      darkMode: true,
+      adaptation: {},
+      colorScheme: {
+        primary: "#6200EE",
+        onPrimary: "#FFFFFF",
+        secondary: "#03DAC6",
+        onSecondary: "#000000",
+        background: "#121212",
+        onBackground: "#FFFFFF",
+        surface: "#121212",
+        onSurface: "#FFFFFF",
+        outline: "#757575",
+        error: "#CF6679",
+        onError: "#000000",
+        errorContainer: "#EF4444",
+        onErrorContainer: "#FEF2F2",
+      },
+      motion: {
+        $description: "DTCG motion token group",
+        duration: { $type: "duration", $value: "200ms" },
+        easing: { $type: "cubicBezier", $value: [0.2, 0.0, 0.0, 1.0] },
+        reducedMotion: {
+          duration: { $type: "duration", $value: "0ms" },
+          easing: { $type: "cubicBezier", $value: [0.0, 0.0, 1.0, 1.0] },
+        },
+      },
+    };
+    const filePath = path.join(tmpDir, "motion-theme.json");
+    fs.writeFileSync(filePath, JSON.stringify(motionTheme, null, 2), "utf-8");
+
+    const output = execFileSync(
+      process.execPath,
+      [cliPath, "sync", "--check", filePath],
+      { encoding: "utf-8" },
+    );
+    assert.match(output, /Errors: 0/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("CLI: sync --check fails on theme with invalid DTCG motion tokens", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ktheme-bad-motion-"));
+  try {
+    const badMotionTheme = {
+      schemaVersion: 2,
+      metadata: {
+        id: "bad-motion-theme",
+        name: "Bad Motion Theme",
+        description: "Theme with malformed DTCG motion tokens",
+        author: "Tester",
+        version: "1.0.0",
+        tags: ["dark"],
+      },
+      darkMode: true,
+      adaptation: {},
+      colorScheme: {
+        primary: "#6200EE",
+        onPrimary: "#FFFFFF",
+        secondary: "#03DAC6",
+        onSecondary: "#000000",
+        background: "#121212",
+        onBackground: "#FFFFFF",
+        surface: "#121212",
+        onSurface: "#FFFFFF",
+        outline: "#757575",
+        error: "#CF6679",
+        onError: "#000000",
+        errorContainer: "#EF4444",
+        onErrorContainer: "#FEF2F2",
+      },
+      motion: {
+        duration: { $type: "duration", $value: "invalid" },
+        easing: { $type: "cubicBezier", $value: [1.5, 0, 0.5, 1] },
+      },
+    };
+    const filePath = path.join(tmpDir, "bad-motion-theme.json");
+    fs.writeFileSync(
+      filePath,
+      JSON.stringify(badMotionTheme, null, 2),
+      "utf-8",
+    );
+
+    assert.throws(
+      () => {
+        execFileSync(process.execPath, [cliPath, "sync", "--check", filePath], {
+          encoding: "utf-8",
+          stdio: "pipe",
+        });
+      },
+      (err) => {
+        assert.equal(err.status, 1);
+        assert.match(err.stderr || err.stdout, /motion\.duration/);
+        assert.match(err.stderr || err.stdout, /motion\.easing/);
+        return true;
+      },
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test("Package exports: exposes programmatic API", async () => {
   const schemaPkg = await import(indexPath);
   assert.equal(typeof schemaPkg.syncSchemas, "function");
   assert.equal(typeof schemaPkg.migrateTheme, "function");
   assert.equal(schemaPkg.SCHEMA_VERSION, 2);
   assert.equal(typeof schemaPkg.ThemeEngine, "function");
+  assert.equal(typeof schemaPkg.MotionASTTransformer, "function");
+  assert.deepEqual(
+    schemaPkg.STANDARD_EASING_COORDINATES.emphasized,
+    [0.2, 0.0, 0.0, 1.0],
+  );
 });

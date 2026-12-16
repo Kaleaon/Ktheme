@@ -634,6 +634,7 @@ export interface Theme {
   typography?: Typography;
   tokens?: DesignTokens;
   spatial?: SpatialTokens;
+  motion?: import("../exporters/ir/tokenIR").DTCGMotionTokenGroup;
   adaptation?: ThemeAdaptation;
   accessibility?: AccessibilitySettings;
   assets?: AssetCatalog;

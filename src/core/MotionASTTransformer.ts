@@ -50,6 +50,9 @@ export const STANDARD_EASING_COORDINATES: Record<
   "ease-in": [0.42, 0.0, 1.0, 1.0],
   "ease-out": [0.0, 0.0, 0.58, 1.0],
   "ease-in-out": [0.42, 0.0, 0.58, 1.0],
+  emphasized: [0.2, 0.0, 0.0, 1.0],
+  standard: [0.2, 0.0, 0.0, 1.0],
+  decelerate: [0.05, 0.7, 0.1, 1.0],
 };
 
 /**

@@ -1210,6 +1210,23 @@ describe("exporter parity & IR pipeline", () => {
       );
     });
 
+    it("resolves emphasized easing curve across CSS, Compose, and SwiftUI", () => {
+      const motionTokens = MotionASTTransformer.createMotionTokenGroup({
+        duration: 200,
+        easing: "emphasized",
+      });
+      expect(motionTokens.easing?.$value).toEqual([0.2, 0.0, 0.0, 1.0]);
+
+      const platformAST = MotionASTTransformer.transform(motionTokens);
+      expect(platformAST.css.easing).toBe("cubic-bezier(0.2, 0, 0, 1)");
+      expect(platformAST.compose.easing).toBe(
+        "CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)",
+      );
+      expect(platformAST.swiftUI.easing).toBe(
+        "Animation.timingCurve(0.2, 0, 0, 1)",
+      );
+    });
+
     it("supports reduced-motion policy variations across all code generation targets", () => {
       const reduceTheme: Theme = {
         ...fixtureTheme,
