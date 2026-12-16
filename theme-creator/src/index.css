@@ -108,6 +108,7 @@ a:hover {
 
 button:focus-visible,
 [role="button"]:focus-visible,
+.catalog-item-card:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -347,13 +348,21 @@ a:focus-visible {
   color: var(--text);
   font-size: 13px;
   font-family: inherit;
-  outline: none;
   transition: border-color 0.15s;
 }
 
 .form-field input:focus,
 .form-field textarea:focus,
 .form-field select:focus {
+  border-color: var(--accent);
+}
+
+.form-field input[type="text"]:focus-visible,
+.form-field input[type="password"]:focus-visible,
+.form-field textarea:focus-visible,
+.form-field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
 }
 
@@ -369,7 +378,11 @@ input[type="range"] {
   height: 4px;
   background: var(--border);
   border-radius: 2px;
-  outline: none;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -798,10 +811,15 @@ input[type="range"]::-webkit-slider-thumb {
   color: var(--text);
   font-size: 13px;
   font-family: inherit;
-  outline: none;
 }
 
 .ai-key-input-row input:focus {
+  border-color: var(--accent);
+}
+
+.ai-key-input-row input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
 }
 
@@ -1011,10 +1029,15 @@ input[type="range"]::-webkit-slider-thumb {
   color: var(--text);
   font-size: 13px;
   font-family: inherit;
-  outline: none;
 }
 
 .ai-input-row input:focus {
+  border-color: var(--accent);
+}
+
+.ai-input-row input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
 }
 
