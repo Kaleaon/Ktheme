@@ -422,7 +422,6 @@ export const KDialog: React.FC<DialogProps> = ({
           padding: "24px",
           color: "var(--ktheme-text, #f3f4f6)",
           boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
-          outline: "none",
         }}
       >
         <h3
@@ -677,7 +676,6 @@ export const KInput: React.FC<InputProps> = ({
           }`,
           color: "var(--ktheme-text, #f3f4f6)",
           fontSize: "14px",
-          outline: "none",
           ...style,
         }}
         {...props}
