@@ -577,8 +577,7 @@ export function EffectsEditor() {
               updateEffects({
                 animations: {
                   ...animations,
-                  reducedMotionPolicy: e.target
-                    .value as NonNullable<
+                  reducedMotionPolicy: e.target.value as NonNullable<
                     typeof animations.reducedMotionPolicy
                   >,
                 },
