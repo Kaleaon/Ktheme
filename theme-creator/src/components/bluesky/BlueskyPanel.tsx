@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useId, useState, useEffect } from "react";
+import { useId, useState, useEffect } from "react";
 import {
   LogIn,
   LogOut,
@@ -8,6 +8,7 @@ import {
   Download,
   Package,
 } from "lucide-react";
+import { useTablist } from "@ktheme/react";
 import { useBluesky } from "../../state/BlueskyContext";
 import { useTheme } from "../../state/ThemeContext";
 import {
@@ -20,12 +21,12 @@ import type { KTheme } from "../../types/theme";
 import AccessibleFormField from "../common/AccessibleFormField";
 
 type SubTab = "community" | "my-themes" | "share";
+const BLUESKY_TABS: readonly SubTab[] = ["community", "my-themes", "share"];
 
 export function BlueskyPanel() {
   const bsky = useBluesky();
   const { state, dispatch } = useTheme();
 
-  const [subTab, setSubTab] = useState<SubTab>("community");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -36,9 +37,6 @@ export function BlueskyPanel() {
   const [isLoadingThemes, setIsLoadingThemes] = useState(false);
   const [shareStatus, setShareStatus] = useState<string | null>(null);
   const [isSharing, setIsSharing] = useState(false);
-  const communityPanelId = useId();
-  const myThemesPanelId = useId();
-  const sharePanelId = useId();
   const loginErrorId = useId();
 
   // Auto-resume session on mount
@@ -129,20 +127,21 @@ export function BlueskyPanel() {
     dispatch({ type: "SET_THEME", payload: theme });
   }
 
-  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault();
-    const order: SubTab[] = ["community", "my-themes", "share"];
-    const currentIndex = order.indexOf(subTab);
-    const nextIndex =
-      event.key === "ArrowRight"
-        ? (currentIndex + 1) % order.length
-        : (currentIndex - 1 + order.length) % order.length;
-    const next = order[nextIndex];
-    setSubTab(next);
-    if (next === "community") void loadCommunityThemes();
-    if (next === "my-themes") void loadMyThemes();
-  }
+  const {
+    activeTab: subTab,
+    getTablistProps,
+    getTabProps,
+    getPanelProps,
+  } = useTablist<SubTab>({
+    tabs: BLUESKY_TABS,
+    defaultActiveTab: "community",
+    orientation: "horizontal",
+    labelPrefix: "bsky",
+    onTabChange: (next) => {
+      if (next === "community") void loadCommunityThemes();
+      if (next === "my-themes") void loadMyThemes();
+    },
+  });
 
   // Not logged in
   if (!bsky.profile) {
@@ -268,49 +267,33 @@ export function BlueskyPanel() {
       </div>
 
       {/* Sub-tabs */}
-      <div className="bsky-tabs" role="tablist" aria-label="Bluesky sections">
+      <div
+        {...getTablistProps({
+          className: "bsky-tabs",
+          "aria-label": "Bluesky sections",
+        })}
+      >
         <button
-          id="bsky-tab-community"
-          type="button"
-          role="tab"
-          aria-controls={communityPanelId}
-          aria-selected={subTab === "community"}
-          tabIndex={subTab === "community" ? 0 : -1}
-          className={`bsky-tab ${subTab === "community" ? "active" : ""}`}
-          onClick={() => {
-            setSubTab("community");
-            loadCommunityThemes();
-          }}
-          onKeyDown={handleTabKeyDown}
+          {...getTabProps("community", 0, {
+            type: "button",
+            className: `bsky-tab ${subTab === "community" ? "active" : ""}`,
+          })}
         >
           Community
         </button>
         <button
-          id="bsky-tab-my-themes"
-          type="button"
-          role="tab"
-          aria-controls={myThemesPanelId}
-          aria-selected={subTab === "my-themes"}
-          tabIndex={subTab === "my-themes" ? 0 : -1}
-          className={`bsky-tab ${subTab === "my-themes" ? "active" : ""}`}
-          onClick={() => {
-            setSubTab("my-themes");
-            loadMyThemes();
-          }}
-          onKeyDown={handleTabKeyDown}
+          {...getTabProps("my-themes", 1, {
+            type: "button",
+            className: `bsky-tab ${subTab === "my-themes" ? "active" : ""}`,
+          })}
         >
           My Themes
         </button>
         <button
-          id="bsky-tab-share"
-          type="button"
-          role="tab"
-          aria-controls={sharePanelId}
-          aria-selected={subTab === "share"}
-          tabIndex={subTab === "share" ? 0 : -1}
-          className={`bsky-tab ${subTab === "share" ? "active" : ""}`}
-          onClick={() => setSubTab("share")}
-          onKeyDown={handleTabKeyDown}
+          {...getTabProps("share", 2, {
+            type: "button",
+            className: `bsky-tab ${subTab === "share" ? "active" : ""}`,
+          })}
         >
           Share
         </button>
@@ -318,11 +301,7 @@ export function BlueskyPanel() {
 
       <div className="bsky-content">
         {subTab === "community" && (
-          <section
-            id={communityPanelId}
-            role="tabpanel"
-            aria-labelledby="bsky-tab-community"
-          >
+          <section {...getPanelProps("community")}>
             <div className="bsky-section-header">
               <h4>Community Themes</h4>
               <button
@@ -358,11 +337,7 @@ export function BlueskyPanel() {
         )}
 
         {subTab === "my-themes" && (
-          <section
-            id={myThemesPanelId}
-            role="tabpanel"
-            aria-labelledby="bsky-tab-my-themes"
-          >
+          <section {...getPanelProps("my-themes")}>
             <div className="bsky-section-header">
               <h4>My Shared Themes</h4>
               <button
@@ -397,10 +372,9 @@ export function BlueskyPanel() {
 
         {subTab === "share" && (
           <section
-            className="bsky-share-section"
-            id={sharePanelId}
-            role="tabpanel"
-            aria-labelledby="bsky-tab-share"
+            {...getPanelProps("share", {
+              className: "bsky-share-section",
+            })}
           >
             <div className="share-card">
               <h4>Share Current Theme</h4>

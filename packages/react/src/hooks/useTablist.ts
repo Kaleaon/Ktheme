@@ -135,14 +135,14 @@ export function useTablist<T extends string = string>({
       if (currentIndex === -1) return;
 
       let nextIndex = currentIndex;
+      const nextKey = orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+      const prevKey = orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
 
       switch (e.key) {
-        case "ArrowRight":
-        case "ArrowDown":
+        case nextKey:
           nextIndex = (currentIndex + 1) % enabledTabs.length;
           break;
-        case "ArrowLeft":
-        case "ArrowUp":
+        case prevKey:
           nextIndex =
             (currentIndex - 1 + enabledTabs.length) % enabledTabs.length;
           break;
@@ -163,7 +163,7 @@ export function useTablist<T extends string = string>({
         focusTab(targetTab.id);
       }
     },
-    [normalizedTabs, handleSelectTab, focusTab],
+    [normalizedTabs, orientation, handleSelectTab, focusTab],
   );
 
   const getTablistProps = useCallback(
@@ -245,7 +245,7 @@ export function useTablist<T extends string = string>({
         role: "tab",
         id: getTabId(tabId),
         "aria-selected": isSelected,
-        "aria-controls": getPanelId(tabId),
+        "aria-controls": userProps?.["aria-controls"] ?? getPanelId(tabId),
         tabIndex: isSelected ? 0 : -1,
         onClick,
         onKeyDown,

@@ -6,10 +6,13 @@ const checks = [
     file: "src/components/layout/Sidebar.tsx",
     rules: [
       {
-        regex: /role="tablist"/,
+        regex: /role="tablist"|getTablistProps\(/,
         message: 'Sidebar is missing role="tablist".',
       },
-      { regex: /role="tab"/, message: 'Sidebar tabs are missing role="tab".' },
+      {
+        regex: /role="tab"|getTabProps\(/,
+        message: 'Sidebar tabs are missing role="tab".',
+      },
       {
         regex: /role="status"/,
         message: "Sidebar is missing a live status region.",
@@ -20,11 +23,11 @@ const checks = [
     file: "src/components/presets/PresetsPanel.tsx",
     rules: [
       {
-        regex: /role="tablist"/,
+        regex: /role="tablist"|getTablistProps\(/,
         message: 'Presets panel is missing role="tablist".',
       },
       {
-        regex: /role="tabpanel"/,
+        regex: /role="tabpanel"|getPanelProps\(/,
         message: 'Presets panel is missing role="tabpanel".',
       },
       {
@@ -143,11 +146,11 @@ const checks = [
     file: "src/components/bluesky/BlueskyPanel.tsx",
     rules: [
       {
-        regex: /role="tablist"/,
+        regex: /role="tablist"|getTablistProps\(/,
         message: 'Bluesky panel is missing role="tablist".',
       },
       {
-        regex: /role="tabpanel"/,
+        regex: /role="tabpanel"|getPanelProps\(/,
         message: 'Bluesky panel is missing role="tabpanel".',
       },
       {

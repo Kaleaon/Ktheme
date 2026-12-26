@@ -1,19 +1,29 @@
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Download, Trash2 } from "lucide-react";
+import { useTablist } from "@ktheme/react";
 import { useTheme } from "../../state/ThemeContext";
 import { PRESET_THEMES } from "../../utils/preset-themes";
 import type { KTheme } from "../../types/theme";
 import { cloneTheme } from "../../../../src/utils/clone";
 
 type SubTab = "built-in" | "saved";
+const PRESET_TABS: readonly SubTab[] = ["built-in", "saved"];
 
 export function PresetsPanel() {
   const { state, dispatch } = useTheme();
-  const [subTab, setSubTab] = useState<SubTab>("built-in");
+  const {
+    activeTab: subTab,
+    getTablistProps,
+    getTabProps,
+    getPanelProps,
+  } = useTablist<SubTab>({
+    tabs: PRESET_TABS,
+    defaultActiveTab: "built-in",
+    orientation: "horizontal",
+    labelPrefix: "presets",
+  });
   const [statusMessage, setStatusMessage] = useState("");
   const [themeToDelete, setThemeToDelete] = useState<KTheme | null>(null);
-  const builtInPanelId = useId();
-  const savedPanelId = useId();
   const dialogTitleId = useId();
   const cancelBtnRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -96,53 +106,34 @@ export function PresetsPanel() {
     };
   }, [themeToDelete]);
 
-  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault();
-    const next = subTab === "built-in" ? "saved" : "built-in";
-    setSubTab(next);
-  }
-
   return (
     <div className="panel presets-panel">
       <h2 className="section-title">Presets</h2>
-      <div className="presets-tabs" role="tablist" aria-label="Preset source">
+      <div
+        {...getTablistProps({
+          className: "presets-tabs",
+          "aria-label": "Preset source",
+        })}
+      >
         <button
-          id="presets-tab-built-in"
-          type="button"
-          role="tab"
-          aria-controls={builtInPanelId}
-          aria-selected={subTab === "built-in"}
-          tabIndex={subTab === "built-in" ? 0 : -1}
-          className={`bsky-tab ${subTab === "built-in" ? "active" : ""}`}
-          onClick={() => setSubTab("built-in")}
-          onKeyDown={handleTabKeyDown}
+          {...getTabProps("built-in", 0, {
+            type: "button",
+            className: `bsky-tab ${subTab === "built-in" ? "active" : ""}`,
+          })}
         >
           Built-in ({PRESET_THEMES.length})
         </button>
         <button
-          id="presets-tab-saved"
-          type="button"
-          role="tab"
-          aria-controls={savedPanelId}
-          aria-selected={subTab === "saved"}
-          tabIndex={subTab === "saved" ? 0 : -1}
-          className={`bsky-tab ${subTab === "saved" ? "active" : ""}`}
-          onClick={() => setSubTab("saved")}
-          onKeyDown={handleTabKeyDown}
+          {...getTabProps("saved", 1, {
+            type: "button",
+            className: `bsky-tab ${subTab === "saved" ? "active" : ""}`,
+          })}
         >
           Saved ({state.savedThemes.length})
         </button>
       </div>
 
-      <div
-        className="presets-grid"
-        id={subTab === "built-in" ? builtInPanelId : savedPanelId}
-        role="tabpanel"
-        aria-labelledby={
-          subTab === "built-in" ? "presets-tab-built-in" : "presets-tab-saved"
-        }
-      >
+      <div {...getPanelProps(subTab, { className: "presets-grid" })}>
         {subTab === "built-in" &&
           PRESET_THEMES.map((theme) => (
             <PresetCard

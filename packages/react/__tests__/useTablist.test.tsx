@@ -193,6 +193,102 @@ describe("useTablist custom hook", () => {
     expect(document.activeElement).toBe(tab1);
   });
 
+  it("ignores ArrowDown and ArrowUp on horizontal tablists without preventing default", () => {
+    render(<TestTablistComponent orientation="horizontal" />);
+
+    const tab1 = screen.getByRole("tab", { name: "Tab One" });
+    const tab2 = screen.getByRole("tab", { name: "Tab Two" });
+    tab1.focus();
+
+    const downEvent = new KeyboardEvent("keydown", {
+      key: "ArrowDown",
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      tab1.dispatchEvent(downEvent);
+    });
+    expect(downEvent.defaultPrevented).toBe(false);
+    expect(tab1).toHaveAttribute("aria-selected", "true");
+    expect(tab2).toHaveAttribute("aria-selected", "false");
+    expect(document.activeElement).toBe(tab1);
+
+    const upEvent = new KeyboardEvent("keydown", {
+      key: "ArrowUp",
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      tab1.dispatchEvent(upEvent);
+    });
+    expect(upEvent.defaultPrevented).toBe(false);
+    expect(tab1).toHaveAttribute("aria-selected", "true");
+    expect(document.activeElement).toBe(tab1);
+  });
+
+  it("ignores ArrowLeft and ArrowRight on vertical tablists without preventing default", () => {
+    render(<TestTablistComponent orientation="vertical" />);
+
+    const tab1 = screen.getByRole("tab", { name: "Tab One" });
+    const tab2 = screen.getByRole("tab", { name: "Tab Two" });
+    tab1.focus();
+
+    const rightEvent = new KeyboardEvent("keydown", {
+      key: "ArrowRight",
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      tab1.dispatchEvent(rightEvent);
+    });
+    expect(rightEvent.defaultPrevented).toBe(false);
+    expect(tab1).toHaveAttribute("aria-selected", "true");
+    expect(tab2).toHaveAttribute("aria-selected", "false");
+    expect(document.activeElement).toBe(tab1);
+
+    const leftEvent = new KeyboardEvent("keydown", {
+      key: "ArrowLeft",
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      tab1.dispatchEvent(leftEvent);
+    });
+    expect(leftEvent.defaultPrevented).toBe(false);
+    expect(tab1).toHaveAttribute("aria-selected", "true");
+    expect(document.activeElement).toBe(tab1);
+  });
+
+  it("allows overriding aria-controls via getTabProps userProps", () => {
+    function CustomControlsTablist() {
+      const { getTablistProps, getTabProps } = useTablist({
+        tabs: ["one", "two"],
+        labelPrefix: "custom",
+      });
+      return (
+        <div {...getTablistProps()}>
+          <button
+            {...getTabProps("one", 0, { "aria-controls": "shared-main" })}
+          >
+            One
+          </button>
+          <button {...getTabProps("two", 1)}>Two</button>
+        </div>
+      );
+    }
+
+    render(<CustomControlsTablist />);
+
+    expect(screen.getByRole("tab", { name: "One" })).toHaveAttribute(
+      "aria-controls",
+      "shared-main",
+    );
+    expect(screen.getByRole("tab", { name: "Two" })).toHaveAttribute(
+      "aria-controls",
+      "custom-panel-two",
+    );
+  });
+
   it("handles Home and End keys", () => {
     render(<TestTablistComponent />);
 

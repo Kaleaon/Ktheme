@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@atproto/api": "^0.19.0",
+    "@ktheme/react": "file:../packages/react",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

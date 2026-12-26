@@ -9,8 +9,9 @@ import {
   Save,
   FilePlus,
 } from "lucide-react";
-import { type KeyboardEvent, useState } from "react";
-import { useTheme } from "../../state/ThemeContext.tsx";
+import { useState } from "react";
+import { useTablist } from "@ktheme/react";
+import { useTheme } from "../../state/ThemeContext";
 
 interface SidebarProps {
   activeTab: string;
@@ -25,49 +26,18 @@ const tabs = [
   { id: "catalog", label: "Catalog Sync", icon: Package },
 ];
 
+const tabIds = tabs.map((tab) => tab.id);
+
 export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
   const { state, dispatch } = useTheme();
   const [statusMessage, setStatusMessage] = useState("");
-
-  function handleTabKeyDown(
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) {
-    if (
-      event.key !== "ArrowDown" &&
-      event.key !== "ArrowUp" &&
-      event.key !== "Home" &&
-      event.key !== "End"
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    const tabButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('[data-sidebar-tab="true"]'),
-    );
-    if (tabButtons.length === 0) return;
-
-    if (event.key === "Home") {
-      tabButtons[0].focus();
-      onTabChange(tabs[0].id);
-      return;
-    }
-
-    if (event.key === "End") {
-      const last = tabButtons.length - 1;
-      tabButtons[last].focus();
-      onTabChange(tabs[last].id);
-      return;
-    }
-
-    const nextIndex =
-      event.key === "ArrowDown"
-        ? (index + 1) % tabs.length
-        : (index - 1 + tabs.length) % tabs.length;
-    tabButtons[nextIndex].focus();
-    onTabChange(tabs[nextIndex].id);
-  }
+  const { getTablistProps, getTabProps } = useTablist({
+    tabs: tabIds,
+    activeTab,
+    onTabChange,
+    orientation: "vertical",
+    labelPrefix: "main",
+  });
 
   function handleSaveTheme() {
     dispatch({ type: "SAVE_CURRENT" });
@@ -94,24 +64,19 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
       </div>
 
       <div
-        className="sidebar-nav"
-        role="tablist"
-        aria-label="Theme creator sections"
-        aria-orientation="vertical"
+        {...getTablistProps({
+          className: "sidebar-nav",
+          "aria-label": "Theme creator sections",
+        })}
       >
         {tabs.map((tab, index) => (
           <button
             key={tab.id}
-            id={`main-tab-${tab.id}`}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            aria-controls="main-content"
-            tabIndex={activeTab === tab.id ? 0 : -1}
-            data-sidebar-tab="true"
-            className={`sidebar-tab ${activeTab === tab.id ? "active" : ""}`}
-            onClick={() => onTabChange(tab.id)}
-            onKeyDown={(event) => handleTabKeyDown(event, index)}
+            {...getTabProps(tab.id, index, {
+              type: "button",
+              "aria-controls": "main-content",
+              className: `sidebar-tab ${activeTab === tab.id ? "active" : ""}`,
+            })}
           >
             <tab.icon size={20} aria-hidden="true" focusable="false" />
             <span>{tab.label}</span>

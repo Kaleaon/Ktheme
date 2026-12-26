@@ -297,3 +297,92 @@ describe("PresetsPanel Theme Loading Reference Isolation", () => {
     expect(mockSavedTheme.colorScheme.primary).toBe(originalPrimary);
   });
 });
+
+describe("PresetsPanel Sub-Tablist Keyboard Navigation", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (useTheme as jest.Mock).mockReturnValue({
+      state: {
+        savedThemes: [mockSavedTheme],
+      },
+      dispatch: jest.fn(),
+    });
+  });
+
+  it("moves DOM focus, aria-selected, and roving tabIndex on ArrowRight, ArrowLeft, Home, and End", () => {
+    render(<PresetsPanel />);
+
+    const tablist = screen.getByRole("tablist", { name: "Preset source" });
+    expect(tablist).toHaveAttribute("aria-orientation", "horizontal");
+
+    const builtInTab = screen.getByRole("tab", { name: /Built-in/i });
+    const savedTab = screen.getByRole("tab", { name: /Saved/i });
+
+    expect(builtInTab).toHaveAttribute("id", "presets-tab-built-in");
+    expect(savedTab).toHaveAttribute("id", "presets-tab-saved");
+    expect(builtInTab).toHaveAttribute("aria-selected", "true");
+    expect(builtInTab).toHaveAttribute("tabindex", "0");
+    expect(savedTab).toHaveAttribute("aria-selected", "false");
+    expect(savedTab).toHaveAttribute("tabindex", "-1");
+
+    builtInTab.focus();
+    expect(document.activeElement).toBe(builtInTab);
+
+    // ArrowRight -> Saved
+    fireEvent.keyDown(builtInTab, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(savedTab);
+    expect(savedTab).toHaveAttribute("aria-selected", "true");
+    expect(savedTab).toHaveAttribute("tabindex", "0");
+    expect(builtInTab).toHaveAttribute("aria-selected", "false");
+    expect(builtInTab).toHaveAttribute("tabindex", "-1");
+
+    // ArrowLeft -> Built-in
+    fireEvent.keyDown(savedTab, { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(builtInTab);
+    expect(builtInTab).toHaveAttribute("aria-selected", "true");
+    expect(builtInTab).toHaveAttribute("tabindex", "0");
+    expect(savedTab).toHaveAttribute("aria-selected", "false");
+    expect(savedTab).toHaveAttribute("tabindex", "-1");
+
+    // End -> Saved
+    fireEvent.keyDown(builtInTab, { key: "End" });
+    expect(document.activeElement).toBe(savedTab);
+    expect(savedTab).toHaveAttribute("aria-selected", "true");
+    expect(savedTab).toHaveAttribute("tabindex", "0");
+
+    // Home -> Built-in
+    fireEvent.keyDown(savedTab, { key: "Home" });
+    expect(document.activeElement).toBe(builtInTab);
+    expect(builtInTab).toHaveAttribute("aria-selected", "true");
+    expect(builtInTab).toHaveAttribute("tabindex", "0");
+  });
+
+  it("does not hijack ArrowDown or ArrowUp on the horizontal presets tablist", () => {
+    render(<PresetsPanel />);
+
+    const builtInTab = screen.getByRole("tab", { name: /Built-in/i });
+    const savedTab = screen.getByRole("tab", { name: /Saved/i });
+    builtInTab.focus();
+
+    const downEvent = new KeyboardEvent("keydown", {
+      key: "ArrowDown",
+      bubbles: true,
+      cancelable: true,
+    });
+    builtInTab.dispatchEvent(downEvent);
+    expect(downEvent.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(builtInTab);
+    expect(builtInTab).toHaveAttribute("aria-selected", "true");
+    expect(savedTab).toHaveAttribute("aria-selected", "false");
+
+    const upEvent = new KeyboardEvent("keydown", {
+      key: "ArrowUp",
+      bubbles: true,
+      cancelable: true,
+    });
+    builtInTab.dispatchEvent(upEvent);
+    expect(upEvent.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(builtInTab);
+    expect(builtInTab).toHaveAttribute("aria-selected", "true");
+  });
+});
