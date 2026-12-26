@@ -108,6 +108,7 @@ a:hover {
 
 button:focus-visible,
 [role="button"]:focus-visible,
+[role="dialog"]:focus-visible,
 .catalog-item-card:focus-visible,
 input:focus-visible,
 select:focus-visible,

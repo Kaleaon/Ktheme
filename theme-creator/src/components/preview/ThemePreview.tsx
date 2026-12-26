@@ -3,7 +3,10 @@ import { useTheme } from "../../state/ThemeContext";
 import type { KTheme } from "../../types/theme";
 
 function getPrefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
     return false;
   }
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -123,9 +126,7 @@ function getCSSVars(
       : transitions?.duration ?? 0;
   vars["--preview-transition"] = transitions?.enabled
     ? transitions.properties
-        .map(
-          (property) => `${property} ${effectiveTransitionDuration}ms ease`,
-        )
+        .map((property) => `${property} ${effectiveTransitionDuration}ms ease`)
         .join(", ")
     : "none";
 
@@ -154,7 +155,6 @@ export function ThemePreview() {
       return;
     }
     const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mql.matches);
     const handleChange = (event: MediaQueryListEvent) => {
       setPrefersReducedMotion(event.matches);
     };

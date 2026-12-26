@@ -85,6 +85,17 @@ describe("Accessibility ARIA State Binding Tests", () => {
       expect(inputEl.getAttribute("aria-describedby")).toBeNull();
       expect(inputEl.getAttribute("aria-errormessage")).toBeNull();
     });
+
+    it("does not suppress focus outline with inline outline: none or outline: 0", () => {
+      render(<KInput label="Preset Name" style={{ width: "240px" }} />);
+      const inputEl = screen.getByLabelText("Preset Name") as HTMLInputElement;
+      const inlineStyle = inputEl.getAttribute("style") ?? "";
+
+      expect(inputEl.style.outline).not.toMatch(/^(none|0(px)?)$/i);
+      expect(inputEl.style.outlineStyle).not.toBe("none");
+      expect(inlineStyle).not.toMatch(/\boutline\s*:\s*(none|0(?:px)?)\b/i);
+      expect(inputEl.style.width).toBe("240px");
+    });
   });
 
   describe("KMain & KCard Landmark Components", () => {
@@ -253,6 +264,19 @@ describe("Accessibility ARIA State Binding Tests", () => {
 
       const cancelBtn = screen.getByRole("button", { name: "Cancel" });
       expect(document.activeElement).toBe(cancelBtn);
+    });
+
+    it("does not suppress focus outline on the dialog container with inline outline: none or outline: 0", () => {
+      render(
+        <KDialog isOpen={true} title="Accessible Dialog" onClose={() => {}} />,
+      );
+
+      const dialogEl = screen.getByRole("dialog");
+      const inlineStyle = dialogEl.getAttribute("style") ?? "";
+
+      expect(dialogEl.style.outline).not.toMatch(/^(none|0(px)?)$/i);
+      expect(dialogEl.style.outlineStyle).not.toBe("none");
+      expect(inlineStyle).not.toMatch(/\boutline\s*:\s*(none|0(?:px)?)\b/i);
     });
   });
 

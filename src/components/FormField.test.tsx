@@ -241,4 +241,20 @@ describe("FormField & Controls Accessibility", () => {
     const input = screen.getByPlaceholderText("Explicit false");
     expect(input.getAttribute("aria-required")).toBe("false");
   });
+
+  it("does not suppress FormInput focus outline with inline outline: none or outline: 0", () => {
+    render(
+      <FormField label="Accent Color">
+        <FormInput placeholder="#818cf8" style={{ width: "200px" }} />
+      </FormField>,
+    );
+
+    const input = screen.getByPlaceholderText("#818cf8") as HTMLInputElement;
+    const inlineStyle = input.getAttribute("style") ?? "";
+
+    expect(input.style.outline).not.toMatch(/^(none|0(px)?)$/i);
+    expect(input.style.outlineStyle).not.toBe("none");
+    expect(inlineStyle).not.toMatch(/\boutline\s*:\s*(none|0(?:px)?)\b/i);
+    expect(input.style.width).toBe("200px");
+  });
 });

@@ -258,7 +258,6 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
           }`,
           color: "var(--ktheme-text, #f3f4f6)",
           fontSize: "14px",
-          outline: "none",
           ...style,
         }}
         {...props}
